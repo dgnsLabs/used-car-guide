@@ -136,7 +136,11 @@
         "내 차 보험 처리 0건"
       ],
       "minor": false,
-      "photoUrl": "https://img.kcar.com/carpicture/carpicture03/pic6143/kcar_61435520_001.jpg"
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture03/pic6143/kcar_61435520_001.jpg",
+      "verifiedCosts": {
+        "registration": 132.0,
+        "sellerFees": 41.8
+      }
     },
     {
       "model": "k7-premier",
@@ -155,7 +159,11 @@
         "내 차 보험 처리 0건"
       ],
       "minor": false,
-      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61440080_001.jpg"
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61440080_001.jpg",
+      "verifiedCosts": {
+        "registration": 127.0,
+        "sellerFees": 41.8
+      }
     },
     {
       "model": "sonata-dn8",
@@ -1611,7 +1619,11 @@
         "내 차 보험 처리 0건"
       ],
       "minor": false,
-      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61444192_001.jpg"
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61444192_001.jpg",
+      "verifiedCosts": {
+        "registration": 78.0,
+        "sellerFees": 41.8
+      }
     },
     {
       "model": "sonata-dn8",
