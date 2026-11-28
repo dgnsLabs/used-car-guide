@@ -2,27 +2,17 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>모바일 미리보기 (390px)</title>
     <style>
-      body { margin: 0; background: #2a2d31; font-family: sans-serif; display: flex; gap: 16px; padding: 12px; }
-      figure { margin: 0; }
+      body { margin: 0; background: #2a2d31; font-family: sans-serif; padding: 10px; }
       figcaption { color: #dfe3e8; font-size: 13px; padding: 4px 2px; }
-      iframe { width: 390px; height: 620px; border: 0; background: #fff; }
+      iframe { width: 390px; height: 1500px; border: 0; background: #fff; display: block; }
     </style>
   </head>
   <body>
     <figure>
-      <figcaption>390px · 첫 화면</figcaption>
-      <iframe src="./index.html" title="첫 화면"></iframe>
-    </figure>
-    <figure>
       <figcaption>390px · 추천 카드</figcaption>
-      <iframe src="./index.html#cards" title="카드"></iframe>
-    </figure>
-    <figure>
-      <figcaption>390px · 접이식 상세</figcaption>
-      <iframe src="./index.html#cards" title="상세"></iframe>
+      <iframe src="./index.html?v=m1#cards" title="카드"></iframe>
     </figure>
   </body>
 </html>
