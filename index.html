@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>20년 탄 그랜저, 1,000만원 안팎으로 바꾸기 — 60대 운전자용 중고차 가이드</title>
+    <title>20년 탄 그랜저 바꾸기 — 총예산 1,900만원까지 중고차 비교</title>
     <meta
       name="description"
-      content="예산 1,000만원 안팎에서 20년 탄 그랜저를 바꿀 때 볼 차 6대를 큰 글씨로 정리했습니다. 차마다 엔카·K카 실제 매물 검색 버튼이 붙어 있습니다. 2026년 11월 28일 기준."
+      content="엔카·K카·KB차차차가 진단한 중고차 매물을 총 예상 비용, 주행거리, 등록연월로 비교하세요."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -207,6 +207,53 @@
       }
       .resultline b { color: var(--ink); font-size: 21px; font-weight: 900; font-variant-numeric: tabular-nums; }
 
+      /* ── 개별 매물 ── */
+      [hidden] { display: none !important; }
+      #listings, #cards { scroll-margin-top: 76px; }
+      .listings { margin-bottom: 38px; }
+      .listings .sec-head .src { margin-top: 6px; }
+      .listing-tools { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 16px; }
+      .listing-tools label { display: grid; gap: 4px; flex: 1 1 140px; min-width: 0; font-weight: 700; }
+      .listing-tools .listing-toggle { display: flex; align-items: center; gap: 8px; flex-basis: 100%; min-height: 44px; font-size: 16px; cursor: pointer; }
+      .listing-toggle input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+      .listing-tools select, .listing-more button, .empty button {
+        min-height: 54px;
+        padding: 9px 12px;
+        font: inherit;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--paper);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--r);
+        cursor: pointer;
+      }
+      .listing-tools select { width: 100%; }
+      .listing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+      .listing {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 16px;
+        background: var(--paper);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--r);
+        scroll-margin-top: 76px;
+      }
+      .listing h3 { font-size: 21px; font-weight: 900; overflow-wrap: break-word; }
+      .listing p { margin: 0; }
+      .listing-meta, .listing-condition { font-size: 16px; color: var(--ink2); line-height: 1.55; }
+      .listing-cost { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
+      .listing-cost dt { font-size: 16px; color: var(--ink2); }
+      .listing-cost dd { margin: 0; font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .listing-cost .estimated { color: var(--price); }
+      .listing-report { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; font-size: 16px; }
+      .listing .btn { margin-top: auto; min-height: 54px; padding: 10px 12px; font-size: 17px; }
+      .listing .btn svg { width: 19px; height: 19px; }
+      .listing-more { margin-top: 16px; text-align: center; }
+      .listing-more button:hover, .empty button:hover { border-color: var(--ink); }
+      .listing-footer { margin-top: 16px; }
+      .extra-searches { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 20px; padding: 0; list-style: none; }
+
       /* ── 추천 카드 ── */
       .card {
         background: var(--paper);
@@ -305,12 +352,7 @@
       .btn.secondary:hover { background: var(--paper); }
       .btn.secondary small { color: var(--ink3); }
 
-      .live { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.68; color: var(--ink2); }
-      .live b { color: var(--accent); font-weight: 900; }
-      .live .warn { display: block; margin-top: 4px; color: var(--ink3); font-size: 16px; }
-
       .empty {
-        display: none;
         background: var(--paper);
         border: 1px solid var(--line-strong);
         border-radius: var(--r);
@@ -322,16 +364,7 @@
       }
       .empty button {
         margin-top: 14px;
-        min-height: 56px;
         padding: 0 22px;
-        font-family: inherit;
-        font-size: 18px;
-        font-weight: 900;
-        color: #fff;
-        background: var(--ink);
-        border: 1px solid var(--ink);
-        border-radius: var(--r);
-        cursor: pointer;
       }
 
       /* ── 더 보기(접기) ── */
@@ -486,10 +519,6 @@
         from { opacity: 0; transform: translateY(10px); }
         to { opacity: 1; transform: none; }
       }
-      @keyframes listFade {
-        from { opacity: 0.25; }
-        to { opacity: 1; }
-      }
       .js .h1-line { animation: fadeUp 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
       .js .h1-line + .h1-line { animation-delay: 0.06s; }
       .js .reveal {
@@ -498,10 +527,9 @@
         transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
       }
       .js .reveal.in { opacity: 1; transform: none; }
-      #cards.swap { animation: listFade 0.22s ease both; }
 
       @media (prefers-reduced-motion: reduce) {
-        .js .h1-line, #cards.swap { animation: none !important; }
+        .js .h1-line { animation: none !important; }
         .js .reveal,
         .js .reveal.in {
           opacity: 1 !important;
@@ -543,6 +571,7 @@
         .ptotal dd { justify-self: start; text-align: left; font-size: 25px; }
       }
       @media (max-width: 430px) {
+        .listing-tools select { font-size: 16px; padding-inline: 8px; }
         .prow { gap: 10px; }
         .prow dt { font-size: 16px; }
         .prow dd { font-size: 20px; }
@@ -657,9 +686,9 @@
     <div class="sticky" id="sticky">
       <div class="sticky-in">
         <div class="sticky-cond">
-          <b id="stickyCond">전체 예산 · 전체 차체</b>
-          <b id="stickyCondMin">전체 · 전체</b>
-          <span class="sticky-cnt"><b id="stickyCount">6</b>대</span>
+          <b id="stickyCond">1,900만원 이하 · 전체 차체</b>
+          <b id="stickyCondMin">1,900 이하 · 전체</b>
+          <span class="sticky-cnt" id="stickyMatches" hidden><b id="stickyCount">0</b>대</span>
         </div>
         <div class="sticky-act">
           <button type="button" id="goFilters">
@@ -682,16 +711,15 @@
         </p>
         <h1>
           <span class="h1-line">20년 탄 그랜저,</span>
-          <span class="h1-line"><em>1,000만원 안팎</em>으로 바꾸기</span>
+          <span class="h1-line"><em>내 예산</em>으로 바꾸기</span>
         </h1>
         <p class="lede">
-          예산과 차체만 고르시면, 60대가 타기 좋은 차를 큰 카드로 보여드립니다. 카드마다 실제 매물을 볼 수 있는
-          <strong>엔카·K카 버튼</strong>이 붙어 있습니다. 모든 가격은 판매자가 부르는 가격(희망가)입니다.
+          총예산 <strong>1,900만원까지</strong>, 판매처가 진단한 매물을 골랐습니다. 차값과 총 예상 비용을 비교하고, 마음에 드는 차는 판매처에서 사진과 점검 자료를 확인하세요.
         </p>
         <ol class="howto">
           <li><span class="n">1</span>예산 고르기</li>
           <li><span class="n">2</span>차체 고르기</li>
-          <li><span class="n">3</span>엔카·K카 버튼 누르기</li>
+          <li><span class="n">3</span><a href="#listings">매물 상세 보기</a></li>
         </ol>
       </header>
 
@@ -703,14 +731,17 @@
             <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-budget" /></svg>
           </div>
           <div class="opts" role="group" aria-label="총 예산">
-            <button type="button" class="opt" data-budget="all" aria-pressed="true">
-              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>전체
-            </button>
             <button type="button" class="opt" data-budget="1000" aria-pressed="false">
               <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,000만원 이하
             </button>
             <button type="button" class="opt" data-budget="1200" aria-pressed="false">
               <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,200만원까지
+            </button>
+            <button type="button" class="opt" data-budget="1500" aria-pressed="false">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,500만원까지
+            </button>
+            <button type="button" class="opt" data-budget="1900" aria-pressed="true">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,900만원까지
             </button>
           </div>
         </div>
@@ -732,12 +763,68 @@
             </button>
           </div>
         </div>
-        <p class="resultline" id="resultLine" aria-live="polite">지금은 <b>6대</b>를 보여드립니다.</p>
+        <p class="resultline" id="resultLine" aria-live="polite">매물 목록을 불러오는 중입니다.</p>
       </section>
 
-      <main id="cards">
+      <main class="listings" id="listings" aria-labelledby="listingsHeading">
+        <div class="sec-head">
+          <h2 id="listingsHeading">추천 매물</h2>
+          <p>차량별로 판매처 진단과 성능기록부를 대조했습니다. <a href="#cards">차종별 구매 가이드 보기</a></p>
+          <p class="src">총 예상 비용 = 차값 + 예상 이전비 7.7% + 정비 예비비 100만원. 보험료·탁송비·판매처 수수료는 별도입니다.</p>
+          <p class="src" id="listingDate" hidden></p>
+        </div>
+        <div class="listing-tools" id="listingTools" hidden>
+          <label>차종
+            <select id="modelFilter"><option value="all">전체 차종</option></select>
+          </label>
+          <label>정렬
+            <select id="listingOrder">
+              <option value="recommended">추천순</option>
+              <option value="price">총 비용 낮은 순</option>
+              <option value="mileage">주행거리 짧은 순</option>
+              <option value="recent">등록연월 최신순</option>
+            </select>
+          </label>
+          <label class="listing-toggle"><input type="checkbox" id="minorFilter" />외판 단순수리 없는 매물만</label>
+        </div>
+        <div class="listing-grid" id="listingGrid"></div>
+        <div class="empty" id="empty" hidden>
+          조건에 맞는 매물이 없습니다. 다른 차종이나 예산으로 찾아보세요.
+          <br /><button type="button" id="resetBtn">조건 초기화</button>
+        </div>
+        <div class="listing-more" id="listingMore" hidden><button type="button" id="moreBtn"></button></div>
+        <p class="listing-footer" id="listingFooter" hidden><a href="#cards">판매처에서 차종별 최신 매물 검색하기</a></p>
+        <noscript><p>개별 매물 목록은 자바스크립트가 켜져 있을 때 표시됩니다. <a href="#cards">판매처 검색 링크 보기</a></p></noscript>
+      </main>
+      <template id="listingTemplate">
+        <article class="listing">
+          <h3></h3>
+          <p class="listing-meta"></p>
+          <dl class="listing-cost">
+            <div><dt>차값</dt><dd class="listing-price"></dd></div>
+            <div><dt>총 예상 비용</dt><dd class="estimated"></dd></div>
+          </dl>
+          <p class="listing-condition"></p>
+          <a class="listing-report" target="_blank" rel="noopener" hidden>성능기록부 보기</a>
+          <a class="btn secondary listing-link" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="#i-store" /></svg><span></span>
+          </a>
+        </article>
+      </template>
+
+      <section id="cards" aria-labelledby="modelHeading">
+        <div class="sec-head">
+          <h2 id="modelHeading">차종별 구매 가이드</h2>
+          <p>그랜저 IG, LF 쏘나타 등 6개 차종의 장점과 시승할 때 확인할 점을 정리했습니다.</p>
+        </div>
+        <ul class="extra-searches" aria-label="추가 차종 매물 검색">
+          <li><a href="https://car.encar.com/list/car?page=1&amp;search=%7B%22type%22%3A%22car%22%2C%22action%22%3A%22%28And.Hidden.N._.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%EA%B7%B8%EB%9E%9C%EC%A0%80._.Model.%EB%8D%94+%EB%89%B4+%EA%B7%B8%EB%9E%9C%EC%A0%80+IG.%29%29_.Year.range%28201900..202212%29._.Price.range%28500..1671%29._.Mileage.range%280..150000%29._.ServiceMark.EncarDiagnosisP0.%29%22%2C%22title%22%3A%22%EB%8D%94+%EB%89%B4+%EA%B7%B8%EB%9E%9C%EC%A0%80+IG%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22MobileModifiedDate%22%7D" target="_blank" rel="noopener">더 뉴 그랜저 IG 엔카 진단 매물 검색</a></li>
+          <li><a href="https://car.encar.com/list/car?page=1&amp;search=%7B%22type%22%3A%22car%22%2C%22action%22%3A%22%28And.Hidden.N._.CarType.Y._.%28C.Manufacturer.%EA%B8%B0%EC%95%84._.%28C.ModelGroup.K7._.Model.K7+%ED%94%84%EB%A6%AC%EB%AF%B8%EC%96%B4.%29%29_.Year.range%28201900..202112%29._.Price.range%28500..1671%29._.Mileage.range%280..150000%29._.ServiceMark.EncarDiagnosisP0.%29%22%2C%22title%22%3A%22K7+%ED%94%84%EB%A6%AC%EB%AF%B8%EC%96%B4%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22MobileModifiedDate%22%7D" target="_blank" rel="noopener">K7 프리미어 엔카 진단 매물 검색</a></li>
+          <li><a href="https://car.encar.com/list/car?page=1&amp;search=%7B%22type%22%3A%22car%22%2C%22action%22%3A%22%28And.Hidden.N._.CarType.Y._.%28C.Manufacturer.%EA%B8%B0%EC%95%84._.%28C.ModelGroup.K5._.Model.K5+3%EC%84%B8%EB%8C%80.%29%29_.Year.range%28201900..202312%29._.Price.range%28500..1671%29._.Mileage.range%280..150000%29._.ServiceMark.EncarDiagnosisP0.%29%22%2C%22title%22%3A%22K5+3%EC%84%B8%EB%8C%80%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22MobileModifiedDate%22%7D" target="_blank" rel="noopener">K5 3세대 엔카 진단 매물 검색</a></li>
+          <li><a href="https://car.encar.com/list/car?page=1&amp;search=%7B%22type%22%3A%22car%22%2C%22action%22%3A%22%28And.Hidden.N._.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%ED%88%AC%EC%8B%BC._.Model.%ED%88%AC%EC%8B%BC+%28NX4%29.%29%29_.Year.range%28202000..202312%29._.Price.range%28500..1671%29._.Mileage.range%280..150000%29._.ServiceMark.EncarDiagnosisP0.%29%22%2C%22title%22%3A%22%ED%88%AC%EC%8B%BC+%28NX4%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22MobileModifiedDate%22%7D" target="_blank" rel="noopener">투싼 (NX4) 엔카 진단 매물 검색</a></li>
+        </ul>
         <!-- 1순위 -->
-        <article class="card reveal" data-budget="1000" data-body="sedan">
+        <article class="card reveal">
           <div class="card-top">
             <span class="rk">01</span>
             <span class="tag">가장 권하는 차</span>
@@ -771,26 +858,24 @@
               </div>
             </div>
             <div class="buys">
-              <a class="btn primary" id="encar-grandeur" href="#" target="_blank" rel="noopener">
+              <a class="btn primary" id="encar-grandeur" href="https://car.encar.com/list/car?page=1&amp;search=%7B%22type%22%3A%22car%22%2C%22action%22%3A%22%28And.Hidden.N._.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%EA%B7%B8%EB%9E%9C%EC%A0%80._.Model.%EA%B7%B8%EB%9E%9C%EC%A0%80+IG.%29%29_.Year.range%28201600..201912%29._.Price.range%28500..1671%29._.Mileage.range%280..150000%29._.ServiceMark.EncarDiagnosisP0.%29%22%2C%22title%22%3A%22%EA%B7%B8%EB%9E%9C%EC%A0%80+IG%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22MobileModifiedDate%22%7D" target="_blank" rel="noopener">
                 <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
-                <span class="bt">엔카에서 매물 보기<small>그랜저 IG · 2017~2019년식으로 걸러진 목록</small></span>
+                <span class="bt">엔카에서 매물 보기<small>엔카 진단 · 차값 1,671만원 이하</small></span>
               </a>
-              <a class="btn secondary" id="kcar-grandeur" href="#" target="_blank" rel="noopener">
+              <a class="btn secondary" id="kcar-grandeur" href="https://www.kcar.com/bc/search/IntgSearchList?searchWord=%EA%B7%B8%EB%9E%9C%EC%A0%80%20IG" target="_blank" rel="noopener">
                 <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
                 <span class="bt">K카에서 보기<small>그랜저 IG · 직영차는 3개월 보증 무료</small></span>
               </a>
+              <a class="btn secondary" href="https://m.kbchachacha.com/public/web/search/list.kbc?makerCode=101&amp;classCode=1101&amp;carCode=2852&amp;regiDay=201701%2C201912&amp;gas=004001&amp;km=0%2C150000&amp;sellAmt=400%2C1671&amp;diagYn=Y&amp;sort=km" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span class="bt">KB차차차에서 보기<small>KB진단 · 차값 1,671만원 이하</small></span>
+              </a>
             </div>
-            <p class="live">
-              <b>오늘(11/28) 확인한 매물 예</b> — 엔카 ‘그랜저 IG 2.4 모던, 2017년식, 10만3천km, 920만원’,
-              K카 직영 ‘2.4 프리미엄 스페셜, 2016년식, 9만7천km, 1,150만원’.
-              엔카에 그랜저 IG 2,268대, K카에 66대(직영 48대)가 올라와 있었습니다.
-              <span class="warn">※ 예시 매물은 팔리면 사라집니다. 버튼을 누르면 오늘의 목록이 나옵니다.</span>
-            </p>
           </div>
         </article>
 
         <!-- 2순위 -->
-        <article class="card reveal" data-budget="1000" data-body="sedan">
+        <article class="card reveal">
           <div class="card-top">
             <span class="rk">02</span>
             <span class="tag">예산이 가장 여유로운 선택</span>
@@ -824,26 +909,24 @@
               </div>
             </div>
             <div class="buys">
-              <a class="btn primary" id="encar-sonata-lf" href="#" target="_blank" rel="noopener">
+              <a class="btn primary" id="encar-sonata-lf" href="https://car.encar.com/list/car?page=1&amp;search=%7B%22type%22%3A%22car%22%2C%22action%22%3A%22%28And.Hidden.N._.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%EC%8F%98%EB%82%98%ED%83%80._.Model.LF+%EC%8F%98%EB%82%98%ED%83%80.%29%29_.Year.range%28201500..201712%29._.Price.range%28500..1671%29._.Mileage.range%280..150000%29._.ServiceMark.EncarDiagnosisP0.%29%22%2C%22title%22%3A%22LF+%EC%8F%98%EB%82%98%ED%83%80%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22MobileModifiedDate%22%7D" target="_blank" rel="noopener">
                 <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
-                <span class="bt">엔카에서 매물 보기<small>LF 쏘나타 · 2016~2017년식으로 걸러진 목록</small></span>
+                <span class="bt">엔카에서 매물 보기<small>엔카 진단 · 차값 1,671만원 이하</small></span>
               </a>
-              <a class="btn secondary" id="kcar-sonata-lf" href="#" target="_blank" rel="noopener">
+              <a class="btn secondary" id="kcar-sonata-lf" href="https://www.kcar.com/bc/search/IntgSearchList?searchWord=LF%20%EC%8F%98%EB%82%98%ED%83%80" target="_blank" rel="noopener">
                 <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
-                <span class="bt">K카에서 보기<small>LF 쏘나타 · 직영 27대 확인(11/28)</small></span>
+                <span class="bt">K카에서 보기<small>LF 쏘나타 · 직영차 검색</small></span>
+              </a>
+              <a class="btn secondary" href="https://m.kbchachacha.com/public/web/search/list.kbc?makerCode=101&amp;classCode=1108&amp;carCode=2504&amp;regiDay=201601%2C201712&amp;gas=004001&amp;km=0%2C150000&amp;sellAmt=400%2C1671&amp;diagYn=Y&amp;sort=km" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span class="bt">KB차차차에서 보기<small>KB진단 · 차값 1,671만원 이하</small></span>
               </a>
             </div>
-            <p class="live">
-              <b>오늘(11/28) 확인한 매물 예</b> — 엔카 ‘LF 쏘나타 2.0 스마트, 2016년식, 11만9천km, 820만원’,
-              K카 직영 ‘2.0 스마트, 2016년식, 4만6천km, 1,030만원’.
-              K카에 41대(직영 27대)가 올라와 있었습니다.
-              <span class="warn">※ 예시 매물은 팔리면 사라집니다.</span>
-            </p>
           </div>
         </article>
 
         <!-- 3순위 -->
-        <article class="card reveal" data-budget="1000" data-body="sedan">
+        <article class="card reveal">
           <div class="card-top">
             <span class="rk">03</span>
             <span class="tag">그랜저의 쌍둥이</span>
@@ -877,26 +960,24 @@
               </div>
             </div>
             <div class="buys">
-              <a class="btn primary" id="encar-k7" href="#" target="_blank" rel="noopener">
+              <a class="btn primary" id="encar-k7" href="https://car.encar.com/list/car?page=1&amp;search=%7B%22type%22%3A%22car%22%2C%22action%22%3A%22%28And.Hidden.N._.CarType.Y._.%28C.Manufacturer.%EA%B8%B0%EC%95%84._.%28C.ModelGroup.K7._.Model.%EC%98%AC+%EB%89%B4+K7.%29%29_.Year.range%28201600..201912%29._.Price.range%28500..1671%29._.Mileage.range%280..150000%29._.ServiceMark.EncarDiagnosisP0.%29%22%2C%22title%22%3A%22%EC%98%AC+%EB%89%B4+K7%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22MobileModifiedDate%22%7D" target="_blank" rel="noopener">
                 <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
-                <span class="bt">엔카에서 매물 보기<small>올 뉴 K7 · 2017~2018년식으로 걸러진 목록</small></span>
+                <span class="bt">엔카에서 매물 보기<small>엔카 진단 · 차값 1,671만원 이하</small></span>
               </a>
               <a class="btn secondary" id="kcar-k7" href="#" target="_blank" rel="noopener">
                 <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
-                <span class="bt">K카에서 보기<small>올 뉴 K7 · 직영 26대 확인(11/28)</small></span>
+                <span class="bt">K카에서 보기<small>올 뉴 K7 · 직영차 검색</small></span>
+              </a>
+              <a class="btn secondary" href="https://m.kbchachacha.com/public/web/search/list.kbc?makerCode=102&amp;classCode=1173&amp;carCode=2768&amp;regiDay=201701%2C201812&amp;gas=004001&amp;km=0%2C150000&amp;sellAmt=400%2C1671&amp;diagYn=Y&amp;sort=km" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span class="bt">KB차차차에서 보기<small>KB진단 · 차값 1,671만원 이하</small></span>
               </a>
             </div>
-            <p class="live">
-              <b>오늘(11/28) 확인한 매물 예</b> — K카 직영 ‘올 뉴 K7 3.3 GDI 리미티드 플러스, 2017년식, 12만3천km, 950만원’,
-              엔카 ‘올 뉴 K7 2.4 GDI 프레스티지, 2018년식, 13만2천km, 699만원’(2.4는 엔진오일 점검 필수).
-              K카에 38대(직영 26대)가 올라와 있었습니다.
-              <span class="warn">※ 예시 매물은 팔리면 사라집니다.</span>
-            </p>
           </div>
         </article>
 
         <!-- 조건부: DN8 -->
-        <article class="card reveal" data-budget="1200" data-body="sedan">
+        <article class="card reveal">
           <div class="card-top">
             <span class="rk">조건</span>
             <span class="tag">예산을 1,200만원까지 늘릴 때</span>
@@ -931,26 +1012,24 @@
               </div>
             </div>
             <div class="buys">
-              <a class="btn primary" id="encar-sonata-dn8" href="#" target="_blank" rel="noopener">
+              <a class="btn primary" id="encar-sonata-dn8" href="https://car.encar.com/list/car?page=1&amp;search=%7B%22type%22%3A%22car%22%2C%22action%22%3A%22%28And.Hidden.N._.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%EC%8F%98%EB%82%98%ED%83%80._.Model.%EC%8F%98%EB%82%98%ED%83%80+%28DN8%29.%29%29_.Year.range%28201900..202112%29._.Price.range%28500..1671%29._.Mileage.range%280..150000%29._.ServiceMark.EncarDiagnosisP0.%29%22%2C%22title%22%3A%22%EC%8F%98%EB%82%98%ED%83%80+%28DN8%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22MobileModifiedDate%22%7D" target="_blank" rel="noopener">
                 <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
-                <span class="bt">엔카에서 매물 보기<small>쏘나타 DN8 · 2019~2021년식으로 걸러진 목록</small></span>
+                <span class="bt">엔카에서 매물 보기<small>엔카 진단 · 차값 1,671만원 이하</small></span>
               </a>
               <a class="btn secondary" id="kcar-sonata-dn8" href="#" target="_blank" rel="noopener">
                 <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
-                <span class="bt">K카에서 보기<small>쏘나타 DN8 · 직영 102대 확인(11/28)</small></span>
+                <span class="bt">K카에서 보기<small>쏘나타 DN8 · 직영차 검색</small></span>
+              </a>
+              <a class="btn secondary" href="https://m.kbchachacha.com/public/web/search/list.kbc?makerCode=101&amp;classCode=1108&amp;carCode=2994&amp;regiDay=201901%2C202112&amp;gas=004001&amp;km=0%2C150000&amp;sellAmt=400%2C1671&amp;diagYn=Y&amp;sort=km" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span class="bt">KB차차차에서 보기<small>KB진단 · 차값 1,671만원 이하</small></span>
               </a>
             </div>
-            <p class="live">
-              <b>오늘(11/28) 확인한 매물 예</b> — 엔카 ‘2.0 프리미엄 패밀리, 2019년식, 11만6천km, 1,060만원’,
-              K카 직영 ‘2.0 프리미엄 패밀리, 2021년식, 12만6천km, 1,420만원’.
-              K카에 140대(직영 102대)가 올라와 있었습니다.
-              <span class="warn">※ 예시 매물은 팔리면 사라집니다.</span>
-            </p>
           </div>
         </article>
 
         <!-- 조건부: 투싼 -->
-        <article class="card reveal" data-budget="1200" data-body="suv">
+        <article class="card reveal">
           <div class="card-top">
             <span class="rk">조건</span>
             <span class="tag">SUV를 원하실 때 · 유일한 현실적 선택</span>
@@ -985,26 +1064,24 @@
               </div>
             </div>
             <div class="buys">
-              <a class="btn primary" id="encar-tucson" href="#" target="_blank" rel="noopener">
+              <a class="btn primary" id="encar-tucson" href="https://car.encar.com/list/car?page=1&amp;search=%7B%22type%22%3A%22car%22%2C%22action%22%3A%22%28And.Hidden.N._.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%ED%88%AC%EC%8B%BC._.Model.%EC%98%AC+%EB%89%B4+%ED%88%AC%EC%8B%BC.%29%29_.Year.range%28201600..202012%29._.Price.range%28500..1671%29._.Mileage.range%280..150000%29._.ServiceMark.EncarDiagnosisP0.%29%22%2C%22title%22%3A%22%EC%98%AC+%EB%89%B4+%ED%88%AC%EC%8B%BC%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22MobileModifiedDate%22%7D" target="_blank" rel="noopener">
                 <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
-                <span class="bt">엔카에서 매물 보기<small>올 뉴 투싼 · 2018~2020년식으로 걸러진 목록</small></span>
+                <span class="bt">엔카에서 매물 보기<small>엔카 진단 · 차값 1,671만원 이하</small></span>
               </a>
-              <a class="btn secondary" id="kcar-tucson" href="#" target="_blank" rel="noopener">
+              <a class="btn secondary" id="kcar-tucson" href="https://www.kcar.com/bc/search/IntgSearchList?searchWord=%EC%98%AC%20%EB%89%B4%20%ED%88%AC%EC%8B%BC" target="_blank" rel="noopener">
                 <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
-                <span class="bt">K카에서 보기<small>올 뉴 투싼 · 직영 25대 확인(11/28)</small></span>
+                <span class="bt">K카에서 보기<small>올 뉴 투싼 · 직영차 검색</small></span>
+              </a>
+              <a class="btn secondary" href="https://m.kbchachacha.com/public/web/search/list.kbc?makerCode=101&amp;classCode=1129&amp;carCode=2539&amp;regiDay=201801%2C202012&amp;gas=004002&amp;km=0%2C150000&amp;sellAmt=400%2C1671&amp;diagYn=Y&amp;sort=km" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span class="bt">KB차차차에서 보기<small>KB진단 · 차값 1,671만원 이하</small></span>
               </a>
             </div>
-            <p class="live">
-              <b>오늘(11/28) 확인한 매물 예</b> — 엔카 ‘디젤 2.0 2WD 프리미엄, 2019년식, 13만9천km, 1,130만원’,
-              K카 직영 ‘디젤 2.0 모던, 2016년식, 14만km, 910만원’.
-              K카에 37대(직영 25대)가 올라와 있었습니다.
-              <span class="warn">※ 예시 매물은 팔리면 사라집니다.</span>
-            </p>
           </div>
         </article>
 
         <!-- 조건부: K5 -->
-        <article class="card reveal" data-budget="1000" data-body="sedan">
+        <article class="card reveal">
           <div class="card-top">
             <span class="rk">조건</span>
             <span class="tag">예산을 800만원대로 낮출 때</span>
@@ -1039,30 +1116,22 @@
               </div>
             </div>
             <div class="buys">
-              <a class="btn primary" id="encar-k5" href="#" target="_blank" rel="noopener">
+              <a class="btn primary" id="encar-k5" href="https://car.encar.com/list/car?page=1&amp;search=%7B%22type%22%3A%22car%22%2C%22action%22%3A%22%28And.Hidden.N._.CarType.Y._.%28C.Manufacturer.%EA%B8%B0%EC%95%84._.%28C.ModelGroup.K5._.Model.K5+2%EC%84%B8%EB%8C%80.%29%29_.Year.range%28201600..201812%29._.Price.range%28500..1671%29._.Mileage.range%280..150000%29._.ServiceMark.EncarDiagnosisP0.%29%22%2C%22title%22%3A%22K5+2%EC%84%B8%EB%8C%80%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22MobileModifiedDate%22%7D" target="_blank" rel="noopener">
                 <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
-                <span class="bt">엔카에서 매물 보기<small>K5 2세대 · 2016~2018년식으로 걸러진 목록</small></span>
+                <span class="bt">엔카에서 매물 보기<small>엔카 진단 · 차값 1,671만원 이하</small></span>
               </a>
               <a class="btn secondary" id="kcar-k5" href="#" target="_blank" rel="noopener">
                 <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
-                <span class="bt">K카에서 보기<small>K5 2세대 · 직영 16대 확인(11/28)</small></span>
+                <span class="bt">K카에서 보기<small>K5 2세대 · 직영차 검색</small></span>
+              </a>
+              <a class="btn secondary" href="https://m.kbchachacha.com/public/web/search/list.kbc?makerCode=102&amp;classCode=1225&amp;carCode=2683&amp;regiDay=201601%2C201812&amp;gas=004001&amp;km=0%2C150000&amp;sellAmt=400%2C1671&amp;diagYn=Y&amp;sort=km" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span class="bt">KB차차차에서 보기<small>KB진단 · 차값 1,671만원 이하</small></span>
               </a>
             </div>
-            <p class="live">
-              <b>오늘(11/28) 확인한 매물 예</b> — 엔카 ‘K5 2.0 MX 노블레스, 2016년식, 16만1천km, 590만원’(주행 많음),
-              K카 직영 ‘2.0 MX 프레스티지, 2016년식, 15만5천km, 720만원’.
-              K카에 23대(직영 16대)가 올라와 있었습니다.
-              <span class="warn">※ 예시 매물은 팔리면 사라집니다.</span>
-            </p>
           </div>
         </article>
-      </main>
-
-      <div class="empty" id="empty">
-        고르신 조건에 맞는 추천 차가 없습니다.
-        <br />SUV는 1,200만원까지 예산을 늘리실 때만 선택지가 있습니다.
-        <br /><button type="button" id="resetBtn">조건 초기화</button>
-      </div>
+      </section>
 
       <section class="more" aria-label="자세한 내용">
         <div class="sec-head">
@@ -1083,7 +1152,7 @@
               <p class="lab">① 차값 (매물 가격)</p>
               <div class="stepper">
                 <button type="button" id="minus" aria-label="차값 10만원 내리기">−</button>
-                <input type="range" id="priceRange" min="500" max="1600" step="10" value="900" aria-label="차값" />
+                <input type="range" id="priceRange" min="500" max="1800" step="10" value="900" aria-label="차값" />
                 <button type="button" id="plus" aria-label="차값 10만원 올리기">＋</button>
                 <span class="amt" id="priceLabel">900만원</span>
               </div>
@@ -1366,12 +1435,13 @@
               <li><strong>자동차보험료</strong> — 60대·차종별 확정 금액은 확인하지 못했습니다. 다이렉트 견적으로 비교가 필요합니다.</li>
               <li><strong>개별 매물 실거래가</strong> — 모든 가격은 희망가(호가)입니다. 실제 거래가는 상태·흥정에 따라 5~10% 다릅니다.</li>
               <li><strong>LF 쏘나타 2.0의 확정 자동차세</strong> — 최초등록일을 넣어야 정확한 금액이 나옵니다.</li>
-              <li><strong>매물 수</strong> — 이 페이지의 ‘N대’는 2026-11-28에 직접 확인한 값이고, 매일 달라집니다.</li>
+              <li><strong>매물 수</strong> — 추천 매물 수는 상단의 확인일 기준이며, 판매 또는 가격 변경은 각 판매처에서 확인할 수 있습니다.</li>
             </ul>
             <h4>주요 출처</h4>
             <ul class="sources">
               <li>엔카 실매물 검색(2026-11-28 직접 확인): <a href="https://www.encar.com/" target="_blank" rel="noopener">encar.com</a></li>
               <li>K카 실매물 검색(2026-11-28 직접 확인): <a href="https://www.kcar.com/" target="_blank" rel="noopener">kcar.com</a></li>
+              <li>KB차차차 <a href="https://www.kbchachacha.com/public/guide/serviceGuideDiagCar.kbc" target="_blank" rel="noopener">진단차 기준</a> · 엔카 <a href="https://car.encar.com/diagnosis/intro" target="_blank" rel="noopener">진단 기준</a></li>
               <li>그랜저 연식별 시세(카비오, 2026-11-19): <a href="https://all-mikey.com/grandeur-used-car-price-by-year/" target="_blank" rel="noopener">all-mikey.com</a></li>
               <li>그랜저 IG 연비·유지비: <a href="https://www.heydealer.com/blog/grandeur-ig-vs-the-new-grandeur-ig-fuel-economy-maintenance" target="_blank" rel="noopener">heydealer.com</a></li>
               <li>그랜저 IG 고질병·2.4 엔진오일 소모: <a href="https://cardcarcare.com/2%ec%b2%9c%eb%a7%8c%ec%9b%90-%ec%a4%91%ea%b3%a0%ec%b0%a8-%ea%b7%b8%eb%9e%9c%ec%a0%80-ig-vs-%ea%b8%b0%eb%b3%b8-%ec%98%b5%ec%85%98-%eb%8d%94%eb%89%b4%ea%b7%b8%eb%9e%9c%ec%a0%80/" target="_blank" rel="noopener">cardcarcare.com</a> · <a href="https://chaworld.tistory.com/668" target="_blank" rel="noopener">chaworld.tistory.com</a></li>
@@ -1395,38 +1465,12 @@
 
       <footer>
         <p>조사 기준일 2026년 11월 28일 · 전국 온라인 매물 기준 · 모든 가격은 판매자 희망가이며 실거래가와 다를 수 있습니다.</p>
-        <p>매물은 하루에도 팔리고 새로 올라옵니다. 버튼을 누르면 오늘의 목록이 열립니다.</p>
+        <p>개별 매물의 판매 여부, 최신 가격과 이력은 판매처 상세에서 확인할 수 있습니다.</p>
       </footer>
     </div>
 
     <script>
       (function () {
-        /* ── 실제 검색 링크 (2026-11-28 브라우저에서 직접 열어 확인) ── */
-        var LINKS = {
-          "encar-grandeur":
-            "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%EA%B7%B8%EB%9E%9C%EC%A0%80._.Model.%EA%B7%B8%EB%9E%9C%EC%A0%80%20IG.%29%29%29_.Year.range%28201700..201912%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
-          "encar-sonata-lf":
-            "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%EC%8F%98%EB%82%98%ED%83%80.%29%29_.Year.range%28201600..201712%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
-          "encar-k7":
-            "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%EA%B8%B0%EC%95%84._.ModelGroup.K7.%29%29_.Year.range%28201700..201812%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
-          "encar-sonata-dn8":
-            "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%EC%8F%98%EB%82%98%ED%83%80.%29%29_.Year.range%28201900..202112%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
-          "encar-tucson":
-            "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%ED%88%AC%EC%8B%BC.%29%29_.Year.range%28201800..202012%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
-          "encar-k5":
-            "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%EA%B8%B0%EC%95%84._.ModelGroup.K5.%29%29_.Year.range%28201600..201812%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
-          "kcar-grandeur": "https://www.kcar.com/bc/search/IntgSearchList?searchWord=%EA%B7%B8%EB%9E%9C%EC%A0%80%20IG",
-          "kcar-sonata-lf": "https://www.kcar.com/bc/search/IntgSearchList?searchWord=LF%20%EC%8F%98%EB%82%98%ED%83%80",
-          "kcar-k7": "https://www.kcar.com/bc/search/IntgSearchList?searchWord=%EC%98%AC%20%EB%89%B4%20K7",
-          "kcar-sonata-dn8": "https://www.kcar.com/bc/search/IntgSearchList?searchWord=%EC%8F%98%EB%82%98%ED%83%80%20DN8",
-          "kcar-tucson": "https://www.kcar.com/bc/search/IntgSearchList?searchWord=%EC%98%AC%20%EB%89%B4%20%ED%88%AC%EC%8B%BC",
-          "kcar-k5": "https://www.kcar.com/bc/search/IntgSearchList?searchWord=K5%202%EC%84%B8%EB%8C%80"
-        };
-        Object.keys(LINKS).forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.setAttribute("href", LINKS[id]);
-        });
-
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
         var progress = document.getElementById("progress");
         var sticky = document.getElementById("sticky");
@@ -1437,89 +1481,152 @@
         var html = document.documentElement;
         var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
 
-        /* ── 조건 고르기 ── */
-        var cardsEl = document.getElementById("cards");
-        var cards = Array.prototype.slice.call(document.querySelectorAll("#cards .card"));
+        /* ── 추천 매물 필터 ── */
         var resultLine = document.getElementById("resultLine");
+        var listingGrid = document.getElementById("listingGrid");
+        var listingTemplate = document.getElementById("listingTemplate");
+        var modelFilter = document.getElementById("modelFilter");
+        var listingOrder = document.getElementById("listingOrder");
+        var minorFilter = document.getElementById("minorFilter");
         var empty = document.getElementById("empty");
-        var state = { budget: "all", body: "all" };
+        var listingMore = document.getElementById("listingMore");
+        var moreBtn = document.getElementById("moreBtn");
+        var stickyMatches = document.getElementById("stickyMatches");
+        var sourceNames = { encar: "엔카", kcar: "K카", kb: "KB차차차" };
+        var state = { budget: 1900, body: "all" };
+        var filterButtons = chooser.querySelectorAll("button[data-budget], button[data-body]");
+        var pageSize = 12;
+        var limit = pageSize;
+        var listings = null;
+        var models = {};
+        var bodyLabels = { all: "전체 차체", sedan: "세단", suv: "SUV" };
 
-        var BUDGET_LONG = { all: "전체 예산", "1000": "1,000만원 이하", "1200": "1,200만원까지" };
-        var BUDGET_SHORT = { all: "전체", "1000": "1,000 이하", "1200": "1,200 이하" };
-        var BODY_LONG = { all: "전체 차체", sedan: "승용차(세단)", suv: "SUV" };
-        var BODY_SHORT = { all: "전체", sedan: "세단", suv: "SUV" };
-
-        function visible(card) {
-          var b = card.getAttribute("data-budget");
-          var t = card.getAttribute("data-body");
-          var budgetOk =
-            state.budget === "all" ||
-            (state.budget === "1000" && b === "1000") ||
-            (state.budget === "1200" && (b === "1000" || b === "1200"));
-          var bodyOk = state.body === "all" || state.body === t;
-          return budgetOk && bodyOk;
+        function estimatedTransfer(price) {
+          return Math.round(price * 0.077);
         }
 
-        function render(animate) {
-          var n = 0;
-          cards.forEach(function (card) {
-            var ok = visible(card);
-            card.style.display = ok ? "" : "none";
-            if (ok) n++;
-          });
-          empty.style.display = n ? "none" : "block";
+        function estimatedTotal(price) {
+          return price + estimatedTransfer(price) + 100;
+        }
 
-          var label;
-          if (state.budget === "all" && state.body === "all") label = "추천 3대와 조건부 3대를 모두 보여드립니다.";
-          else if (state.budget === "1000") label = "1,000만원 이하에서 고를 만한 차 " + n + "대를 보여드립니다.";
-          else if (state.budget === "1200") label = "1,200만원까지에서 고를 만한 차 " + n + "대를 보여드립니다.";
-          else label = "조건에 맞는 차 " + n + "대를 보여드립니다.";
-          if (state.body === "suv") label = label.replace("차 ", "SUV ");
-          resultLine.innerHTML = "<b>" + n + "대</b> — " + label;
-
-          stickyCond.textContent = BUDGET_LONG[state.budget] + " · " + BODY_LONG[state.body];
-          stickyCondMin.textContent = BUDGET_SHORT[state.budget] + " · " + BODY_SHORT[state.body];
-          stickyCount.textContent = n;
-
-          if (animate && !reduce.matches) {
-            cardsEl.classList.remove("swap");
-            void cardsEl.offsetWidth;
-            cardsEl.classList.add("swap");
+        function listingCard(listing) {
+          var card = listingTemplate.content.cloneNode(true);
+          var name = models[listing.model].name + " " + listing.trim;
+          var source = sourceNames[listing.source];
+          var date = listing.registration.split("-");
+          var registration = date[0] + "년 " + Number(date[1]) + "월 등록";
+          if (Number(date[0]) !== listing.year) registration += " (" + listing.year + "년형)";
+          var heading = card.querySelector("h3");
+          heading.textContent = name;
+          heading.tabIndex = -1;
+          card.querySelector(".listing-meta").textContent = [registration, fmt(listing.mileage) + "km", listing.fuel, listing.region].join(" · ");
+          card.querySelector(".listing-price").textContent = fmt(listing.price) + "만원";
+          card.querySelector(".estimated").textContent = "약 " + fmt(estimatedTotal(listing.price)) + "만원";
+          card.querySelector(".listing-condition").textContent = listing.condition.join(" · ");
+          var link = card.querySelector(".listing-link");
+          link.href = listing.url;
+          link.querySelector("span").textContent = source + " 상세 보기";
+          link.setAttribute("aria-label", name + " " + source + " 상세 보기 (새 탭)");
+          if (listing.inspectionUrl) {
+            var report = card.querySelector(".listing-report");
+            report.href = listing.inspectionUrl;
+            report.setAttribute("aria-label", name + " 성능기록부 보기 (새 탭)");
+            report.hidden = false;
           }
+          return card;
         }
 
-        function resetState() {
-          state = { budget: "all", body: "all" };
-          document.querySelectorAll("[data-budget]").forEach(function (b) {
-            b.setAttribute("aria-pressed", b.getAttribute("data-budget") === "all" ? "true" : "false");
+        function renderListings() {
+          var budget = fmt(state.budget) + "만원 이하";
+          stickyCond.textContent = budget + " · " + bodyLabels[state.body];
+          stickyCondMin.textContent = fmt(state.budget) + "만" + (state.body === "all" ? "" : " · " + bodyLabels[state.body]);
+          filterButtons.forEach(function (button) {
+            var key = button.dataset.budget ? "budget" : "body";
+            button.setAttribute("aria-pressed", String(button.dataset[key] === String(state[key])));
           });
-          document.querySelectorAll("[data-body]").forEach(function (b) {
-            b.setAttribute("aria-pressed", b.getAttribute("data-body") === "all" ? "true" : "false");
+          if (!listings) return;
+
+          var matches = listings.filter(function (listing) {
+            return estimatedTotal(listing.price) <= state.budget &&
+              (state.body === "all" || models[listing.model].body === state.body) &&
+              (modelFilter.value === "all" || modelFilter.value === listing.model) &&
+              (!minorFilter.checked || !listing.minor);
           });
-          render(true);
+          var sorters = {
+            price: function (a, b) { return a.price - b.price; },
+            mileage: function (a, b) { return a.mileage - b.mileage; },
+            recent: function (a, b) { return b.registration.localeCompare(a.registration); }
+          };
+          var sorter = sorters[listingOrder.value];
+          if (sorter) matches.sort(sorter);
+
+          var cards = document.createDocumentFragment();
+          matches.slice(0, limit).forEach(function (listing) { cards.appendChild(listingCard(listing)); });
+          listingGrid.replaceChildren(cards);
+          var count = document.createElement("b");
+          count.textContent = fmt(matches.length) + "대";
+          resultLine.replaceChildren("조건에 맞는 매물 ", count);
+          stickyCount.textContent = fmt(matches.length);
+          stickyMatches.hidden = false;
+          empty.hidden = matches.length > 0;
+          listingMore.hidden = matches.length <= limit;
+          moreBtn.textContent = "매물 " + Math.min(pageSize, Math.max(0, matches.length - limit)) + "대 더 보기 (" + Math.min(limit, matches.length) + "/" + matches.length + "대)";
         }
 
-        document.querySelectorAll("[data-budget]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            if (state.budget === btn.getAttribute("data-budget")) return;
-            state.budget = btn.getAttribute("data-budget");
-            document.querySelectorAll("[data-budget]").forEach(function (b) {
-              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-            });
-            render(true);
+        function applyFilters() {
+          limit = pageSize;
+          renderListings();
+        }
+
+        filterButtons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            var key = button.dataset.budget ? "budget" : "body";
+            state[key] = key === "budget" ? Number(button.dataset.budget) : button.dataset.body;
+            applyFilters();
           });
         });
-        document.querySelectorAll("[data-body]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            if (state.body === btn.getAttribute("data-body")) return;
-            state.body = btn.getAttribute("data-body");
-            document.querySelectorAll("[data-body]").forEach(function (b) {
-              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-            });
-            render(true);
-          });
+        modelFilter.addEventListener("change", applyFilters);
+        listingOrder.addEventListener("change", applyFilters);
+        minorFilter.addEventListener("change", applyFilters);
+        document.getElementById("resetBtn").addEventListener("click", function () {
+          state = { budget: 1900, body: "all" };
+          modelFilter.value = "all";
+          listingOrder.value = "recommended";
+          minorFilter.checked = false;
+          applyFilters();
+          modelFilter.focus();
         });
-        document.getElementById("resetBtn").addEventListener("click", resetState);
+        moreBtn.addEventListener("click", function () {
+          var previousLimit = limit;
+          limit += pageSize;
+          renderListings();
+          listingGrid.children[previousLimit].querySelector("h3").focus();
+        });
+
+        function loadListings() {
+          fetch("listings.json").then(function (response) {
+            if (!response.ok) throw new Error("매물 목록 HTTP " + response.status);
+            return response.json();
+          }).then(function (snapshot) {
+            snapshot.models.forEach(function (model) {
+              models[model.id] = model;
+              modelFilter.add(new Option(model.name, model.id));
+            });
+            listings = snapshot.listings;
+            renderListings();
+            var checked = document.getElementById("listingDate");
+            checked.textContent = snapshot.checkedOn.replaceAll("-", ". ") + " 확인 · 판매 여부와 최신 가격은 상세에서 확인하세요.";
+            checked.hidden = false;
+            document.getElementById("listingTools").hidden = false;
+            document.getElementById("listingFooter").hidden = false;
+          }).catch(function () {
+            var link = document.createElement("a");
+            link.href = "#cards";
+            link.textContent = "차종별 판매처 검색";
+            resultLine.replaceChildren("추천 매물을 불러올 수 없습니다. ", link);
+            document.getElementById("listingFooter").hidden = false;
+          });
+        }
 
         /* ── 스크롤 진행선 + 따라오는 요약 바 ── */
         var ticking = false;
@@ -1626,7 +1733,7 @@
 
         function updateCalc() {
           var price = parseInt(range.value, 10);
-          var reg = Math.round(price * 0.077);
+          var reg = estimatedTransfer(price);
           animateTo(priceLabel, price, function (v) { return fmt(v) + "만원"; });
           animateTo(rowPrice, price, function (v) { return fmt(v) + "만원"; });
           animateTo(rowReg, reg, function (v) { return "약 " + fmt(v) + "만원"; });
@@ -1653,7 +1760,7 @@
         });
 
         updateCalc();
-        render(false);
+        loadListings();
         onScroll();
       })();
     </script>
