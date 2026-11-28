@@ -4,17 +4,20 @@
     {
       "id": "grandeur",
       "name": "그랜저 IG",
-      "body": "sedan"
+      "body": "sedan",
+      "examplePhoto": "assets/car0.webp"
     },
     {
       "id": "sonata-lf",
       "name": "LF 쏘나타",
-      "body": "sedan"
+      "body": "sedan",
+      "examplePhoto": "assets/car1.webp"
     },
     {
       "id": "k7",
       "name": "올 뉴 K7",
-      "body": "sedan"
+      "body": "sedan",
+      "examplePhoto": "assets/car2.webp"
     },
     {
       "id": "grandeur-new",
@@ -29,12 +32,14 @@
     {
       "id": "sonata-dn8",
       "name": "쏘나타 DN8",
-      "body": "sedan"
+      "body": "sedan",
+      "examplePhoto": "assets/car3.jpeg"
     },
     {
       "id": "tucson",
       "name": "올 뉴 투싼",
-      "body": "suv"
+      "body": "suv",
+      "examplePhoto": "assets/car4.jpeg"
     },
     {
       "id": "k5-dl3",
@@ -49,7 +54,8 @@
     {
       "id": "k5",
       "name": "K5 2세대",
-      "body": "sedan"
+      "body": "sedan",
+      "examplePhoto": "assets/car5.jpeg"
     }
   ],
   "listings": [
@@ -70,7 +76,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43045029"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43045029",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture04/pic4304/43045029_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261029094114"
     },
     {
       "model": "sonata-lf",
@@ -89,7 +96,8 @@
         "외판 단순수리 없음",
         "내 차 보험 처리 1건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kbchachacha.com/IMG/carimg/l/img06/img2886/28865841_11136657258216407.jpeg?width=720"
     },
     {
       "model": "k7",
@@ -108,7 +116,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=41959392"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=41959392",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture05/pic4195/41959392_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260504141020"
     },
     {
       "model": "grandeur-new",
@@ -126,7 +135,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture03/pic6143/kcar_61435520_001.jpg"
     },
     {
       "model": "k7-premier",
@@ -144,7 +154,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61440080_001.jpg"
     },
     {
       "model": "sonata-dn8",
@@ -163,7 +174,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43068921"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43068921",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture06/pic4306/43068921_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261102113816"
     },
     {
       "model": "tucson",
@@ -182,7 +194,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43204400"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43204400",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture10/pic4320/43204400_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261123142640"
     },
     {
       "model": "k5-dl3",
@@ -201,7 +214,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42025616"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42025616",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture02/pic4202/42025616_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260515143528"
     },
     {
       "model": "tucson-nx4",
@@ -219,7 +233,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 1건 · 합계 582,085원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/10/067/61430359_2/main/main780.jpg"
     },
     {
       "model": "k5",
@@ -238,7 +253,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42821876"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42821876",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture02/pic4282/42821876_027.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261001122155"
     },
     {
       "model": "grandeur",
@@ -257,7 +273,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43057286"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43057286",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture05/pic4305/43057286_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261102172516"
     },
     {
       "model": "sonata-lf",
@@ -276,7 +293,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42826239"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42826239",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture02/pic4282/42826239_027.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261006122603"
     },
     {
       "model": "k7",
@@ -295,7 +313,8 @@
         "외판 단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kbchachacha.com/IMG/carimg/l/img04/img2894/28940735_13112158291931553.jpeg?width=720"
     },
     {
       "model": "grandeur-new",
@@ -314,7 +333,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42706270"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42706270",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture10/pic4270/42706270_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260910093936"
     },
     {
       "model": "k7-premier",
@@ -333,7 +353,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43108457"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43108457",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture10/pic4310/43108457_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261106182515"
     },
     {
       "model": "sonata-dn8",
@@ -352,7 +373,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43119329"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43119329",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture01/pic4311/43119329_027.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261109163219"
     },
     {
       "model": "tucson",
@@ -371,7 +393,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42536798"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42536798",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture03/pic4253/42536798_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260812141518"
     },
     {
       "model": "k5-dl3",
@@ -389,7 +412,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 1건 · 합계 758,708원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/093/61440668_1/main/main780.jpg"
     },
     {
       "model": "k5",
@@ -408,7 +432,8 @@
         "외판 단순수리 있음",
         "내 차 보험 처리 0건"
       ],
-      "minor": true
+      "minor": true,
+      "photoUrl": "https://img.kbchachacha.com/IMG/carimg/l/img02/img2862/28627303_4389681216875030.jpeg?width=720"
     },
     {
       "model": "grandeur",
@@ -427,7 +452,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43081599"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43081599",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture08/pic4308/43081599_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261104092721"
     },
     {
       "model": "sonata-lf",
@@ -446,7 +472,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42813300"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42813300",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture01/pic4281/42813300_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261001101906"
     },
     {
       "model": "k7",
@@ -465,7 +492,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43172431"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43172431",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture07/pic4317/43172431_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261118123650"
     },
     {
       "model": "grandeur-new",
@@ -483,7 +511,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 2건 · 합계 1,562,290원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture03/pic6143/kcar_61437744_001.jpg"
     },
     {
       "model": "k7-premier",
@@ -502,7 +531,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42224564"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42224564",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture02/pic4222/42224564_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260622135652"
     },
     {
       "model": "sonata-dn8",
@@ -521,7 +551,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42614111"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42614111",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture01/pic4261/42614111_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260827160309"
     },
     {
       "model": "tucson",
@@ -540,7 +571,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42887880"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42887880",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture08/pic4288/42887880_027.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261013182117"
     },
     {
       "model": "k5",
@@ -558,7 +590,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61444205_001.jpg"
     },
     {
       "model": "grandeur",
@@ -577,7 +610,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43086845"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43086845",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture08/pic4308/43086845_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261103182427"
     },
     {
       "model": "sonata-lf",
@@ -595,7 +629,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 1건 · 합계 263,020원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture03/pic6143/kcar_61436474_001.jpg"
     },
     {
       "model": "k7",
@@ -613,7 +648,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/075/61443725_1/main/main780.jpg"
     },
     {
       "model": "k7-premier",
@@ -632,7 +668,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43105863"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43105863",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture10/pic4310/43105863_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261106153408"
     },
     {
       "model": "sonata-dn8",
@@ -650,7 +687,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 1건 · 합계 969,353원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61443678_001.jpg"
     },
     {
       "model": "tucson",
@@ -669,7 +707,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43006910"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43006910",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture10/pic4300/43006910_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261023143137"
     },
     {
       "model": "k5",
@@ -688,7 +727,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43196154"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43196154",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture09/pic4319/43196154_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261120135755"
     },
     {
       "model": "grandeur",
@@ -707,7 +747,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43091780"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43091780",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture09/pic4309/43091780_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261104154857"
     },
     {
       "model": "sonata-lf",
@@ -726,7 +767,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42575776"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42575776",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture07/pic4257/42575776_027.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260821160714"
     },
     {
       "model": "k7",
@@ -745,7 +787,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43122937"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43122937",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture02/pic4312/43122937_027.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261110132453"
     },
     {
       "model": "k7-premier",
@@ -764,7 +807,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43171341"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43171341",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture07/pic4317/43171341_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261118140858"
     },
     {
       "model": "sonata-dn8",
@@ -783,7 +827,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43234515"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43234515",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture03/pic4323/43234515_027.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261127144224"
     },
     {
       "model": "tucson",
@@ -801,7 +846,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/10/140/61426665_2/main/main780.jpg"
     },
     {
       "model": "k5",
@@ -820,7 +866,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43187472"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43187472",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture08/pic4318/43187472_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261119153539"
     },
     {
       "model": "grandeur",
@@ -839,7 +886,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42521388"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42521388",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture02/pic4252/42521388_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260811161403"
     },
     {
       "model": "sonata-lf",
@@ -858,7 +906,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=39331791"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=39331791",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture03/pic3933/39331791_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20250328143617"
     },
     {
       "model": "k7",
@@ -877,7 +926,8 @@
         "외판 단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kbchachacha.com/IMG/carimg/l/img10/img2890/28901555_11986846208030091.jpeg?width=720"
     },
     {
       "model": "sonata-dn8",
@@ -896,7 +946,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42875199"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42875199",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture07/pic4287/42875199_027.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261012151027"
     },
     {
       "model": "tucson",
@@ -915,7 +966,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43181391"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43181391",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture08/pic4318/43181391_027.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261119103550"
     },
     {
       "model": "k5",
@@ -934,7 +986,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43244835"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43244835",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture04/pic4324/43244835_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261127150849"
     },
     {
       "model": "grandeur",
@@ -953,7 +1006,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43017049"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43017049",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture01/pic4301/43017049_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261026134303"
     },
     {
       "model": "sonata-lf",
@@ -971,7 +1025,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture03/pic6143/kcar_61437241_001.jpg"
     },
     {
       "model": "k7",
@@ -989,7 +1044,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 1건 · 합계 561,239원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/174/61441726_1/main/main780.jpg"
     },
     {
       "model": "sonata-dn8",
@@ -1007,7 +1063,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 1건 · 합계 807,007원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61443938_001.jpg"
     },
     {
       "model": "tucson",
@@ -1026,7 +1083,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43027962"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43027962",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture02/pic4302/43027962_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261027164325"
     },
     {
       "model": "k5",
@@ -1045,7 +1103,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43185962"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43185962",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture08/pic4318/43185962_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261119153422"
     },
     {
       "model": "grandeur",
@@ -1064,7 +1123,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42403725"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42403725",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture10/pic4240/42403725_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260721154248"
     },
     {
       "model": "sonata-lf",
@@ -1083,7 +1143,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42971160"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42971160",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture07/pic4297/42971160_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261021145056"
     },
     {
       "model": "k7",
@@ -1101,7 +1162,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 1건 · 합계 217,800원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/10/168/61410477_1/main/main780.jpg"
     },
     {
       "model": "sonata-dn8",
@@ -1120,7 +1182,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=41623950"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=41623950",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture02/pic4162/41623950_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260309163601"
     },
     {
       "model": "tucson",
@@ -1139,7 +1202,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43068922"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43068922",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture06/pic4306/43068922_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261103141414"
     },
     {
       "model": "k5",
@@ -1157,7 +1221,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/167/61444069_1/main/main780.jpg"
     },
     {
       "model": "grandeur",
@@ -1175,7 +1240,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61441074_001.jpg"
     },
     {
       "model": "sonata-lf",
@@ -1194,7 +1260,8 @@
         "외판 단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kbchachacha.com/IMG/carimg/l/img02/img2882/28823707_10073752055257746.jpeg?width=720"
     },
     {
       "model": "k7",
@@ -1213,7 +1280,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42974818"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42974818",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture07/pic4297/42974818_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261021161036"
     },
     {
       "model": "sonata-dn8",
@@ -1231,7 +1299,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 1건 · 합계 690,783원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/087/61441449_1/main/main780.jpg"
     },
     {
       "model": "tucson",
@@ -1249,7 +1318,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61441526_001.jpg"
     },
     {
       "model": "k5",
@@ -1268,7 +1338,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43156436"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43156436",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture05/pic4315/43156436_027.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261116163836"
     },
     {
       "model": "grandeur",
@@ -1286,7 +1357,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61443513_001.jpg"
     },
     {
       "model": "sonata-lf",
@@ -1305,7 +1377,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43137734"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43137734",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture03/pic4313/43137734_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261112110826"
     },
     {
       "model": "k7",
@@ -1324,7 +1397,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=41765494"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=41765494",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture06/pic4176/41765494_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260331141735"
     },
     {
       "model": "sonata-dn8",
@@ -1343,7 +1417,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43203937"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43203937",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture10/pic4320/43203937_027.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261123142126"
     },
     {
       "model": "tucson",
@@ -1361,7 +1436,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/093/61436110_1/main/main780.jpg"
     },
     {
       "model": "k5",
@@ -1380,7 +1456,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42727473"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42727473",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture02/pic4272/42727473_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260915170753"
     },
     {
       "model": "grandeur",
@@ -1398,7 +1475,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture03/pic6143/kcar_61439410_001.jpg"
     },
     {
       "model": "sonata-lf",
@@ -1417,7 +1495,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=41461683"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=41461683",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture06/pic4146/41461683_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260205113113"
     },
     {
       "model": "k7",
@@ -1436,7 +1515,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43068039"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43068039",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture06/pic4306/43068039_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261102135515"
     },
     {
       "model": "sonata-dn8",
@@ -1454,7 +1534,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/174/61442954_1/main/main780.jpg"
     },
     {
       "model": "tucson",
@@ -1472,7 +1553,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/09/148/61412982_1/main/main780.jpg"
     },
     {
       "model": "grandeur",
@@ -1490,7 +1572,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 1건 · 합계 414,179원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture03/pic6143/kcar_61434951_001.jpg"
     },
     {
       "model": "sonata-lf",
@@ -1508,7 +1591,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61441383_001.jpg"
     },
     {
       "model": "k7",
@@ -1526,7 +1610,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61444192_001.jpg"
     },
     {
       "model": "sonata-dn8",
@@ -1544,7 +1629,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 1건 · 합계 1,150,706원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/014/61440384_1/main/main780.jpg"
     },
     {
       "model": "tucson",
@@ -1562,7 +1648,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture02/pic6142/kcar_61421295_001.jpg"
     },
     {
       "model": "grandeur",
@@ -1581,7 +1668,8 @@
         "외판 단순수리 없음",
         "내 차 보험 처리 1건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kbchachacha.com/IMG/carimg/l/img05/img2895/28955324_13543032461273515.jpeg?width=720"
     },
     {
       "model": "sonata-lf",
@@ -1600,7 +1688,8 @@
         "외판 단순수리 있음",
         "내 차 보험 처리 1건"
       ],
-      "minor": true
+      "minor": true,
+      "photoUrl": "https://img.kbchachacha.com/IMG/carimg/l/img06/img2876/28766820_8186606944621968.jpeg?width=720"
     },
     {
       "model": "k7",
@@ -1619,7 +1708,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42391151"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42391151",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture09/pic4239/42391151_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260722105724"
     },
     {
       "model": "tucson",
@@ -1638,7 +1728,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42106153"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42106153",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture10/pic4210/42106153_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260601150505"
     },
     {
       "model": "grandeur",
@@ -1656,7 +1747,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/104/61441612_1/main/main780.jpg"
     },
     {
       "model": "k7",
@@ -1675,7 +1767,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43219578"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43219578",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture01/pic4321/43219578_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261126221607"
     },
     {
       "model": "tucson",
@@ -1694,7 +1787,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42893305"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42893305",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture09/pic4289/42893305_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261013184121"
     },
     {
       "model": "grandeur",
@@ -1713,7 +1807,8 @@
         "외판 단순수리 없음",
         "내 차 보험 처리 1건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kbchachacha.com/IMG/carimg/l/img09/img2899/28995626_14476469224977621.jpeg?width=720"
     },
     {
       "model": "k7",
@@ -1732,7 +1827,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43202285"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43202285",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture10/pic4320/43202285_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261123144611"
     },
     {
       "model": "tucson",
@@ -1750,7 +1846,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/10/081/61426543_1/main/main780.jpg"
     },
     {
       "model": "grandeur",
@@ -1769,7 +1866,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42822587"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42822587",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture02/pic4282/42822587_027.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261001145727"
     },
     {
       "model": "k7",
@@ -1788,7 +1886,8 @@
         "외판 단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kbchachacha.com/IMG/carimg/l/img02/img2872/28720542_6965035125212780.jpeg?width=720"
     },
     {
       "model": "tucson",
@@ -1806,7 +1905,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 1건 · 합계 599,287원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture02/pic6142/kcar_61428872_001.jpg"
     },
     {
       "model": "grandeur",
@@ -1824,7 +1924,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/142/61442610_1/main/main780.jpg"
     },
     {
       "model": "k7",
@@ -1843,7 +1944,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=41666518"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=41666518",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture06/pic4166/41666518_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260317104041"
     },
     {
       "model": "tucson",
@@ -1861,7 +1963,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 1건 · 합계 936,268원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture03/pic6143/kcar_61439423_001.jpg"
     },
     {
       "model": "grandeur",
@@ -1879,7 +1982,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/164/61438996_1/main/main780.jpg"
     },
     {
       "model": "k7",
@@ -1898,7 +2002,8 @@
         "외판 단순수리 있음"
       ],
       "minor": true,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42082743"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42082743",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture08/pic4208/42082743_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260528181934"
     },
     {
       "model": "tucson",
@@ -1917,7 +2022,8 @@
         "외판 단순수리 없음"
       ],
       "minor": false,
-      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43043388"
+      "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43043388",
+      "photoUrl": "https://ci.encar.com/carpicture/carpicture04/pic4304/43043388_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20261029141121"
     },
     {
       "model": "k7",
@@ -1935,7 +2041,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61443038_001.jpg"
     },
     {
       "model": "k7",
@@ -1953,7 +2060,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 0건"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/174/61442875_1/main/main780.jpg"
     },
     {
       "model": "k7",
@@ -1971,7 +2079,8 @@
         "기록부상 골격 사고·단순수리 없음",
         "내 차 보험 처리 2건 · 합계 1,446,680원"
       ],
-      "minor": false
+      "minor": false,
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/129/61441538_1/main/main780.jpg"
     }
   ]
 }

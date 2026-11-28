@@ -243,6 +243,17 @@
         border-radius: var(--r);
         scroll-margin-top: 76px;
       }
+      .listing-figure { margin: 0 0 4px; }
+      .listing-photo {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: contain;
+        background: var(--bg);
+        border-radius: var(--r);
+      }
+      .listing-figure figcaption { margin-top: 4px; font-size: 16px; color: var(--ink2); }
       .listing h3 { font-size: 21px; font-weight: 900; overflow-wrap: break-word; }
       .listing p { margin: 0; }
       .listing-meta, .listing-condition { font-size: 16px; color: var(--ink2); line-height: 1.55; }
@@ -833,6 +844,10 @@
       </main>
       <template id="listingTemplate">
         <article class="listing">
+          <figure class="listing-figure" hidden>
+            <img class="listing-photo" width="640" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" />
+            <figcaption hidden>차종 예시 사진</figcaption>
+          </figure>
           <h3></h3>
           <p class="listing-meta"></p>
           <dl class="listing-cost">
@@ -1545,9 +1560,36 @@
           return price + estimatedTransfer(price) + 100;
         }
 
+        function showListingPhoto(card, listing, name) {
+          var model = models[listing.model];
+          var example = model.examplePhoto;
+          if (!listing.photoUrl && !example) return;
+
+          var figure = card.querySelector(".listing-figure");
+          var image = figure.querySelector("img");
+          var caption = figure.querySelector("figcaption");
+
+          function setPhoto(url, isExample) {
+            image.alt = isExample ? model.name + " 차종 예시 사진" : name + " 매물 사진";
+            caption.hidden = !isExample;
+            image.src = url;
+          }
+
+          image.addEventListener("error", function () {
+            if (example && image.getAttribute("src") !== example) {
+              setPhoto(example, true);
+            } else {
+              figure.hidden = true;
+            }
+          });
+          figure.hidden = false;
+          setPhoto(listing.photoUrl || example, !listing.photoUrl);
+        }
+
         function listingCard(listing) {
           var card = listingTemplate.content.cloneNode(true);
           var name = models[listing.model].name + " " + listing.trim;
+          showListingPhoto(card, listing, name);
           var source = sourceNames[listing.source];
           var date = listing.registration.split("-");
           var registration = date[0] + "년 " + Number(date[1]) + "월 등록";
