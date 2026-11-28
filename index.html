@@ -209,9 +209,13 @@
 
       /* ── 개별 매물 ── */
       [hidden] { display: none !important; }
-      #listings, #cards { scroll-margin-top: 76px; }
+      #listings, #cards, #kcar-comparison { scroll-margin-top: 76px; }
       .listings { margin-bottom: 38px; }
       .listings .sec-head .src { margin-top: 6px; }
+      .kcar-comparison { margin-bottom: 18px; border-left: 3px solid var(--accent); }
+      .kcar-comparison summary { grid-template-columns: minmax(0, 1fr) 22px; }
+      .kcar-comparison summary small { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; color: var(--ink2); }
+      .kcar-comparison .detail-body > :last-child { margin-bottom: 0; }
       .listing-tools { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 16px; }
       .listing-tools label { display: grid; gap: 4px; flex: 1 1 140px; min-width: 0; font-weight: 700; }
       .listing-tools .listing-toggle { display: flex; align-items: center; gap: 8px; flex-basis: 100%; min-height: 44px; font-size: 16px; cursor: pointer; }
@@ -770,9 +774,40 @@
         <div class="sec-head">
           <h2 id="listingsHeading">추천 매물</h2>
           <p>차량별로 판매처 진단과 성능기록부를 대조했습니다. <a href="#cards">차종별 구매 가이드 보기</a></p>
-          <p class="src">총 예상 비용 = 차값 + 예상 이전비 7.7% + 정비 예비비 100만원. 보험료·탁송비·판매처 수수료는 별도입니다.</p>
+          <p class="src">총 예상 비용은 차값, 예상 이전비 7.7%, 정비 예비비 100만원을 합한 값입니다. 보험료·탁송비·판매처 수수료·선택 보증료는 별도입니다.</p>
           <p class="src" id="listingDate" hidden></p>
         </div>
+        <details class="kcar-comparison">
+          <summary>
+            <span>K카 직영에 더 내도 될까요?<small>비슷한 차라면 최종 견적 차이 50만원까지 K카 직영 우선</small></span>
+            <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+          </summary>
+          <div class="detail-body">
+            <h3 id="kcar-comparison" tabindex="-1">K카에 더 내도 되는 기준</h3>
+            <p class="src">2026년 11월 28일 확인 · 총예산 1,900만원, 정비 예비비 100만원을 기준으로 한 판단입니다.</p>
+            <ul>
+              <li><strong>50만원 이내</strong>라면 차량 상태와 조건이 비슷할 때 K카 직영을 먼저 보세요.</li>
+              <li><strong>50만원 초과, 100만원 미만</strong>이면 최근 정비 내역이나 포함 보증이 차액만큼 가치 있는지 보세요.</li>
+              <li><strong>100만원 이상</strong>이면 동급 엔카·KB차차차 매물의 최종 견적과 실차 상태도 비교하세요.</li>
+            </ul>
+
+            <h4>직영 계약과 환불이 주는 차이</h4>
+            <p>K카 직영은 K카가 직접 매입·진단·판매하므로 계약과 문의 창구가 명확합니다. 직영점 방문과 홈서비스 구매 모두 인수일 포함 3일 책임환불을 안내합니다. 홈서비스에서 환불하면 배송비는 빠집니다. 엔카믿고 배송은 7일 안에 환불을 신청할 수 있고, 왕복 탁송비와 재성능점검 비용 등이 발생합니다. <a href="https://www.kcar.com/mb/whyKcar" target="_blank" rel="noopener">K카 직영·환불 안내</a> · <a href="https://www.kcar.com/bc/homeSvc/main" target="_blank" rel="noopener">홈서비스 환불 규정</a> · <a href="https://buy.encar.com/home-service/static/guide" target="_blank" rel="noopener">엔카믿고 환불 정책</a></p>
+            <p>등록 매매업자의 법정 성능점검 보증은 기록부와 실차 상태가 다른 보장 항목에 적용됩니다. K카의 KW3는 90일 또는 5,000km의 선택형 유료 보증으로, 무료 혜택은 표시된 매물에 적용됩니다. <a href="https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=149495" target="_blank" rel="noopener">법정 보증 기준</a> · <a href="https://m.kcar.com/si/KwGurnteSvc" target="_blank" rel="noopener">K카 보증 조건</a></p>
+            <p>2025년 구매 경험 조사에서 만족률은 K카 63%, 엔카 47%, KB차차차 42%였습니다. 다른 방식으로 조사한 2026년 KCSI에서는 KB차차차가 K카보다 높았습니다. 두 조사는 이용 경험을 평가하며, 판매처별 하자율을 비교할 공개 자료는 확인하지 못했습니다. <a href="https://www.consumerinsight.co.kr/up_files/2606_automobile.pdf#page=2" target="_blank" rel="noopener">구매 경험 조사</a> · <a href="https://kcsi.kmac.co.kr/upload/kcsi/library/2026/e8459dcc-c387-42ec-9e78-2014ae565003.pdf#page=27" target="_blank" rel="noopener">2026년 KCSI</a></p>
+
+            <h4>같은 2016년형 올 뉴 K7 3.3 노블레스</h4>
+            <ul>
+              <li><strong>980만원 · 103,481km</strong> <a href="https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61444192" target="_blank" rel="noopener">K카 직영 매물</a></li>
+              <li><strong>950만원 · 101,169km</strong> <a href="https://fem.encar.com/cars/detail/42391151" target="_blank" rel="noopener">엔카 매물</a> · K카가 30만원 더 비쌈</li>
+              <li><strong>788만원 · 108,988km</strong> <a href="https://fem.encar.com/cars/detail/41765494" target="_blank" rel="noopener">엔카 매물</a> · K카가 192만원 더 비쌈</li>
+            </ul>
+            <p>가이드의 103대에서 세대·엔진·트림·연식이 같고, 주행거리 차이가 2만 km 이내이며, 양쪽 모두 외판 단순수리 기록이 없는 비교는 5쌍이었습니다. 위 금액은 확인일 기준 호가입니다. 그랜저 IG는 가이드에 담긴 K카 7대가 모두 2.4, 엔카·KB차차차 11대가 모두 3.0이어서 원하는 엔진부터 맞춰 고르는 편이 좋습니다. <a href="listings.json">가이드 매물 데이터</a></p>
+
+            <h4>차값 1,670만원이 총예산을 넘긴 사례</h4>
+            <p>더 뉴 그랜저 IG의 K카 계산기에서 차값 1,670만원, 이전등록비 132만원, 대행료 3.3만원, 관리비 38.5만원을 확인했습니다. 정비 예비비 100만원을 더하면 <strong>1,943.8만원</strong>입니다. 선택 보증과 개인 자동차보험, 탁송비를 더하기 전 금액입니다. <a href="https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61435520" target="_blank" rel="noopener">더 뉴 그랜저 구매비용 계산기</a></p>
+          </div>
+        </details>
         <div class="listing-tools" id="listingTools" hidden>
           <label>차종
             <select id="modelFilter"><option value="all">전체 차종</option></select>
@@ -1339,7 +1374,7 @@
                   <tr>
                     <td><strong>K카 (직영)</strong></td>
                     <td>직영차는 K카가 직접 매입·진단·판매합니다. K카와 계약하고 진단서·성능기록부·보험이력을 확인할 수 있습니다. <a href="https://www.kcar.com/mb/whyKcar" target="_blank" rel="noopener">직영 안내</a></td>
-                    <td>홈서비스 구매를 환불하려면 인수일 포함 3일 안에 신청하고 직영점에 차를 반납해야 합니다. 배송비는 환불액에서 빠집니다. KW3는 90일 또는 5,000km의 유료 보증이며, 무료 혜택은 표시된 매물에 적용됩니다. <a href="https://www.kcar.com/bc/homeSvc/main" target="_blank" rel="noopener">환불 안내</a> · <a href="https://m.kcar.com/si/KwGurnteSvc" target="_blank" rel="noopener">보증 안내</a></td>
+                    <td>직영점 방문과 홈서비스 구매 모두 인수일 포함 3일 책임환불을 안내합니다. 홈서비스 배송비는 환불액에서 빠집니다. KW3는 90일 또는 5,000km의 유료 보증이며, 무료 혜택은 표시된 매물에 적용됩니다. <a href="https://www.kcar.com/mb/whyKcar" target="_blank" rel="noopener">환불 안내</a> · <a href="https://m.kcar.com/si/KwGurnteSvc" target="_blank" rel="noopener">보증 안내</a></td>
                   </tr>
                   <tr>
                     <td><strong>엔카 (매매상사 중개)</strong></td>
@@ -1368,6 +1403,7 @@
               <strong>권하는 순서:</strong> ① K카·헤이딜러·엔카믿고처럼 보증·환불이 있는 곳에서 후보 3대를 추리고 →
               ② 카히스토리·성능기록부·자동차365로 겹쳐 확인하고 → ③ 차를 받으면 환불 기한 안에 시운전과 정비소 점검을 하세요.
             </div>
+            <p><a href="#kcar-comparison">K카에 더 내도 되는 기준과 실제 견적 비교 보기</a></p>
           </div>
         </details>
 
