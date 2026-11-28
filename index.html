@@ -1014,7 +1014,7 @@
                 <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
                 <span class="bt">엔카에서 매물 보기<small>엔카 진단 · 차값 1,671만원 이하</small></span>
               </a>
-              <a class="btn secondary" id="kcar-k7" href="#" target="_blank" rel="noopener">
+              <a class="btn secondary" id="kcar-k7" href="https://www.kcar.com/bc/search/IntgSearchList?searchWord=%EC%98%AC%20%EB%89%B4%20K7" target="_blank" rel="noopener">
                 <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
                 <span class="bt">K카에서 보기<small>올 뉴 K7 · 직영차 검색</small></span>
               </a>
@@ -1066,7 +1066,7 @@
                 <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
                 <span class="bt">엔카에서 매물 보기<small>엔카 진단 · 차값 1,671만원 이하</small></span>
               </a>
-              <a class="btn secondary" id="kcar-sonata-dn8" href="#" target="_blank" rel="noopener">
+              <a class="btn secondary" id="kcar-sonata-dn8" href="https://www.kcar.com/bc/search/IntgSearchList?searchWord=%EC%8F%98%EB%82%98%ED%83%80%20DN8" target="_blank" rel="noopener">
                 <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
                 <span class="bt">K카에서 보기<small>쏘나타 DN8 · 직영차 검색</small></span>
               </a>
@@ -1170,7 +1170,7 @@
                 <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
                 <span class="bt">엔카에서 매물 보기<small>엔카 진단 · 차값 1,671만원 이하</small></span>
               </a>
-              <a class="btn secondary" id="kcar-k5" href="#" target="_blank" rel="noopener">
+              <a class="btn secondary" id="kcar-k5" href="https://www.kcar.com/bc/search/IntgSearchList?searchWord=K5%202%EC%84%B8%EB%8C%80" target="_blank" rel="noopener">
                 <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
                 <span class="bt">K카에서 보기<small>K5 2세대 · 직영차 검색</small></span>
               </a>
@@ -1531,6 +1531,28 @@
         var chooser = document.getElementById("chooser");
         var html = document.documentElement;
         var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+        var mobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+        function sellerUrl(href) {
+          if (!mobileDevice) return href;
+          var url = new URL(href, document.baseURI);
+          if (url.hostname === "www.kcar.com" &&
+              (url.pathname === "/bc/search/IntgSearchList" || url.pathname === "/bc/detail/carInfoDtl")) {
+            url.hostname = "m.kcar.com";
+            return url.href;
+          }
+          if (url.hostname === "www.kbchachacha.com" && url.pathname === "/public/car/detail.kbc") {
+            url.hostname = "m.kbchachacha.com";
+            url.pathname = "/public/web/car/detail.kbc";
+            return url.href;
+          }
+          return href;
+        }
+
+        document.querySelectorAll(".buys a, .kcar-comparison a").forEach(function (link) {
+          link.setAttribute("href", sellerUrl(link.getAttribute("href")));
+        });
 
         /* ── 추천 매물 필터 ── */
         var resultLine = document.getElementById("resultLine");
@@ -1602,7 +1624,7 @@
           card.querySelector(".estimated").textContent = "약 " + fmt(estimatedTotal(listing.price)) + "만원";
           card.querySelector(".listing-condition").textContent = listing.condition.join(" · ");
           var link = card.querySelector(".listing-link");
-          link.href = listing.url;
+          link.href = sellerUrl(listing.url);
           link.querySelector("span").textContent = source + " 상세 보기";
           link.setAttribute("aria-label", name + " " + source + " 상세 보기 (새 탭)");
           if (listing.inspectionUrl) {
