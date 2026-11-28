@@ -16,24 +16,28 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
       rel="stylesheet"
     />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
     <style>
       * { box-sizing: border-box; }
       :root {
         --bg: #f5f3ee;
-        --card: #ffffff;
+        --paper: #ffffff;
         --ink: #14161a;
         --ink2: #43484f;
         --ink3: #6d737b;
-        --line: #dedad2;
-        --accent: #0e5c3f;
-        --accent-dark: #0a4430;
+        --line: #d9d4c9;
+        --line-strong: #b9b3a6;
+        --accent: #116149;
+        --accent-dark: #0b4736;
         --accent-soft: #e6f1ea;
-        --price: #b3261e;
-        --warn: #82490a;
-        --warn-soft: #fdf0da;
+        --price: #a3231c;
+        --warn: #b45309;
+        --warn-ink: #7a4003;
         --bad: #99271c;
-        --bad-soft: #fbe8e4;
-        --shadow: 0 2px 10px rgba(20, 22, 26, 0.07);
+        --r: 4px;
+        --page: 920px;
       }
       html { -webkit-text-size-adjust: 100%; }
       body {
@@ -42,108 +46,178 @@
         color: var(--ink);
         font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
         font-size: 18px;
-        line-height: 1.72;
+        line-height: 1.75;
         -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+        word-break: keep-all;
       }
-      .page { max-width: 880px; margin: 0 auto; padding: 0 18px 72px; }
-      h1, h2, h3 { line-height: 1.3; letter-spacing: -0.02em; margin: 0; }
+      p, li, dd, dt, .tag, .st { overflow-wrap: break-word; }
+      .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+      .page { max-width: var(--page); margin: 0 auto; padding: 0 20px 80px; }
+      h1, h2, h3 { line-height: 1.32; letter-spacing: -0.02em; margin: 0; }
       p { margin: 0 0 14px; }
       a { color: var(--accent); text-underline-offset: 3px; }
       strong { font-weight: 900; }
+      .ico { width: 22px; height: 22px; flex: none; display: block; }
+      :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
 
-      /* ── 첫 화면 ── */
-      .hero { padding: 34px 0 8px; }
-      .eyebrow {
-        display: inline-block;
-        font-size: 16px;
-        font-weight: 700;
-        color: var(--accent);
-        background: var(--accent-soft);
-        border-radius: 999px;
-        padding: 6px 16px;
-        margin: 0 0 18px;
+      /* ── 스크롤 진행선 ── */
+      .progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        z-index: 90;
+        pointer-events: none;
       }
-      .hero h1 { font-size: clamp(30px, 7.6vw, 46px); font-weight: 900; margin-bottom: 16px; }
-      .hero h1 em { font-style: normal; color: var(--accent); }
-      .lede { font-size: 19px; color: var(--ink2); margin-bottom: 22px; }
-      .howto {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-left: 6px solid var(--accent);
-        border-radius: 12px;
-        padding: 16px 20px;
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--ink);
-      }
-      .howto span { color: var(--accent); }
 
-      /* ── 2단계 선택 ── */
-      .chooser { margin: 34px 0 6px; }
-      .step { margin-bottom: 22px; }
-      .step h2 {
-        font-size: 20px;
-        font-weight: 900;
-        margin-bottom: 10px;
+      /* ── 따라오는 요약 바 ── */
+      .sticky {
+        position: fixed;
+        top: 3px;
+        left: 0;
+        right: 0;
+        z-index: 80;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line-strong);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-100%);
+        transition: transform 0.22s ease, opacity 0.18s ease, visibility 0.22s;
+      }
+      .sticky.is-on { visibility: visible; opacity: 1; transform: none; }
+      .sticky-in {
+        max-width: var(--page);
+        margin: 0 auto;
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 12px;
+        min-height: 58px;
+        padding: 6px 20px;
       }
-      .step h2 .num {
+      .sticky-cond { display: flex; align-items: baseline; gap: 9px; flex: 1; min-width: 0; }
+      .sticky-cond b {
+        font-size: 17px;
+        font-weight: 900;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #stickyCondMin { display: none; }
+      .sticky-cnt::before { content: "· "; color: var(--ink3); font-weight: 700; }
+      .sticky-cnt { font-size: 16px; color: var(--ink2); white-space: nowrap; flex: none; }
+      .sticky-cnt b { font-size: 19px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+      .sticky-act { display: flex; gap: 8px; flex: none; }
+      .sticky-act button {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 30px;
-        height: 30px;
-        flex: none;
-        border-radius: 50%;
-        background: var(--accent);
-        color: #fff;
-        font-size: 17px;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 12px;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--ink);
+        background: var(--paper);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--r);
+        cursor: pointer;
+        transition: transform 0.12s ease, border-color 0.15s, background-color 0.15s;
       }
+      .sticky-act button:hover { border-color: var(--ink); }
+      .sticky-act button:active { transform: scale(0.985); }
+
+      /* ── 첫 화면 ── */
+      .hero { padding: 30px 0 6px; }
+      .meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--ink3);
+        margin: 0 0 18px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .meta .dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--accent); }
+      .meta .sep { color: var(--line-strong); }
+      .hero h1 { font-size: clamp(31px, 7.4vw, 48px); font-weight: 900; margin-bottom: 16px; }
+      .hero h1 em { font-style: normal; color: var(--accent); }
+      .h1-line { display: block; }
+      .hero .lede { font-size: 19px; color: var(--ink2); margin-bottom: 22px; max-width: 44em; }
+      .howto {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--line-strong);
+        border-bottom: 1px solid var(--line-strong);
+      }
+      .howto li { display: flex; align-items: baseline; gap: 9px; padding: 14px 14px 14px 0; font-size: 17px; font-weight: 700; line-height: 1.5; }
+      .howto li + li { border-left: 1px solid var(--line); padding-left: 16px; }
+      .howto .n { font-size: 14px; font-weight: 900; letter-spacing: 0.04em; color: var(--accent); flex: none; }
+
+      /* ── 2단계 선택 ── */
+      .chooser { margin: 32px 0 4px; scroll-margin-top: 76px; }
+      .step { margin-bottom: 24px; }
+      .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .step-no { font-size: 14px; font-weight: 900; letter-spacing: 0.1em; color: var(--accent); flex: none; }
+      .step-head h2 { font-size: 21px; font-weight: 900; flex: 1; }
+      .step-head .ico { opacity: 0.95; }
       .opts { display: flex; flex-wrap: wrap; gap: 10px; }
       .opt {
-        flex: 1 1 auto;
-        min-width: 148px;
+        flex: 1 1 160px;
+        min-width: 0;
         min-height: 60px;
-        padding: 12px 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 12px 14px;
         font-family: inherit;
         font-size: 19px;
         font-weight: 700;
+        line-height: 1.35;
         color: var(--ink);
-        background: var(--card);
-        border: 2px solid var(--line);
-        border-radius: 14px;
+        background: var(--paper);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--r);
         cursor: pointer;
+        transition: transform 0.12s ease, background-color 0.15s, border-color 0.15s, color 0.15s;
       }
-      .opt:hover { border-color: var(--accent); color: var(--accent); }
-      .opt[aria-pressed="true"] {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #fff;
-      }
-      .opt[aria-pressed="true"]::before { content: "✓ "; font-weight: 900; }
-      .opt:focus-visible, .btn:focus-visible, summary:focus-visible, .stepper button:focus-visible {
-        outline: 3px solid #1a73e8;
-        outline-offset: 2px;
-      }
+      .opt:hover { border-color: var(--ink); }
+      .opt[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+      .opt .tick { display: none; width: 18px; height: 18px; }
+      .opt[aria-pressed="true"] .tick { display: block; }
+      .opt:active { transform: scale(0.985); }
       .resultline {
-        margin: 26px 0 16px;
-        font-size: 19px;
-        font-weight: 700;
+        margin: 24px 0 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        font-size: 18px;
         color: var(--ink2);
       }
-      .resultline b { color: var(--accent); font-size: 23px; }
+      .resultline b { color: var(--ink); font-size: 21px; font-weight: 900; font-variant-numeric: tabular-nums; }
 
       /* ── 추천 카드 ── */
       .card {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        box-shadow: var(--shadow);
+        background: var(--paper);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--r);
         overflow: hidden;
-        margin-bottom: 26px;
+        margin-bottom: 22px;
       }
+      .card-top { display: flex; align-items: baseline; gap: 12px; padding: 13px 20px; border-bottom: 1px solid var(--line); }
+      .rk { flex: none; font-size: 14px; font-weight: 900; letter-spacing: 0.1em; color: var(--accent); font-variant-numeric: tabular-nums; }
+      .tag { font-size: 17px; font-weight: 700; color: var(--ink2); line-height: 1.45; }
       .card .photo {
         display: block;
         width: 100%;
@@ -151,160 +225,159 @@
         aspect-ratio: 16 / 9;
         object-fit: cover;
         background: #e9e6df;
+        border-bottom: 1px solid var(--line);
       }
-      .card .body { padding: 22px 22px 26px; }
-      .badge {
-        display: inline-block;
-        font-size: 16px;
-        font-weight: 900;
-        color: #fff;
-        background: var(--accent);
-        border-radius: 999px;
-        padding: 6px 16px;
-        margin-bottom: 12px;
-      }
-      .badge.cond { background: #6b5322; }
-      .badge.suv { background: #1c4f86; }
-      .card h2 { font-size: 25px; font-weight: 900; margin-bottom: 6px; }
+      .card .body { padding: 20px; }
+      .card h2 { font-size: 26px; font-weight: 900; margin-bottom: 4px; }
       .spec { font-size: 18px; color: var(--ink2); margin-bottom: 16px; }
-      .pricebox {
-        background: #faf8f4;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 14px 16px;
-        margin-bottom: 18px;
+
+      .pricebox { margin: 0 0 20px; border-top: 1px solid var(--line-strong); }
+      .prow {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: baseline;
+        gap: 14px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
       }
-      .pricebox .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-      .pricebox .row + .row { margin-top: 6px; }
-      .pricebox .k { font-size: 17px; color: var(--ink2); }
-      .pricebox .v { font-size: 22px; font-weight: 900; color: var(--price); letter-spacing: -0.02em; }
-      .pricebox .v.total { font-size: 23px; }
-      .pricebox .note { font-size: 16px; color: var(--ink3); margin: 8px 0 0; }
-      .pricebox .row.sub .k { font-size: 15px; color: var(--ink3); }
-      .card h3 {
-        font-size: 18px;
+      .prow:first-child { border-bottom: 0; padding-bottom: 4px; }
+      .prow dt { font-size: 17px; color: var(--ink2); margin: 0; }
+      .prow dd {
+        margin: 0;
+        justify-self: end;
+        text-align: right;
+        font-size: 21px;
         font-weight: 900;
-        color: var(--accent);
-        margin: 0 0 8px;
+        color: var(--price);
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
       }
-      ul.why { list-style: none; margin: 0 0 16px; padding: 0; }
-      ul.why li {
-        position: relative;
-        padding-left: 30px;
-        margin-bottom: 8px;
-        font-size: 18px;
-      }
-      ul.why li::before {
-        content: "✓";
-        position: absolute;
-        left: 0;
-        top: 0;
-        color: var(--accent);
-        font-weight: 900;
-      }
+      .pnote { font-size: 16px; color: var(--ink3); padding: 0 0 14px; margin: 0; }
+      .ptotal { border-top: 2px solid var(--ink); border-bottom: 0; padding-top: 12px; }
+      .ptotal dt { font-size: 18px; font-weight: 900; color: var(--ink); }
+      .ptotal dd { font-size: 23px; }
+
+      .card h3 { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 900; color: var(--ink); margin: 0 0 10px; }
+      .card h3 .ico { width: 22px; height: 22px; }
+      ul.why { list-style: none; margin: 0 0 18px; padding: 0; }
+      ul.why li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; margin-bottom: 9px; font-size: 18px; line-height: 1.7; }
+      ul.why li .ico { width: 20px; height: 20px; margin-top: 5px; }
+
       .caution {
-        background: var(--warn-soft);
-        border-radius: 12px;
-        padding: 14px 16px;
+        display: grid;
+        grid-template-columns: 22px 1fr;
+        gap: 11px;
+        margin: 0 0 20px;
+        padding: 12px 0 12px 13px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        border-left: 3px solid var(--warn);
         font-size: 17px;
-        color: var(--warn);
-        font-weight: 500;
-        margin-bottom: 18px;
+        line-height: 1.68;
+        color: var(--warn-ink);
       }
-      .caution b { color: var(--warn); font-weight: 900; display: block; margin-bottom: 2px; }
+      .caution .ico { width: 20px; height: 20px; margin-top: 3px; }
+      .caution b { display: block; font-size: 17px; font-weight: 900; color: #6b3803; margin-bottom: 2px; }
+
+      .buys { display: grid; gap: 10px; }
       .btn {
         display: flex;
-        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: 2px;
-        width: 100%;
+        gap: 12px;
         min-height: 60px;
-        margin-bottom: 10px;
-        padding: 14px 18px;
-        border-radius: 14px;
-        font-size: 20px;
+        padding: 12px 18px;
+        border-radius: var(--r);
+        border: 1px solid transparent;
+        font-size: 19px;
         font-weight: 900;
         text-decoration: none;
-        text-align: center;
-        border: 2px solid transparent;
+        line-height: 1.35;
+        transition: transform 0.12s ease, background-color 0.15s, border-color 0.15s;
       }
+      .btn:active { transform: scale(0.985); }
+      .btn .ico, .btn .ico-w { width: 24px; height: 24px; flex: none; }
+      .btn .bt { display: flex; flex-direction: column; text-align: left; }
+      .btn small { font-size: 16px; font-weight: 500; line-height: 1.45; margin-top: 2px; }
       .btn.primary { background: var(--accent); color: #fff; }
       .btn.primary:hover { background: var(--accent-dark); }
-      .btn.secondary { background: #fff; color: var(--accent); border-color: var(--accent); }
-      .btn.secondary:hover { background: var(--accent-soft); }
-      .btn small { display: block; font-size: 15px; font-weight: 500; opacity: 0.9; }
-      .live {
-        margin: 14px 0 0;
-        font-size: 16px;
-        color: var(--ink2);
-        background: #f2f6f3;
-        border-radius: 10px;
-        padding: 12px 14px;
-      }
-      .live b { color: var(--accent); }
-      .live .warn { color: var(--ink3); font-size: 15px; }
+      .btn.primary small { color: #dcece5; }
+      .btn.secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+      .btn.secondary:hover { background: var(--paper); }
+      .btn.secondary small { color: var(--ink3); }
+
+      .live { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.68; color: var(--ink2); }
+      .live b { color: var(--accent); font-weight: 900; }
+      .live .warn { display: block; margin-top: 4px; color: var(--ink3); font-size: 16px; }
+
       .empty {
         display: none;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 26px 22px;
+        background: var(--paper);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--r);
+        padding: 26px 20px;
         text-align: center;
+        font-size: 18px;
         font-weight: 700;
+        line-height: 1.7;
       }
       .empty button {
         margin-top: 14px;
         min-height: 56px;
-        padding: 12px 24px;
+        padding: 0 22px;
         font-family: inherit;
         font-size: 18px;
         font-weight: 900;
         color: #fff;
-        background: var(--accent);
-        border: none;
-        border-radius: 12px;
+        background: var(--ink);
+        border: 1px solid var(--ink);
+        border-radius: var(--r);
         cursor: pointer;
       }
 
       /* ── 더 보기(접기) ── */
-      .more { margin-top: 40px; }
-      .more > h2 { font-size: 24px; margin-bottom: 6px; }
-      .more > p { color: var(--ink2); margin-bottom: 18px; }
+      .more { margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--line-strong); }
+      .sec-head { margin-bottom: 18px; }
+      .sec-head .sec-no { display: block; font-size: 14px; font-weight: 900; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; }
+      .sec-head h2 { font-size: 26px; margin-bottom: 6px; }
+      .sec-head p { color: var(--ink2); margin: 0; }
       details {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        margin-bottom: 12px;
-        box-shadow: var(--shadow);
-        overflow: hidden;
+        background: var(--paper);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--r);
+        margin-bottom: 10px;
       }
       summary {
-        display: flex;
+        display: grid;
+        grid-template-columns: 26px 34px 1fr 22px;
         align-items: center;
-        justify-content: space-between;
-        gap: 12px;
+        gap: 11px;
         min-height: 64px;
-        padding: 16px 20px;
+        padding: 13px 18px;
         font-size: 19px;
         font-weight: 900;
+        line-height: 1.4;
         cursor: pointer;
         list-style: none;
+        transition: background-color 0.15s, transform 0.12s ease;
       }
       summary::-webkit-details-marker { display: none; }
-      summary .arrow { flex: none; color: var(--accent); font-size: 18px; transition: transform 0.2s; }
-      details[open] summary .arrow { transform: rotate(180deg); }
-      details[open] summary { border-bottom: 1px solid var(--line); background: #faf8f4; }
-      .detail-body { padding: 20px; font-size: 18px; }
+      summary > .ico { width: 24px; height: 24px; }
+      summary:active { transform: scale(0.995); }
+      summary .sno { font-size: 14px; font-weight: 900; letter-spacing: 0.06em; color: var(--accent); font-variant-numeric: tabular-nums; }
+      summary .chev { width: 22px; height: 22px; color: var(--ink2); transition: transform 0.2s ease; }
+      details[open] summary .chev { transform: rotate(180deg); }
+      details[open] summary { border-bottom: 1px solid var(--line); background: #f8f6f1; }
+      .detail-body { padding: 20px 18px; font-size: 18px; }
+      .detail-body p, .detail-body li { max-width: 42em; }
       .detail-body h4 { font-size: 19px; margin: 22px 0 8px; }
       .detail-body h4:first-child { margin-top: 0; }
       .detail-body ul, .detail-body ol { padding-left: 22px; margin: 0 0 12px; }
       .detail-body li { margin-bottom: 8px; }
-      .src { font-size: 15px; color: var(--ink3); }
+      .src { font-size: 16px; color: var(--ink3); line-height: 1.65; }
 
       /* ── 계산기 ── */
       .calc { display: block; }
-      .calc .lab { font-size: 18px; font-weight: 900; margin: 18px 0 8px; }
+      .calc .lab { font-size: 18px; font-weight: 900; margin: 20px 0 8px; }
       .calc .lab:first-child { margin-top: 0; }
       .stepper { display: flex; align-items: center; gap: 10px; }
       .stepper button {
@@ -314,42 +387,44 @@
         font-size: 26px;
         font-weight: 900;
         font-family: inherit;
-        color: var(--accent);
-        background: #fff;
-        border: 2px solid var(--accent);
-        border-radius: 14px;
+        color: var(--ink);
+        background: var(--paper);
+        border: 1px solid var(--ink);
+        border-radius: var(--r);
         cursor: pointer;
+        transition: transform 0.12s ease, background-color 0.15s;
       }
-      .stepper button:hover { background: var(--accent-soft); }
-      .stepper input[type="range"] {
-        flex: 1;
-        min-width: 0;
-        accent-color: var(--accent);
-        height: 44px;
-      }
+      .stepper button:hover { background: #201f1c; color: #fff; }
+      .stepper button:active { transform: scale(0.96); }
+      .stepper input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); height: 44px; }
       .stepper .amt {
         min-width: 128px;
         text-align: right;
-        font-size: 22px;
+        font-size: 23px;
         font-weight: 900;
         color: var(--price);
         letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
       }
       .reserve-opts { display: flex; flex-wrap: wrap; gap: 10px; }
       .reserve-opts button {
         flex: 1 1 140px;
-        min-height: 58px;
+        min-height: 60px;
         padding: 10px 14px;
         font-family: inherit;
         font-size: 17px;
         font-weight: 700;
+        line-height: 1.45;
         color: var(--ink);
-        background: #fff;
-        border: 2px solid var(--line);
-        border-radius: 12px;
+        background: var(--paper);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--r);
         cursor: pointer;
+        transition: transform 0.12s ease, background-color 0.15s, border-color 0.15s, color 0.15s;
       }
-      .reserve-opts button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .reserve-opts button small { font-size: 15px; font-weight: 500; }
+      .reserve-opts button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+      .reserve-opts button:active { transform: scale(0.985); }
       .calc-rows { margin-top: 20px; border-top: 2px solid var(--ink); }
       .calc-rows div {
         display: flex;
@@ -359,106 +434,314 @@
         border-bottom: 1px solid var(--line);
         font-size: 18px;
       }
-      .calc-rows div span:last-child { white-space: nowrap; font-weight: 700; }
+      .calc-rows div span:last-child { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
       .calc-rows div.total { border-bottom: none; padding-top: 14px; }
       .calc-rows div.total span { font-size: 21px; font-weight: 900; color: var(--price); }
+      .calc-src { margin: 14px 0 0; }
 
       /* ── 표 ── */
       .tbl { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 14px; }
-      table { border-collapse: collapse; width: 100%; font-size: 17px; background: #fff; }
+      table { border-collapse: collapse; width: 100%; font-size: 17px; }
       th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
-      th { background: #f2efe8; font-weight: 900; white-space: nowrap; }
-      td.num, th.num { text-align: right; white-space: nowrap; }
-      @media (max-width: 680px) {
-        .tbl { overflow-x: visible; }
-        table, tbody, tr, td { display: block; width: 100%; }
-        table { background: transparent; }
-        thead { display: none; }
-        tr { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; background: #fff; overflow: hidden; }
-        td { border: none; border-bottom: 1px solid var(--line); }
-        td:last-child { border-bottom: none; }
-        td.num { text-align: left; }
-        td::before { content: ""; }
-      }
-      .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+      th { background: #f1eee7; font-weight: 900; white-space: nowrap; }
+      td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+      .checklist { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
       .checklist li {
-        position: relative;
-        background: #faf8f4;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 12px 14px 12px 46px;
+        display: grid;
+        grid-template-columns: 22px 1fr;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
         font-size: 17px;
       }
-      .checklist li::before {
-        content: "";
-        position: absolute;
-        left: 14px;
-        top: 15px;
-        width: 20px;
-        height: 20px;
-        border: 2px solid var(--accent);
-        border-radius: 5px;
-      }
+      .checklist li .ico { width: 20px; height: 20px; margin-top: 3px; }
       .checklist li small { display: block; color: var(--ink2); font-size: 16px; font-weight: 400; }
+
       .note {
-        background: var(--accent-soft);
-        border-radius: 12px;
-        padding: 14px 16px;
+        margin: 16px 0;
+        padding: 12px 0 12px 14px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        border-left: 3px solid var(--accent);
         font-size: 17px;
-        margin: 14px 0;
+        line-height: 1.7;
       }
-      .note.bad { background: var(--bad-soft); }
+      .note.bad { border-left-color: var(--bad); }
       .note.bad strong { color: var(--bad); }
+      .sources { padding-left: 22px; }
+
       footer {
         margin-top: 46px;
         padding-top: 20px;
-        border-top: 1px solid var(--line);
+        border-top: 1px solid var(--line-strong);
         font-size: 16px;
+        line-height: 1.7;
         color: var(--ink3);
       }
       footer p { margin-bottom: 8px; }
+
+      /* ── 모션 ── */
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes listFade {
+        from { opacity: 0.25; }
+        to { opacity: 1; }
+      }
+      .js .h1-line { animation: fadeUp 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+      .js .h1-line + .h1-line { animation-delay: 0.06s; }
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+      }
+      .js .reveal.in { opacity: 1; transform: none; }
+      #cards.swap { animation: listFade 0.22s ease both; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .js .h1-line, #cards.swap { animation: none !important; }
+        .js .reveal,
+        .js .reveal.in {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+        .sticky, .sticky.is-on, summary .chev, .btn, .opt, .sticky-act button, .stepper button, .reserve-opts button {
+          transition: none !important;
+        }
+      }
+
       @media (min-width: 720px) {
-        .card .body { padding: 26px 30px 32px; }
+        .card .body { padding: 26px 26px 28px; }
+        .card-top { padding: 14px 26px; }
+        .detail-body { padding: 24px 26px; }
+        summary { padding: 14px 22px; }
+      }
+      @media (max-width: 600px) {
+        .howto { grid-template-columns: 1fr; }
+        .howto li { padding: 12px 0; }
+        .howto li + li { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+        .page { padding-left: 18px; padding-right: 18px; }
+        .sticky-in { padding: 6px 18px; gap: 10px; }
+        #stickyCond { display: none; }
+        #stickyCondMin { display: inline; }
+        .sticky-act button { padding: 0 10px; }
+        #goFilters .ico { display: none; }
+        #goTop .lbl { display: none; }
+        #goTop { width: 44px; padding: 0; }
+        .card .body { padding: 18px; }
+        .card-top { padding: 12px 18px; gap: 10px; }
+        .tag { font-size: 16px; }
+        .card h2 { font-size: 24px; }
+        summary { grid-template-columns: 24px 30px 1fr 20px; gap: 9px; padding: 12px 14px; font-size: 18px; }
+        .detail-body { padding: 18px 14px; }
+      }
+      @media (max-width: 520px) {
+        .ptotal { grid-template-columns: 1fr; gap: 2px; }
+        .ptotal dd { justify-self: start; text-align: left; font-size: 25px; }
+      }
+      @media (max-width: 430px) {
+        .prow { gap: 10px; }
+        .prow dt { font-size: 16px; }
+        .prow dd { font-size: 20px; }
+        .stepper { flex-wrap: wrap; }
+        .stepper input[type="range"] { order: 3; flex: 1 1 100%; }
+        .stepper .amt { flex: 1; }
       }
     </style>
   </head>
   <body>
+    <!-- 듀오톤 아이콘 (주 선 #14161a · 포인트 채움 #116149 / #b45309 · 배경 박스 없음) -->
+    <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-budget" viewBox="0 0 24 24">
+          <rect x="2.6" y="6.2" width="18.8" height="13.2" rx="2.2" fill="none" stroke="#14161a" stroke-width="1.7" />
+          <path d="M2.6 10.7h18.8" stroke="#14161a" stroke-width="1.7" />
+          <rect x="15.1" y="13.3" width="6.3" height="3" rx="1.1" fill="#116149" />
+        </symbol>
+        <symbol id="i-car" viewBox="0 0 24 24">
+          <path d="M2.9 16.6v-1.4c0-.52.36-.97.87-1.08l2.55-.58 2.2-3.08c.35-.49.91-.79 1.52-.79h3.92c.61 0 1.17.3 1.52.79l2.2 3.08 2.55.58c.51.11.87.56.87 1.08v1.4" fill="none" stroke="#14161a" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M9.3 9.95h5.4l1.85 2.9H7.45z" fill="#116149" />
+          <circle cx="6.9" cy="16.6" r="2.15" fill="none" stroke="#14161a" stroke-width="1.8" />
+          <circle cx="17.1" cy="16.6" r="2.15" fill="none" stroke="#14161a" stroke-width="1.8" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.6" fill="none" stroke="#14161a" stroke-width="1.7" />
+          <path d="M8.2 12.2l2.7 2.7 5-5.2" fill="none" stroke="#116149" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-tick-g" viewBox="0 0 24 24">
+          <path d="M4.6 12.6l4.6 4.6L19.4 6.8" fill="none" stroke="#116149" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-tick" viewBox="0 0 24 24">
+          <path d="M4.6 12.6l4.6 4.6L19.4 6.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <path d="M12 4.1l8.5 15.3H3.5z" fill="none" stroke="#14161a" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M12 9.5v4.2" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="12" cy="16.5" r="1.15" fill="#b45309" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="10.6" cy="10.6" r="6.5" fill="none" stroke="#14161a" stroke-width="1.7" />
+          <path d="M15.4 15.6l4.2 4.2" stroke="#116149" stroke-width="2.3" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-search-w" viewBox="0 0 24 24">
+          <circle cx="10.6" cy="10.6" r="6.5" fill="none" stroke="#ffffff" stroke-width="1.7" />
+          <path d="M15.4 15.6l4.2 4.2" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity=".6" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <path d="M12 3.1l7.4 2.8v5.4c0 4.1-3 7.5-7.4 9.5-4.4-2-7.4-5.4-7.4-9.5V5.9z" fill="none" stroke="#14161a" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M8.7 11.9l2.4 2.4 4.3-4.5" fill="none" stroke="#116149" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-shield-w" viewBox="0 0 24 24">
+          <path d="M12 3.1l7.4 2.8v5.4c0 4.1-3 7.5-7.4 9.5-4.4-2-7.4-5.4-7.4-9.5V5.9z" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M8.7 11.9l2.4 2.4 4.3-4.5" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity=".6" />
+        </symbol>
+        <symbol id="i-calc" viewBox="0 0 24 24">
+          <rect x="4.6" y="2.9" width="14.8" height="18.2" rx="2" fill="none" stroke="#14161a" stroke-width="1.7" />
+          <rect x="7.4" y="5.7" width="9.2" height="3.7" rx=".7" fill="#116149" />
+          <path d="M8 13.2h.02M12 13.2h.02M16 13.2h.02M8 17h.02M12 17h.02M16 17h.02" stroke="#14161a" stroke-width="2.2" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24">
+          <path d="M6.4 9.6L12 15.2l5.6-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-up" viewBox="0 0 24 24">
+          <path d="M12 19V5.6M6.4 11.2L12 5.6l5.6 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24">
+          <path d="M3.4 7.6h17.2M3.4 16.4h17.2" stroke="#14161a" stroke-width="1.7" stroke-linecap="round" />
+          <circle cx="8.8" cy="7.6" r="2.4" fill="#116149" />
+          <circle cx="15.2" cy="16.4" r="2.4" fill="#116149" />
+        </symbol>
+        <symbol id="i-ban" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.6" fill="none" stroke="#14161a" stroke-width="1.7" />
+          <path d="M6.2 17.8L17.8 6.2" stroke="#b45309" stroke-width="2.1" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-table" viewBox="0 0 24 24">
+          <path d="M5 4.8h14a1.8 1.8 0 011.8 1.8v2.4H3.2V6.6A1.8 1.8 0 015 4.8z" fill="#116149" />
+          <rect x="3.2" y="4.8" width="17.6" height="14.4" rx="1.8" fill="none" stroke="#14161a" stroke-width="1.7" />
+          <path d="M3.2 12.6h17.6" stroke="#14161a" stroke-width="1.5" />
+        </symbol>
+        <symbol id="i-fuel" viewBox="0 0 24 24">
+          <path d="M5.4 20.3V5.6c0-.8.65-1.45 1.45-1.45h4.3c.8 0 1.45.65 1.45 1.45v14.7" fill="none" stroke="#14161a" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M4 20.3h10.1" stroke="#14161a" stroke-width="1.7" stroke-linecap="round" />
+          <rect x="7.1" y="6.6" width="3.7" height="3.4" rx=".6" fill="#116149" />
+          <path d="M12.6 9.6h2.2c.9 0 1.6.7 1.6 1.6v5.2c0 1 .8 1.8 1.8 1.8h.4" fill="none" stroke="#14161a" stroke-width="1.7" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-store" viewBox="0 0 24 24">
+          <path d="M3.6 9.5h16.8M4.8 9.5v10.1h14.4V9.5" fill="none" stroke="#14161a" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M3.6 9.5L5.4 4.9h13.2l1.8 4.6" fill="none" stroke="#14161a" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M10.2 19.6v-5.1h3.6v5.1z" fill="#116149" />
+        </symbol>
+        <symbol id="i-clipboard" viewBox="0 0 24 24">
+          <path d="M8.6 4.5H6.8c-.9 0-1.6.7-1.6 1.6v12.7c0 .9.7 1.6 1.6 1.6h10.4c.9 0 1.6-.7 1.6-1.6V6.1c0-.9-.7-1.6-1.6-1.6h-1.8" fill="none" stroke="#14161a" stroke-width="1.7" stroke-linecap="round" />
+          <rect x="8.6" y="2.9" width="6.8" height="3.3" rx="1" fill="none" stroke="#14161a" stroke-width="1.7" />
+          <path d="M8.9 12.4l2.2 2.2 4-4.2" fill="none" stroke="#116149" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24">
+          <path d="M4.4 19.6l1.2-4.4L16.4 4.4a1.5 1.5 0 012.1 0l1.1 1.1a1.5 1.5 0 010 2.1L8.8 18.4z" fill="none" stroke="#14161a" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M4.4 19.6l1.2-4.4 3.2 3.2z" fill="#116149" />
+          <path d="M14.9 5.9l3.2 3.2" stroke="#14161a" stroke-width="1.7" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.6" fill="none" stroke="#14161a" stroke-width="1.7" />
+          <circle cx="12" cy="8.3" r="1.2" fill="#116149" />
+          <path d="M12 11.3v5.1" stroke="#14161a" stroke-width="2.2" stroke-linecap="round" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <div class="sticky" id="sticky">
+      <div class="sticky-in">
+        <div class="sticky-cond">
+          <b id="stickyCond">전체 예산 · 전체 차체</b>
+          <b id="stickyCondMin">전체 · 전체</b>
+          <span class="sticky-cnt"><b id="stickyCount">6</b>대</span>
+        </div>
+        <div class="sticky-act">
+          <button type="button" id="goFilters">
+            <svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-sliders" /></svg>
+            <span>조건 바꾸기</span>
+          </button>
+          <button type="button" id="goTop" aria-label="맨 위로">
+            <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-up" /></svg>
+            <span class="lbl">맨 위로</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div class="page">
       <header class="hero">
-        <p class="eyebrow">2026년 11월 28일 기준 · 중고차 구매 가이드</p>
-        <h1>20년 탄 그랜저,<br /><em>1,000만원 안팎</em>으로 바꾸기</h1>
+        <p class="meta">
+          <span class="dot" aria-hidden="true"></span>2026년 11월 28일 기준
+          <span class="sep" aria-hidden="true">/</span>중고차 구매 가이드
+        </p>
+        <h1>
+          <span class="h1-line">20년 탄 그랜저,</span>
+          <span class="h1-line"><em>1,000만원 안팎</em>으로 바꾸기</span>
+        </h1>
         <p class="lede">
           예산과 차체만 고르시면, 60대가 타기 좋은 차를 큰 카드로 보여드립니다. 카드마다 실제 매물을 볼 수 있는
           <strong>엔카·K카 버튼</strong>이 붙어 있습니다. 모든 가격은 판매자가 부르는 가격(희망가)입니다.
         </p>
-        <div class="howto">
-          <span>1</span> 예산 고르기 → <span>2</span> 차체 고르기 → <span>3</span> 카드에서 엔카·K카 버튼 누르기
-        </div>
+        <ol class="howto">
+          <li><span class="n">1</span>예산 고르기</li>
+          <li><span class="n">2</span>차체 고르기</li>
+          <li><span class="n">3</span>엔카·K카 버튼 누르기</li>
+        </ol>
       </header>
 
-      <section class="chooser" aria-label="추천 조건 고르기">
+      <section class="chooser" id="chooser" aria-label="추천 조건 고르기">
         <div class="step">
-          <h2><span class="num">1</span> 총 예산</h2>
+          <div class="step-head">
+            <span class="step-no">01</span>
+            <h2>총 예산</h2>
+            <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-budget" /></svg>
+          </div>
           <div class="opts" role="group" aria-label="총 예산">
-            <button type="button" class="opt" data-budget="all" aria-pressed="true">전체</button>
-            <button type="button" class="opt" data-budget="1000" aria-pressed="false">1,000만원 이하</button>
-            <button type="button" class="opt" data-budget="1200" aria-pressed="false">1,200만원까지</button>
+            <button type="button" class="opt" data-budget="all" aria-pressed="true">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>전체
+            </button>
+            <button type="button" class="opt" data-budget="1000" aria-pressed="false">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,000만원 이하
+            </button>
+            <button type="button" class="opt" data-budget="1200" aria-pressed="false">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,200만원까지
+            </button>
           </div>
         </div>
         <div class="step">
-          <h2><span class="num">2</span> 차체</h2>
+          <div class="step-head">
+            <span class="step-no">02</span>
+            <h2>차체</h2>
+            <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-car" /></svg>
+          </div>
           <div class="opts" role="group" aria-label="차체">
-            <button type="button" class="opt" data-body="all" aria-pressed="true">전체</button>
-            <button type="button" class="opt" data-body="sedan" aria-pressed="false">승용차(세단)</button>
-            <button type="button" class="opt" data-body="suv" aria-pressed="false">SUV</button>
+            <button type="button" class="opt" data-body="all" aria-pressed="true">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>전체
+            </button>
+            <button type="button" class="opt" data-body="sedan" aria-pressed="false">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>승용차(세단)
+            </button>
+            <button type="button" class="opt" data-body="suv" aria-pressed="false">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>SUV
+            </button>
           </div>
         </div>
-        <p class="resultline" id="resultLine">지금은 <b>추천 3대</b>를 보여드립니다.</p>
+        <p class="resultline" id="resultLine" aria-live="polite">지금은 <b>6대</b>를 보여드립니다.</p>
       </section>
 
       <main id="cards">
         <!-- 1순위 -->
-        <article class="card" data-budget="1000" data-body="sedan">
+        <article class="card reveal" data-budget="1000" data-body="sedan">
+          <div class="card-top">
+            <span class="rk">01</span>
+            <span class="tag">가장 권하는 차</span>
+          </div>
           <img
             class="photo"
             src="assets/car0.webp"
@@ -467,30 +750,36 @@
             alt="흰색 현대 그랜저 IG 세단 앞모습"
           />
           <div class="body">
-            <span class="badge">1순위 · 가장 권하는 차</span>
             <h2>현대 그랜저 IG 3.0</h2>
             <p class="spec">2018~2019년식 · 가솔린 · 주행거리 10만~13만km 목표</p>
             <div class="pricebox">
-              <div class="row"><span class="k">차값</span><span class="v">1,000만 ~ 1,300만원</span></div>
-              <div class="row sub"><span class="k">이전비(약 7.7%)·정비 예비비 100만 포함</span></div>
-              <div class="row"><span class="k">총 예상 비용</span><span class="v total">약 1,180만 ~ 1,500만원</span></div>
+              <div class="prow"><dt>차값</dt><dd>1,000만 ~ 1,300만원</dd></div>
+              <p class="pnote">이전비(약 7.7%)·정비 예비비 100만 포함</p>
+              <div class="prow ptotal"><dt>총 예상 비용</dt><dd>약 1,180만 ~ 1,500만원</dd></div>
             </div>
-            <h3>이 차를 권하는 이유</h3>
+            <h3><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-check" /></svg>이 차를 권하는 이유</h3>
             <ul class="why">
-              <li>타시던 그랜저와 같은 크기·같은 조용함이라 적응할 것이 없습니다.</li>
-              <li>6기통 3.0 엔진이라 2.4 엔진의 ‘엔진오일이 타는 문제(세타2)’가 없습니다.</li>
-              <li>현대 서비스센터(블루핸즈)가 전국에 있어 어디서든 정비가 됩니다.</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>타시던 그랜저와 같은 크기·같은 조용함이라 적응할 것이 없습니다.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>6기통 3.0 엔진이라 2.4 엔진의 ‘엔진오일이 타는 문제(세타2)’가 없습니다.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>현대 서비스센터(블루핸즈)가 전국에 있어 어디서든 정비가 됩니다.</span></li>
             </ul>
             <div class="caution">
-              <b>미리 아셔야 할 점</b>
-              연비가 약 10km/L로 좋지 않고, 자동차세가 연 47만원 정도로 조금 더 나옵니다.
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-alert" /></svg>
+              <div>
+                <b>미리 아셔야 할 점</b>
+                연비가 약 10km/L로 좋지 않고, 자동차세가 연 47만원 정도로 조금 더 나옵니다.
+              </div>
             </div>
-            <a class="btn primary" id="encar-grandeur" href="#" target="_blank" rel="noopener">
-              엔카에서 매물 보기 →<small>그랜저 IG · 2017~2019년식으로 걸러진 목록</small>
-            </a>
-            <a class="btn secondary" id="kcar-grandeur" href="#" target="_blank" rel="noopener">
-              K카에서 보기 →<small>그랜저 IG · 직영차는 3개월 보증 무료</small>
-            </a>
+            <div class="buys">
+              <a class="btn primary" id="encar-grandeur" href="#" target="_blank" rel="noopener">
+                <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
+                <span class="bt">엔카에서 매물 보기<small>그랜저 IG · 2017~2019년식으로 걸러진 목록</small></span>
+              </a>
+              <a class="btn secondary" id="kcar-grandeur" href="#" target="_blank" rel="noopener">
+                <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span class="bt">K카에서 보기<small>그랜저 IG · 직영차는 3개월 보증 무료</small></span>
+              </a>
+            </div>
             <p class="live">
               <b>오늘(11/28) 확인한 매물 예</b> — 엔카 ‘그랜저 IG 2.4 모던, 2017년식, 10만3천km, 920만원’,
               K카 직영 ‘2.4 프리미엄 스페셜, 2016년식, 9만7천km, 1,150만원’.
@@ -501,7 +790,11 @@
         </article>
 
         <!-- 2순위 -->
-        <article class="card" data-budget="1000" data-body="sedan">
+        <article class="card reveal" data-budget="1000" data-body="sedan">
+          <div class="card-top">
+            <span class="rk">02</span>
+            <span class="tag">예산이 가장 여유로운 선택</span>
+          </div>
           <img
             class="photo"
             src="assets/car1.webp"
@@ -510,30 +803,36 @@
             alt="흰색 현대 LF 쏘나타 세단 앞모습"
           />
           <div class="body">
-            <span class="badge">2순위 · 예산이 가장 여유로운 선택</span>
             <h2>현대 LF 쏘나타 2.0</h2>
             <p class="spec">2016~2017년식 · 가솔린 · 주행거리 10만km 안팎</p>
             <div class="pricebox">
-              <div class="row"><span class="k">차값</span><span class="v">800만 ~ 1,000만원</span></div>
-              <div class="row sub"><span class="k">이전비·정비 예비비 100만 포함</span></div>
-              <div class="row"><span class="k">총 예상 비용</span><span class="v total">약 960만 ~ 1,180만원</span></div>
+              <div class="prow"><dt>차값</dt><dd>800만 ~ 1,000만원</dd></div>
+              <p class="pnote">이전비·정비 예비비 100만 포함</p>
+              <div class="prow ptotal"><dt>총 예상 비용</dt><dd>약 960만 ~ 1,180만원</dd></div>
             </div>
-            <h3>이 차를 권하는 이유</h3>
+            <h3><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-check" /></svg>이 차를 권하는 이유</h3>
             <ul class="why">
-              <li>예산에 여유가 생겨, 남는 200만~300만원을 정비·보증 예비비로 둘 수 있습니다.</li>
-              <li>2.0 엔진(누우)은 잔고장이 적고 수리비가 낮은 것으로 알려져 있습니다.</li>
-              <li>‘스마트 스페셜’이면 통풍시트·전자식 주차브레이크·사각지대 경고까지 붙습니다.</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>예산에 여유가 생겨, 남는 200만~300만원을 정비·보증 예비비로 둘 수 있습니다.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>2.0 엔진(누우)은 잔고장이 적고 수리비가 낮은 것으로 알려져 있습니다.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>‘스마트 스페셜’이면 통풍시트·전자식 주차브레이크·사각지대 경고까지 붙습니다.</span></li>
             </ul>
             <div class="caution">
-              <b>미리 아셔야 할 점</b>
-              그랜저보다 한 체급 작아 뒷자리와 트렁크가 좁습니다.
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-alert" /></svg>
+              <div>
+                <b>미리 아셔야 할 점</b>
+                그랜저보다 한 체급 작아 뒷자리와 트렁크가 좁습니다.
+              </div>
             </div>
-            <a class="btn primary" id="encar-sonata-lf" href="#" target="_blank" rel="noopener">
-              엔카에서 매물 보기 →<small>LF 쏘나타 · 2016~2017년식으로 걸러진 목록</small>
-            </a>
-            <a class="btn secondary" id="kcar-sonata-lf" href="#" target="_blank" rel="noopener">
-              K카에서 보기 →<small>LF 쏘나타 · 직영 27대 확인(11/28)</small>
-            </a>
+            <div class="buys">
+              <a class="btn primary" id="encar-sonata-lf" href="#" target="_blank" rel="noopener">
+                <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
+                <span class="bt">엔카에서 매물 보기<small>LF 쏘나타 · 2016~2017년식으로 걸러진 목록</small></span>
+              </a>
+              <a class="btn secondary" id="kcar-sonata-lf" href="#" target="_blank" rel="noopener">
+                <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span class="bt">K카에서 보기<small>LF 쏘나타 · 직영 27대 확인(11/28)</small></span>
+              </a>
+            </div>
             <p class="live">
               <b>오늘(11/28) 확인한 매물 예</b> — 엔카 ‘LF 쏘나타 2.0 스마트, 2016년식, 11만9천km, 820만원’,
               K카 직영 ‘2.0 스마트, 2016년식, 4만6천km, 1,030만원’.
@@ -544,7 +843,11 @@
         </article>
 
         <!-- 3순위 -->
-        <article class="card" data-budget="1000" data-body="sedan">
+        <article class="card reveal" data-budget="1000" data-body="sedan">
+          <div class="card-top">
+            <span class="rk">03</span>
+            <span class="tag">그랜저의 쌍둥이</span>
+          </div>
           <img
             class="photo"
             src="assets/car2.webp"
@@ -553,30 +856,36 @@
             alt="짙은 회색 기아 올 뉴 K7 세단 앞모습"
           />
           <div class="body">
-            <span class="badge">3순위 · 그랜저의 쌍둥이</span>
             <h2>기아 올 뉴 K7 3.3</h2>
             <p class="spec">2017~2018년식 · 가솔린 · 주행거리 10만km 전후</p>
             <div class="pricebox">
-              <div class="row"><span class="k">차값</span><span class="v">1,000만 ~ 1,200만원</span></div>
-              <div class="row sub"><span class="k">이전비·정비 예비비 100만 포함</span></div>
-              <div class="row"><span class="k">총 예상 비용</span><span class="v total">약 1,180만 ~ 1,390만원</span></div>
+              <div class="prow"><dt>차값</dt><dd>1,000만 ~ 1,200만원</dd></div>
+              <p class="pnote">이전비·정비 예비비 100만 포함</p>
+              <div class="prow ptotal"><dt>총 예상 비용</dt><dd>약 1,180만 ~ 1,390만원</dd></div>
             </div>
-            <h3>이 차를 권하는 이유</h3>
+            <h3><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-check" /></svg>이 차를 권하는 이유</h3>
             <ul class="why">
-              <li>그랜저 IG와 같은 바탕(플랫폼)으로 만든 쌍둥이 차라 조용하고 승차감이 좋습니다.</li>
-              <li>6기통 3.3 엔진이라 2.4 엔진의 엔진오일 문제에서 자유롭습니다.</li>
-              <li>같은 연식이면 그랜저보다 가격이 조금 낮게 나오는 매물이 있습니다.</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>그랜저 IG와 같은 바탕(플랫폼)으로 만든 쌍둥이 차라 조용하고 승차감이 좋습니다.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>6기통 3.3 엔진이라 2.4 엔진의 엔진오일 문제에서 자유롭습니다.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>같은 연식이면 그랜저보다 가격이 조금 낮게 나오는 매물이 있습니다.</span></li>
             </ul>
             <div class="caution">
-              <b>미리 아셔야 할 점</b>
-              연비가 약 9.7km/L, 자동차세가 연 52만원대로 이 가운데 가장 비쌉니다. 2.4 모델은 엔진오일 점검이 필수입니다.
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-alert" /></svg>
+              <div>
+                <b>미리 아셔야 할 점</b>
+                연비가 약 9.7km/L, 자동차세가 연 52만원대로 이 가운데 가장 비쌉니다. 2.4 모델은 엔진오일 점검이 필수입니다.
+              </div>
             </div>
-            <a class="btn primary" id="encar-k7" href="#" target="_blank" rel="noopener">
-              엔카에서 매물 보기 →<small>올 뉴 K7 · 2017~2018년식으로 걸러진 목록</small>
-            </a>
-            <a class="btn secondary" id="kcar-k7" href="#" target="_blank" rel="noopener">
-              K카에서 보기 →<small>올 뉴 K7 · 직영 26대 확인(11/28)</small>
-            </a>
+            <div class="buys">
+              <a class="btn primary" id="encar-k7" href="#" target="_blank" rel="noopener">
+                <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
+                <span class="bt">엔카에서 매물 보기<small>올 뉴 K7 · 2017~2018년식으로 걸러진 목록</small></span>
+              </a>
+              <a class="btn secondary" id="kcar-k7" href="#" target="_blank" rel="noopener">
+                <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span class="bt">K카에서 보기<small>올 뉴 K7 · 직영 26대 확인(11/28)</small></span>
+              </a>
+            </div>
             <p class="live">
               <b>오늘(11/28) 확인한 매물 예</b> — K카 직영 ‘올 뉴 K7 3.3 GDI 리미티드 플러스, 2017년식, 12만3천km, 950만원’,
               엔카 ‘올 뉴 K7 2.4 GDI 프레스티지, 2018년식, 13만2천km, 699만원’(2.4는 엔진오일 점검 필수).
@@ -587,7 +896,11 @@
         </article>
 
         <!-- 조건부: DN8 -->
-        <article class="card" data-budget="1200" data-body="sedan">
+        <article class="card reveal" data-budget="1200" data-body="sedan">
+          <div class="card-top">
+            <span class="rk">조건</span>
+            <span class="tag">예산을 1,200만원까지 늘릴 때</span>
+          </div>
           <img
             class="photo"
             src="assets/car3.jpeg"
@@ -597,30 +910,36 @@
             loading="lazy"
           />
           <div class="body">
-            <span class="badge cond">예산을 1,200만원까지 늘릴 때</span>
             <h2>현대 쏘나타 DN8 2.0</h2>
             <p class="spec">2020년식 · 가솔린 · 공인연비 12.7km/L</p>
             <div class="pricebox">
-              <div class="row"><span class="k">차값</span><span class="v">1,100만 ~ 1,500만원</span></div>
-              <div class="row sub"><span class="k">이전비·정비 예비비 100만 포함</span></div>
-              <div class="row"><span class="k">총 예상 비용</span><span class="v total">약 1,290만 ~ 1,720만원</span></div>
+              <div class="prow"><dt>차값</dt><dd>1,100만 ~ 1,500만원</dd></div>
+              <p class="pnote">이전비·정비 예비비 100만 포함</p>
+              <div class="prow ptotal"><dt>총 예상 비용</dt><dd>약 1,290만 ~ 1,720만원</dd></div>
             </div>
-            <h3>이 차를 권하는 이유</h3>
+            <h3><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-check" /></svg>이 차를 권하는 이유</h3>
             <ul class="why">
-              <li>가장 최신 안전장비 — ‘프리미엄 패밀리’부터 뒤에서 오는 차를 알려주는 장치가 기본입니다.</li>
-              <li>연비 12.7km/L로 그랜저보다 기름값이 적게 듭니다.</li>
-              <li>2019~2021년식이라 잔고장 걱정이 상대적으로 적습니다.</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>가장 최신 안전장비 — ‘프리미엄 패밀리’부터 뒤에서 오는 차를 알려주는 장치가 기본입니다.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>연비 12.7km/L로 그랜저보다 기름값이 적게 듭니다.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>2019~2021년식이라 잔고장 걱정이 상대적으로 적습니다.</span></li>
             </ul>
             <div class="caution">
-              <b>미리 아셔야 할 점</b>
-              1,000만원으로는 주행거리가 긴 매물만 보입니다. 1,300만원까지 늘리실 수 있을 때만 권합니다.
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-alert" /></svg>
+              <div>
+                <b>미리 아셔야 할 점</b>
+                1,000만원으로는 주행거리가 긴 매물만 보입니다. 1,300만원까지 늘리실 수 있을 때만 권합니다.
+              </div>
             </div>
-            <a class="btn primary" id="encar-sonata-dn8" href="#" target="_blank" rel="noopener">
-              엔카에서 매물 보기 →<small>쏘나타 DN8 · 2019~2021년식으로 걸러진 목록</small>
-            </a>
-            <a class="btn secondary" id="kcar-sonata-dn8" href="#" target="_blank" rel="noopener">
-              K카에서 보기 →<small>쏘나타 DN8 · 직영 102대 확인(11/28)</small>
-            </a>
+            <div class="buys">
+              <a class="btn primary" id="encar-sonata-dn8" href="#" target="_blank" rel="noopener">
+                <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
+                <span class="bt">엔카에서 매물 보기<small>쏘나타 DN8 · 2019~2021년식으로 걸러진 목록</small></span>
+              </a>
+              <a class="btn secondary" id="kcar-sonata-dn8" href="#" target="_blank" rel="noopener">
+                <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span class="bt">K카에서 보기<small>쏘나타 DN8 · 직영 102대 확인(11/28)</small></span>
+              </a>
+            </div>
             <p class="live">
               <b>오늘(11/28) 확인한 매물 예</b> — 엔카 ‘2.0 프리미엄 패밀리, 2019년식, 11만6천km, 1,060만원’,
               K카 직영 ‘2.0 프리미엄 패밀리, 2021년식, 12만6천km, 1,420만원’.
@@ -631,7 +950,11 @@
         </article>
 
         <!-- 조건부: 투싼 -->
-        <article class="card" data-budget="1200" data-body="suv">
+        <article class="card reveal" data-budget="1200" data-body="suv">
+          <div class="card-top">
+            <span class="rk">조건</span>
+            <span class="tag">SUV를 원하실 때 · 유일한 현실적 선택</span>
+          </div>
           <img
             class="photo"
             src="assets/car4.jpeg"
@@ -641,30 +964,36 @@
             loading="lazy"
           />
           <div class="body">
-            <span class="badge suv">SUV를 원하실 때 · 유일한 현실적 선택</span>
             <h2>현대 올 뉴 투싼 디젤 2.0</h2>
             <p class="spec">2018~2019년식 · 디젤 · 앞바퀴 굴림(2WD)</p>
             <div class="pricebox">
-              <div class="row"><span class="k">차값</span><span class="v">1,000만 ~ 1,500만원</span></div>
-              <div class="row sub"><span class="k">이전비·정비 예비비 100만 포함</span></div>
-              <div class="row"><span class="k">총 예상 비용</span><span class="v total">약 1,180만 ~ 1,720만원</span></div>
+              <div class="prow"><dt>차값</dt><dd>1,000만 ~ 1,500만원</dd></div>
+              <p class="pnote">이전비·정비 예비비 100만 포함</p>
+              <div class="prow ptotal"><dt>총 예상 비용</dt><dd>약 1,180만 ~ 1,720만원</dd></div>
             </div>
-            <h3>이 차를 권하는 이유</h3>
+            <h3><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-check" /></svg>이 차를 권하는 이유</h3>
             <ul class="why">
-              <li>앉는 높이가 허리·무릎과 비슷해 타고 내리기가 가장 편합니다.</li>
-              <li>시야가 높아 주행과 주차가 편안합니다.</li>
-              <li>디젤이라 기름값이 적게 듭니다.</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>앉는 높이가 허리·무릎과 비슷해 타고 내리기가 가장 편합니다.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>시야가 높아 주행과 주차가 편안합니다.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>디젤이라 기름값이 적게 듭니다.</span></li>
             </ul>
             <div class="caution">
-              <b>미리 아셔야 할 점</b>
-              디젤은 매연을 걸러주는 장치(DPF) 관리가 필요하고 시동 소리가 큽니다. 같은 돈이면 세단보다 1~2년 더 오래된 차를 사게 됩니다.
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-alert" /></svg>
+              <div>
+                <b>미리 아셔야 할 점</b>
+                디젤은 매연을 걸러주는 장치(DPF) 관리가 필요하고 시동 소리가 큽니다. 같은 돈이면 세단보다 1~2년 더 오래된 차를 사게 됩니다.
+              </div>
             </div>
-            <a class="btn primary" id="encar-tucson" href="#" target="_blank" rel="noopener">
-              엔카에서 매물 보기 →<small>올 뉴 투싼 · 2018~2020년식으로 걸러진 목록</small>
-            </a>
-            <a class="btn secondary" id="kcar-tucson" href="#" target="_blank" rel="noopener">
-              K카에서 보기 →<small>올 뉴 투싼 · 직영 25대 확인(11/28)</small>
-            </a>
+            <div class="buys">
+              <a class="btn primary" id="encar-tucson" href="#" target="_blank" rel="noopener">
+                <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
+                <span class="bt">엔카에서 매물 보기<small>올 뉴 투싼 · 2018~2020년식으로 걸러진 목록</small></span>
+              </a>
+              <a class="btn secondary" id="kcar-tucson" href="#" target="_blank" rel="noopener">
+                <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span class="bt">K카에서 보기<small>올 뉴 투싼 · 직영 25대 확인(11/28)</small></span>
+              </a>
+            </div>
             <p class="live">
               <b>오늘(11/28) 확인한 매물 예</b> — 엔카 ‘디젤 2.0 2WD 프리미엄, 2019년식, 13만9천km, 1,130만원’,
               K카 직영 ‘디젤 2.0 모던, 2016년식, 14만km, 910만원’.
@@ -675,7 +1004,11 @@
         </article>
 
         <!-- 조건부: K5 -->
-        <article class="card" data-budget="1000" data-body="sedan">
+        <article class="card reveal" data-budget="1000" data-body="sedan">
+          <div class="card-top">
+            <span class="rk">조건</span>
+            <span class="tag">예산을 800만원대로 낮출 때</span>
+          </div>
           <img
             class="photo"
             src="assets/car5.jpeg"
@@ -685,30 +1018,36 @@
             loading="lazy"
           />
           <div class="body">
-            <span class="badge cond">예산을 800만원대로 낮출 때</span>
             <h2>기아 K5 2세대 2.0</h2>
             <p class="spec">2016~2018년식 · 가솔린 · LF 쏘나타와 같은 부품</p>
             <div class="pricebox">
-              <div class="row"><span class="k">차값</span><span class="v">720만 ~ 1,000만원</span></div>
-              <div class="row sub"><span class="k">이전비·정비 예비비 100만 포함</span></div>
-              <div class="row"><span class="k">총 예상 비용</span><span class="v total">약 880만 ~ 1,180만원</span></div>
+              <div class="prow"><dt>차값</dt><dd>720만 ~ 1,000만원</dd></div>
+              <p class="pnote">이전비·정비 예비비 100만 포함</p>
+              <div class="prow ptotal"><dt>총 예상 비용</dt><dd>약 880만 ~ 1,180만원</dd></div>
             </div>
-            <h3>이 차를 권하는 이유</h3>
+            <h3><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-check" /></svg>이 차를 권하는 이유</h3>
             <ul class="why">
-              <li>LF 쏘나타와 같은 엔진·부품을 쓰는 차라 정비 기준이 같습니다.</li>
-              <li>같은 연식의 쏘나타보다 가격이 낮은 매물이 많습니다.</li>
-              <li>예산을 800만원 안쪽으로 낮출 때 가장 현실적입니다.</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>LF 쏘나타와 같은 엔진·부품을 쓰는 차라 정비 기준이 같습니다.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>같은 연식의 쏘나타보다 가격이 낮은 매물이 많습니다.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-tick-g" /></svg><span>예산을 800만원 안쪽으로 낮출 때 가장 현실적입니다.</span></li>
             </ul>
             <div class="caution">
-              <b>미리 아셔야 할 점</b>
-              K5 3세대(2019년 이후)는 1,590만원부터라 이 예산에서는 살 수 없습니다. 2세대만 보셔야 합니다.
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-alert" /></svg>
+              <div>
+                <b>미리 아셔야 할 점</b>
+                K5 3세대(2019년 이후)는 1,590만원부터라 이 예산에서는 살 수 없습니다. 2세대만 보셔야 합니다.
+              </div>
             </div>
-            <a class="btn primary" id="encar-k5" href="#" target="_blank" rel="noopener">
-              엔카에서 매물 보기 →<small>K5 2세대 · 2016~2018년식으로 걸러진 목록</small>
-            </a>
-            <a class="btn secondary" id="kcar-k5" href="#" target="_blank" rel="noopener">
-              K카에서 보기 →<small>K5 2세대 · 직영 16대 확인(11/28)</small>
-            </a>
+            <div class="buys">
+              <a class="btn primary" id="encar-k5" href="#" target="_blank" rel="noopener">
+                <svg class="ico-w" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search-w" /></svg>
+                <span class="bt">엔카에서 매물 보기<small>K5 2세대 · 2016~2018년식으로 걸러진 목록</small></span>
+              </a>
+              <a class="btn secondary" id="kcar-k5" href="#" target="_blank" rel="noopener">
+                <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span class="bt">K카에서 보기<small>K5 2세대 · 직영 16대 확인(11/28)</small></span>
+              </a>
+            </div>
             <p class="live">
               <b>오늘(11/28) 확인한 매물 예</b> — 엔카 ‘K5 2.0 MX 노블레스, 2016년식, 16만1천km, 590만원’(주행 많음),
               K카 직영 ‘2.0 MX 프레스티지, 2016년식, 15만5천km, 720만원’.
@@ -726,11 +1065,19 @@
       </div>
 
       <section class="more" aria-label="자세한 내용">
-        <h2>더 자세히 보기</h2>
-        <p>처음에는 접어 두었습니다. 필요한 항목만 눌러서 펼쳐 보세요.</p>
+        <div class="sec-head">
+          <span class="sec-no">02</span>
+          <h2>더 자세히 보기</h2>
+          <p>처음에는 접어 두었습니다. 필요한 항목만 눌러서 펼쳐 보세요.</p>
+        </div>
 
-        <details>
-          <summary>1. 총 구매비용 계산기 <span class="arrow">▾</span></summary>
+        <details class="reveal">
+          <summary>
+            <svg class="ico" width="26" height="26" aria-hidden="true"><use href="#i-calc" /></svg>
+            <span class="sno">01</span>
+            <span class="st">총 구매비용 계산기</span>
+            <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+          </summary>
           <div class="detail-body">
             <div class="calc">
               <p class="lab">① 차값 (매물 가격)</p>
@@ -752,7 +1099,7 @@
                 <div><span>정비 예비비</span><span id="rowReserve">100만원</span></div>
                 <div class="total"><span>총 구매 예상 비용</span><span id="rowTotal">약 1,069만원</span></div>
               </div>
-              <p class="src" style="margin-top: 14px">
+              <p class="src calc-src">
                 이전등록비는 실제 매물 사례(차값 1,000만원 → 771,500원, 약 7.7%) 비율로 계산했습니다. 지역·등록 시점에 따라
                 달라지고, 자동차보험료는 들어 있지 않습니다. 차값은 900만원 전후로 잡고 나머지를 예비비로 남기는 편이 안전합니다.
               </p>
@@ -760,8 +1107,13 @@
           </div>
         </details>
 
-        <details>
-          <summary>2. 사기 전에 꼭 확인할 3가지 (3중 확인) <span class="arrow">▾</span></summary>
+        <details class="reveal">
+          <summary>
+            <svg class="ico" width="26" height="26" aria-hidden="true"><use href="#i-shield" /></svg>
+            <span class="sno">02</span>
+            <span class="st">사기 전에 꼭 확인할 3가지 (3중 확인)</span>
+            <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+          </summary>
           <div class="detail-body">
             <p>매매상사에서 사면 <strong>구매 후 30일 또는 2,000km까지 성능보증보험</strong>이 붙습니다. 그 안에 문제를 찾아야 수리를 받을 수 있습니다.</p>
             <h4>① 카히스토리 — 사고·침수 이력</h4>
@@ -791,8 +1143,13 @@
           </div>
         </details>
 
-        <details>
-          <summary>3. 피해야 할 차 — 이건 보지 마세요 <span class="arrow">▾</span></summary>
+        <details class="reveal">
+          <summary>
+            <svg class="ico" width="26" height="26" aria-hidden="true"><use href="#i-ban" /></svg>
+            <span class="sno">03</span>
+            <span class="st">피해야 할 차 — 이건 보지 마세요</span>
+            <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+          </summary>
           <div class="detail-body">
             <div class="note bad">
               <strong>아래에 해당하면 이유를 묻지 말고 거르세요.</strong>
@@ -814,8 +1171,13 @@
           </div>
         </details>
 
-        <details>
-          <summary>4. 예산별로 살 수 있는 차 <span class="arrow">▾</span></summary>
+        <details class="reveal">
+          <summary>
+            <svg class="ico" width="26" height="26" aria-hidden="true"><use href="#i-table" /></svg>
+            <span class="sno">04</span>
+            <span class="st">예산별로 살 수 있는 차</span>
+            <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+          </summary>
           <div class="detail-body">
             <div class="tbl">
               <table>
@@ -843,8 +1205,13 @@
           </div>
         </details>
 
-        <details>
-          <summary>5. 기름값·세금·정비비 (유지비) <span class="arrow">▾</span></summary>
+        <details class="reveal">
+          <summary>
+            <svg class="ico" width="26" height="26" aria-hidden="true"><use href="#i-fuel" /></svg>
+            <span class="sno">05</span>
+            <span class="st">기름값·세금·정비비 (유지비)</span>
+            <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+          </summary>
           <div class="detail-body">
             <h4>연비와 1년 기름값 (연 15,000km 기준 계산값)</h4>
             <div class="tbl">
@@ -888,8 +1255,13 @@
           </div>
         </details>
 
-        <details>
-          <summary>6. 어디서 사면 안전한가 (보증·환불 비교) <span class="arrow">▾</span></summary>
+        <details class="reveal">
+          <summary>
+            <svg class="ico" width="26" height="26" aria-hidden="true"><use href="#i-store" /></svg>
+            <span class="sno">06</span>
+            <span class="st">어디서 사면 안전한가 (보증·환불 비교)</span>
+            <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+          </summary>
           <div class="detail-body">
             <div class="tbl">
               <table>
@@ -930,19 +1302,24 @@
           </div>
         </details>
 
-        <details>
-          <summary>7. 꼭 있어야 할 안전장비 체크리스트 <span class="arrow">▾</span></summary>
+        <details class="reveal">
+          <summary>
+            <svg class="ico" width="26" height="26" aria-hidden="true"><use href="#i-clipboard" /></svg>
+            <span class="sno">07</span>
+            <span class="st">꼭 있어야 할 안전장비 체크리스트</span>
+            <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+          </summary>
           <div class="detail-body">
             <p><strong>트림 이름만 믿지 말고, 실제 차에 붙어 있는지 버튼과 화면으로 확인하세요.</strong></p>
             <ul class="checklist">
-              <li>앞차와의 충돌을 막아주는 자동 브레이크<small>전방충돌방지보조 (FCA/AEB)</small></li>
-              <li>차선을 벗어나면 핸들을 잡아주는 장치<small>차로유지보조 (LKA)</small></li>
-              <li>옆에서 오는 차를 알려주는 장치<small>후측방 충돌방지보조 (BCA) · 사각지대 경고(BSD)</small></li>
-              <li>후진할 때 뒤에서 오는 차를 알려주는 장치<small>후방 교차충돌방지보조 (RCCA)</small></li>
-              <li>앞차와 거리를 맞춰주는 정속 주행<small>스마트 크루즈컨트롤 (SCC)</small></li>
-              <li>후방카메라 · 앞뒤 주차 센서</li>
-              <li>오토홀드 · 전자식 주차브레이크<small>EPB — 손으로 당기는 브레이크 대신 버튼</small></li>
-              <li>통풍시트 · 전동시트+메모리<small>트림마다 다릅니다. 익스클루시브 이상·프리미엄 패밀리부터 등</small></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg><div>앞차와의 충돌을 막아주는 자동 브레이크<small>전방충돌방지보조 (FCA/AEB)</small></div></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg><div>차선을 벗어나면 핸들을 잡아주는 장치<small>차로유지보조 (LKA)</small></div></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg><div>옆에서 오는 차를 알려주는 장치<small>후측방 충돌방지보조 (BCA) · 사각지대 경고(BSD)</small></div></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg><div>후진할 때 뒤에서 오는 차를 알려주는 장치<small>후방 교차충돌방지보조 (RCCA)</small></div></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg><div>앞차와 거리를 맞춰주는 정속 주행<small>스마트 크루즈컨트롤 (SCC)</small></div></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg><div>후방카메라 · 앞뒤 주차 센서</div></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg><div>오토홀드 · 전자식 주차브레이크<small>EPB — 손으로 당기는 브레이크 대신 버튼</small></div></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg><div>통풍시트 · 전동시트+메모리<small>트림마다 다릅니다. 익스클루시브 이상·프리미엄 패밀리부터 등</small></div></li>
             </ul>
             <p class="src" style="margin-top: 14px">
               그랜저 IG 초기형(2017~18년식)은 트림에 따라 자동 브레이크와 사각지대 경고가 없습니다. LF 쏘나타는 ‘스마트 스페셜’부터,
@@ -951,8 +1328,13 @@
           </div>
         </details>
 
-        <details>
-          <summary>8. 흥정과 계약서 볼 때 <span class="arrow">▾</span></summary>
+        <details class="reveal">
+          <summary>
+            <svg class="ico" width="26" height="26" aria-hidden="true"><use href="#i-pen" /></svg>
+            <span class="sno">08</span>
+            <span class="st">흥정과 계약서 볼 때</span>
+            <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+          </summary>
           <div class="detail-body">
             <ol>
               <li>
@@ -971,8 +1353,13 @@
           </div>
         </details>
 
-        <details>
-          <summary>9. 출처와 확인하지 못한 것 <span class="arrow">▾</span></summary>
+        <details class="reveal">
+          <summary>
+            <svg class="ico" width="26" height="26" aria-hidden="true"><use href="#i-info" /></svg>
+            <span class="sno">09</span>
+            <span class="st">출처와 확인하지 못한 것</span>
+            <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+          </summary>
           <div class="detail-body">
             <h4>확인하지 못한 것</h4>
             <ul>
@@ -982,7 +1369,7 @@
               <li><strong>매물 수</strong> — 이 페이지의 ‘N대’는 2026-11-28에 직접 확인한 값이고, 매일 달라집니다.</li>
             </ul>
             <h4>주요 출처</h4>
-            <ul class="sources" style="padding-left: 22px">
+            <ul class="sources">
               <li>엔카 실매물 검색(2026-11-28 직접 확인): <a href="https://www.encar.com/" target="_blank" rel="noopener">encar.com</a></li>
               <li>K카 실매물 검색(2026-11-28 직접 확인): <a href="https://www.kcar.com/" target="_blank" rel="noopener">kcar.com</a></li>
               <li>그랜저 연식별 시세(카비오, 2026-11-19): <a href="https://all-mikey.com/grandeur-used-car-price-by-year/" target="_blank" rel="noopener">all-mikey.com</a></li>
@@ -1019,13 +1406,13 @@
           "encar-grandeur":
             "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%EA%B7%B8%EB%9E%9C%EC%A0%80._.Model.%EA%B7%B8%EB%9E%9C%EC%A0%80%20IG.%29%29%29_.Year.range%28201700..201912%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
           "encar-sonata-lf":
-            "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.ModelGroup.%EC%8F%98%EB%82%98%ED%83%80.%29%29_.Year.range%28201600..201712%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
+            "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%EC%8F%98%EB%82%98%ED%83%80.%29%29_.Year.range%28201600..201712%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
           "encar-k7":
             "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%EA%B8%B0%EC%95%84._.ModelGroup.K7.%29%29_.Year.range%28201700..201812%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
           "encar-sonata-dn8":
-            "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.ModelGroup.%EC%8F%98%EB%82%98%ED%83%80.%29%29_.Year.range%28201900..202112%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
+            "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%EC%8F%98%EB%82%98%ED%83%80.%29%29_.Year.range%28201900..202112%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
           "encar-tucson":
-            "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.ModelGroup.%ED%88%AC%EC%8B%BC.%29%29_.Year.range%28201800..202012%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
+            "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%ED%98%84%EB%8C%80._.%28C.ModelGroup.%ED%88%AC%EC%8B%BC.%29%29_.Year.range%28201800..202012%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
           "encar-k5":
             "https://www.encar.com/dc/dc_carsearchlist.do?carType=kor#!%7B%22action%22%3A%22%28And.Hidden.N._.%28C.CarType.Y._.%28C.Manufacturer.%EA%B8%B0%EC%95%84._.ModelGroup.K5.%29%29_.Year.range%28201600..201812%29.%29%22%2C%22toggle%22%3A%7B%7D%2C%22layer%22%3A%22%22%2C%22sort%22%3A%22ModifiedDate%22%2C%22page%22%3A1%2C%22limit%22%3A20%2C%22searchKey%22%3A%22%22%2C%22loginCheck%22%3Afalse%7D",
           "kcar-grandeur": "https://www.kcar.com/bc/search/IntgSearchList?searchWord=%EA%B7%B8%EB%9E%9C%EC%A0%80%20IG",
@@ -1040,11 +1427,27 @@
           if (el) el.setAttribute("href", LINKS[id]);
         });
 
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+        var progress = document.getElementById("progress");
+        var sticky = document.getElementById("sticky");
+        var stickyCond = document.getElementById("stickyCond");
+        var stickyCondMin = document.getElementById("stickyCondMin");
+        var stickyCount = document.getElementById("stickyCount");
+        var chooser = document.getElementById("chooser");
+        var html = document.documentElement;
+        var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+
         /* ── 조건 고르기 ── */
+        var cardsEl = document.getElementById("cards");
         var cards = Array.prototype.slice.call(document.querySelectorAll("#cards .card"));
         var resultLine = document.getElementById("resultLine");
         var empty = document.getElementById("empty");
         var state = { budget: "all", body: "all" };
+
+        var BUDGET_LONG = { all: "전체 예산", "1000": "1,000만원 이하", "1200": "1,200만원까지" };
+        var BUDGET_SHORT = { all: "전체", "1000": "1,000 이하", "1200": "1,200 이하" };
+        var BODY_LONG = { all: "전체 차체", sedan: "승용차(세단)", suv: "SUV" };
+        var BODY_SHORT = { all: "전체", sedan: "세단", suv: "SUV" };
 
         function visible(card) {
           var b = card.getAttribute("data-budget");
@@ -1057,7 +1460,7 @@
           return budgetOk && bodyOk;
         }
 
-        function render() {
+        function render(animate) {
           var n = 0;
           cards.forEach(function (card) {
             var ok = visible(card);
@@ -1065,6 +1468,7 @@
             if (ok) n++;
           });
           empty.style.display = n ? "none" : "block";
+
           var label;
           if (state.budget === "all" && state.body === "all") label = "추천 3대와 조건부 3대를 모두 보여드립니다.";
           else if (state.budget === "1000") label = "1,000만원 이하에서 고를 만한 차 " + n + "대를 보여드립니다.";
@@ -1072,27 +1476,19 @@
           else label = "조건에 맞는 차 " + n + "대를 보여드립니다.";
           if (state.body === "suv") label = label.replace("차 ", "SUV ");
           resultLine.innerHTML = "<b>" + n + "대</b> — " + label;
+
+          stickyCond.textContent = BUDGET_LONG[state.budget] + " · " + BODY_LONG[state.body];
+          stickyCondMin.textContent = BUDGET_SHORT[state.budget] + " · " + BODY_SHORT[state.body];
+          stickyCount.textContent = n;
+
+          if (animate && !reduce.matches) {
+            cardsEl.classList.remove("swap");
+            void cardsEl.offsetWidth;
+            cardsEl.classList.add("swap");
+          }
         }
 
-        document.querySelectorAll("[data-budget]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            state.budget = btn.getAttribute("data-budget");
-            document.querySelectorAll("[data-budget]").forEach(function (b) {
-              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-            });
-            render();
-          });
-        });
-        document.querySelectorAll("[data-body]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            state.body = btn.getAttribute("data-body");
-            document.querySelectorAll("[data-body]").forEach(function (b) {
-              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-            });
-            render();
-          });
-        });
-        document.getElementById("resetBtn").addEventListener("click", function () {
+        function resetState() {
           state = { budget: "all", body: "all" };
           document.querySelectorAll("[data-budget]").forEach(function (b) {
             b.setAttribute("aria-pressed", b.getAttribute("data-budget") === "all" ? "true" : "false");
@@ -1100,8 +1496,92 @@
           document.querySelectorAll("[data-body]").forEach(function (b) {
             b.setAttribute("aria-pressed", b.getAttribute("data-body") === "all" ? "true" : "false");
           });
-          render();
+          render(true);
+        }
+
+        document.querySelectorAll("[data-budget]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (state.budget === btn.getAttribute("data-budget")) return;
+            state.budget = btn.getAttribute("data-budget");
+            document.querySelectorAll("[data-budget]").forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            render(true);
+          });
         });
+        document.querySelectorAll("[data-body]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (state.body === btn.getAttribute("data-body")) return;
+            state.body = btn.getAttribute("data-body");
+            document.querySelectorAll("[data-body]").forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            render(true);
+          });
+        });
+        document.getElementById("resetBtn").addEventListener("click", resetState);
+
+        /* ── 스크롤 진행선 + 따라오는 요약 바 ── */
+        var ticking = false;
+        function onScroll() {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            ticking = false;
+            var y = window.pageYOffset || html.scrollTop || 0;
+            var max = html.scrollHeight - window.innerHeight;
+            var p = max > 8 ? Math.min(1, Math.max(0, y / max)) : 0;
+            progress.style.transform = "scaleX(" + p.toFixed(4) + ")";
+
+            var trigger = 0;
+            var el = chooser;
+            while (el) {
+              trigger += el.offsetTop;
+              el = el.offsetParent;
+            }
+            trigger += chooser.offsetHeight - 60;
+            sticky.classList.toggle("is-on", y > trigger);
+
+            /* 빠르게 지나친 항목이 숨은 채 남지 않도록 */
+            for (var i = 0; i < reveals.length; i++) {
+              var el2 = reveals[i];
+              if (!el2.classList.contains("in") && el2.getBoundingClientRect().bottom < 0) {
+                el2.classList.add("in");
+              }
+            }
+          });
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+
+        document.getElementById("goFilters").addEventListener("click", function () {
+          chooser.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+          window.setTimeout(function () {
+            var first = chooser.querySelector(".opt");
+            if (first) first.focus({ preventScroll: true });
+          }, reduce.matches ? 0 : 420);
+        });
+        document.getElementById("goTop").addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
+        });
+
+        /* ── 뷰포트 진입 시 1회 리빌 ── */
+        if ("IntersectionObserver" in window && !reduce.matches) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("in");
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
+          );
+          reveals.forEach(function (el) { io.observe(el); });
+        } else {
+          reveals.forEach(function (el) { el.classList.add("in"); });
+        }
 
         /* ── 총 구매비용 계산기 ── */
         var range = document.getElementById("priceRange");
@@ -1115,14 +1595,43 @@
         function fmt(n) {
           return n.toLocaleString("ko-KR");
         }
+
+        /* 숫자가 바뀔 때 짧게 굴러가며 바뀌는 전환 (감속 이징, 240ms) */
+        function animateTo(el, to, text) {
+          if (el.__cur === undefined || reduce.matches) {
+            el.__cur = to;
+            el.textContent = text(to);
+            return;
+          }
+          if (el.__cur === to) return;
+          var from = el.__cur;
+          window.cancelAnimationFrame(el.__raf);
+          var t0 = performance.now();
+          var dur = 240;
+          function step(t) {
+            var k = Math.min(1, (t - t0) / dur);
+            var e = 1 - Math.pow(1 - k, 3);
+            var v = Math.round(from + (to - from) * e);
+            el.__cur = v;
+            el.textContent = text(v);
+            if (k < 1) {
+              el.__raf = window.requestAnimationFrame(step);
+            } else {
+              el.__cur = to;
+              el.textContent = text(to);
+            }
+          }
+          el.__raf = window.requestAnimationFrame(step);
+        }
+
         function updateCalc() {
           var price = parseInt(range.value, 10);
           var reg = Math.round(price * 0.077);
-          priceLabel.textContent = fmt(price) + "만원";
-          rowPrice.textContent = fmt(price) + "만원";
-          rowReg.textContent = "약 " + fmt(reg) + "만원";
-          rowReserve.textContent = fmt(reserve) + "만원";
-          rowTotal.textContent = "약 " + fmt(price + reg + reserve) + "만원";
+          animateTo(priceLabel, price, function (v) { return fmt(v) + "만원"; });
+          animateTo(rowPrice, price, function (v) { return fmt(v) + "만원"; });
+          animateTo(rowReg, reg, function (v) { return "약 " + fmt(v) + "만원"; });
+          animateTo(rowReserve, reserve, function (v) { return fmt(v) + "만원"; });
+          animateTo(rowTotal, price + reg + reserve, function (v) { return "약 " + fmt(v) + "만원"; });
         }
         range.addEventListener("input", updateCalc);
         document.getElementById("minus").addEventListener("click", function () {
@@ -1142,8 +1651,10 @@
             updateCalc();
           });
         });
+
         updateCalc();
-        render();
+        render(false);
+        onScroll();
       })();
     </script>
   </body>
