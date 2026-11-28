@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>중고차 딥다이브 — 1,000만원대 그랜저 대체</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.5rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #f6f6f4;
+        --surface: #ffffff;
+        --surface-2: #eef0ee;
+        --ink: #191c1f;
+        --ink-2: #454b51;
+        --ink-3: #6d747b;
+        --line: #d9dcd8;
+        --accent: #0b3d91;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3ebf7;
+        --good: #1c6b3c;
+        --good-soft: #e2f0e6;
+        --warn: #9a5b00;
+        --warn-soft: #fbf0da;
+        --bad: #b02a1e;
+        --bad-soft: #f9e6e3;
+        --band: rgba(11, 61, 145, 0.08);
+        --shadow: 0 1px 3px rgba(20, 24, 28, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131517;
+          --surface: #1d2023;
+          --surface-2: #26292d;
+          --ink: #eceff1;
+          --ink-2: #b9c0c6;
+          --ink-3: #8d959c;
+          --line: #34383d;
+          --accent: #7aa7e8;
+          --accent-ink: #0d1524;
+          --accent-soft: #22334f;
+          --good: #7fce9b;
+          --good-soft: #1e3325;
+          --warn: #eebd6d;
+          --warn-soft: #3a2f18;
+          --bad: #f0948a;
+          --bad-soft: #3d211d;
+          --band: rgba(122, 167, 232, 0.13);
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+      }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px 80px; }
+      h1, h2, h3 { font-family: "Noto Serif KR", "Noto Sans KR", serif; line-height: 1.3; }
+      h2 { font-size: 1.65rem; font-weight: 900; margin: 0 0 6px; letter-spacing: -0.01em; }
+      h3 { font-size: 1.22rem; font-weight: 700; margin: 0 0 8px; }
+      p { margin: 0 0 12px; }
+      a { color: var(--accent); text-underline-offset: 3px; }
+      .sec { margin-top: 56px; }
+      .sec-head { border-top: 3px solid var(--ink); padding-top: 18px; margin-bottom: 18px; }
+      .sec-head p { color: var(--ink-2); margin: 0; }
+      .src { font-size: 0.82rem; color: var(--ink-3); }
+      .src a { color: var(--ink-3); }
+
+      /* Hero */
+      .hero { padding: 40px 0 8px; }
+      .hero .kicker { font-size: 0.92rem; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; margin-bottom: 10px; }
+      .hero h1 { font-size: clamp(1.9rem, 5.4vw, 2.9rem); font-weight: 900; margin: 0 0 14px; letter-spacing: -0.02em; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-2); max-width: 44em; }
+      .verdict {
+        background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent);
+        border-radius: 6px; padding: 22px 24px; margin: 26px 0 8px; box-shadow: var(--shadow);
+      }
+      .verdict .v-label { font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+      .verdict .v-main { font-family: "Noto Serif KR", serif; font-size: 1.45rem; font-weight: 900; line-height: 1.4; margin-bottom: 8px; }
+      .verdict p { margin: 0; color: var(--ink-2); }
+      .meta-row { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.88rem; color: var(--ink-3); margin-top: 14px; }
+
+      /* TOC */
+      nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; }
+      nav.toc a {
+        display: inline-flex; align-items: center; min-height: 2.5rem; padding: 6px 14px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        color: var(--ink); text-decoration: none; font-size: 0.92rem; font-weight: 500;
+      }
+      nav.toc a:hover { border-color: var(--accent); color: var(--accent); }
+
+      /* Tables */
+      .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table { border-collapse: collapse; width: 100%; background: var(--surface); font-size: 0.97rem; }
+      th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      @media (max-width: 680px) {
+        .tbl-scroll { overflow-x: visible; }
+        table, tbody, tr, td { display: block; width: 100%; }
+        table { background: transparent; }
+        thead { display: none; }
+        tr { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 10px; background: var(--surface); overflow: hidden; }
+        td { border: none; border-bottom: 1px solid var(--line); }
+        td:last-child { border-bottom: none; }
+        td.num { text-align: left; }
+      }
+      tr.hl td { background: var(--accent-soft); font-weight: 500; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px 22px; box-shadow: var(--shadow); }
+      .callout { border-radius: 6px; padding: 16px 20px; margin: 16px 0; font-size: 0.99rem; }
+      .callout.warn { background: var(--warn-soft); border: 1px solid var(--warn); }
+      .callout.bad { background: var(--bad-soft); border: 1px solid var(--bad); }
+      .callout.good { background: var(--good-soft); border: 1px solid var(--good); }
+      .callout strong { display: block; margin-bottom: 4px; }
+      .callout p:last-child { margin-bottom: 0; }
+
+      /* Calculator */
+      .calc { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px 24px; box-shadow: var(--shadow); }
+      .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      @media (max-width: 640px) { .calc-grid { grid-template-columns: 1fr; } }
+      .calc label { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+      .calc input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 2.5rem; }
+      .calc select { width: 100%; padding: 8px 10px; font-size: 1rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); }
+      .calc .big { font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .calc-rows { margin-top: 16px; border-top: 1px solid var(--line); }
+      .calc-rows div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+      .calc-rows div.total { font-weight: 900; font-size: 1.12rem; border-bottom: none; }
+      .calc-rows span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+      /* Rank list */
+      .rank { display: grid; gap: 14px; }
+      .rank-item { display: grid; grid-template-columns: 64px 1fr; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px 22px; box-shadow: var(--shadow); }
+      @media (max-width: 560px) { .rank-item { grid-template-columns: 48px 1fr; padding: 16px; gap: 12px; } }
+      .rank-num { font-family: "Noto Serif KR", serif; font-size: 2rem; font-weight: 900; color: var(--accent); line-height: 1.1; }
+      .rank-item h3 { margin-bottom: 2px; }
+      .rank-price { font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+      .rank-item p { margin-bottom: 6px; }
+      .rank-item .caution { color: var(--ink-2); font-size: 0.95rem; margin: 0; }
+      .rank-item .caution strong { color: var(--bad); }
+
+      /* Model blocks */
+      .model { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow); }
+      .model h3 { font-size: 1.3rem; }
+      .model .sub { color: var(--ink-2); margin-bottom: 12px; }
+      .pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+      @media (max-width: 640px) { .pick-grid { grid-template-columns: 1fr; } }
+      .pick { border-radius: 6px; padding: 14px 16px; font-size: 0.96rem; }
+      .pick.good { background: var(--good-soft); }
+      .pick.bad { background: var(--bad-soft); }
+      .pick h4 { margin: 0 0 6px; font-size: 0.98rem; }
+      .pick ul { margin: 0; padding-left: 18px; }
+      .pick li { margin-bottom: 4px; }
+      .tag { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; vertical-align: 2px; margin-left: 6px; }
+      .tag.in { background: var(--good-soft); color: var(--good); border: 1px solid var(--good); }
+      .tag.out { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); }
+      .tag.cond { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); }
+
+      /* Checklist */
+      .checklist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      @media (max-width: 640px) { .checklist { grid-template-columns: 1fr; } }
+      .checklist li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px 12px 44px; position: relative; font-weight: 500; }
+      .checklist li::before {
+        content: ""; position: absolute; left: 14px; top: 15px; width: 18px; height: 18px;
+        border: 2px solid var(--accent); border-radius: 4px;
+      }
+      .checklist li small { display: block; font-weight: 400; color: var(--ink-2); }
+      ol.priorities { margin: 0; padding-left: 22px; }
+      ol.priorities li { margin-bottom: 14px; }
+      ol.priorities li strong { display: block; font-size: 1.03rem; }
+
+      /* Steps */
+      .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+      .steps li { position: relative; padding: 0 0 22px 52px; }
+      .steps li::before {
+        counter-increment: step; content: counter(step);
+        position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%;
+        background: var(--accent); color: var(--accent-ink); font-weight: 900;
+        display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
+      }
+      .steps li::after { content: ""; position: absolute; left: 17px; top: 42px; bottom: 2px; width: 2px; background: var(--line); }
+      .steps li:last-child::after { display: none; }
+      .steps li strong { display: block; font-size: 1.05rem; margin-bottom: 2px; }
+      .steps li p { margin: 0; color: var(--ink-2); }
+
+      .chart-box { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px 22px; box-shadow: var(--shadow); }
+      .chart-box svg { width: 100%; height: auto; display: block; }
+      .sources { font-size: 0.9rem; color: var(--ink-2); }
+      .sources li { margin-bottom: 8px; overflow-wrap: anywhere; }
+      footer { margin-top: 60px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 0.88rem; color: var(--ink-3); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- 결론 -->
+      <header class="hero">
+        <div class="kicker">중고차 딥다이브 · 20년 된 그랜저 교체</div>
+        <h1>1,000만원으로 그랜저를<br />그랜저로 바꾸는 법</h1>
+        <p class="lede">60대 운전자, 예산 1,000만원 안팎(800만~1,200만원), 20년 탄 그랜저가 고장으로 멈춘 상황. 전국 온라인 매물(엔카·K카 등)을 기준으로, 준대형 세단의 편안함을 유지하면서 고장 리스크가 가장 적은 선택을 골랐습니다.</p>
+        <div class="verdict">
+          <div class="v-label">핵심 결론 — 1순위</div>
+          <div class="v-main">그랜저 IG 2018~2019년식 3.0 GDi 익스클루시브</div>
+          <p>1,000만~1,300만원대에서 10만~13만km, 무사고·1인신조 매물을 노리세요. V6 엔진이라 그랜저 IG 2.4의 고질적인 엔진오일 소모(세타2) 리스크가 없고, 타던 그랜저와 같은 준대형의 정숙함과 승차감을 그대로 이어갑니다. 예산을 1,000만원으로 엄격히 묶으면 2017년식 3.0이나 주행거리 13만km 이상으로 타협하게 됩니다.</p>
+        </div>
+        <div class="meta-row">
+          <span>조사 기준일: 2026년 11월 28일</span>
+          <span>범위: 전국 온라인 매물</span>
+          <span>모든 가격은 판매자 호가(실거래가 아님) — 트림·주행거리·사고 이력에 따라 달라집니다</span>
+        </div>
+        <nav class="toc" aria-label="목차">
+          <a href="#budget">예산 현실 점검</a>
+          <a href="#top5">추천 TOP 5</a>
+          <a href="#models">후보별 시세·트림</a>
+          <a href="#reliability">신뢰성·유지비</a>
+          <a href="#senior">60대 체크포인트</a>
+          <a href="#safebuy">안전하게 사는 법</a>
+          <a href="#avoid">피해야 할 차</a>
+          <a href="#steps">구매 실행 순서</a>
+        </nav>
+      </header>
+
+      <!-- 예산 -->
+      <section class="sec" id="budget">
+        <div class="sec-head">
+          <h2>예산 현실 점검</h2>
+          <p>1,000만원을 엄격히 지키면 선택지가 좁고, 1,200만원까지만 늘려도 후보가 크게 넓어집니다.</p>
+        </div>
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr><th>예산</th><th>살 수 있는 것</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>800만~1,000만원</strong></td>
+                <td>그랜저 HG 후기(2015~16년식), 그랜저 IG 2017~18년식 2.4 고주행(13만~16만km), LF 쏘나타 2016~17년식 2.0, 올 뉴 K7 2016~17년식, SM6 2016~18년식, K5 2세대</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>1,000만~1,200만원</strong></td>
+                <td><strong>그랜저 IG 2018~19년식 3.0 / 2.4 중·저주행</strong>, 올 뉴 K7 2018~19년식 3.3, 쏘나타 DN8 2020년식 2.0 하단, 투싼 TL 2018~19년식 하단</td>
+              </tr>
+              <tr>
+                <td><strong>1,200만원 초과</strong></td>
+                <td>DN8 2020~21년식, K7 프리미어(1,600만원대~), 더 뉴 그랜저 IG(1,700만원대~) — 이 예산 범위 밖이라 아래에서는 비교 참고용으로만 다룹니다</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <strong>차값이 전부가 아닙니다 — 총 1,150만~1,200만원을 잡으세요</strong>
+          <p>당근 실매물 표시 기준으로, 차값 1,000만원짜리 2019년식 IG 3.0의 이전등록비용은 771,500원이었습니다(950만원 매물 733,200원, 1,020만원 매물 786,820원). 여기에 자동차보험, 구매 직후 정비 예비비(타이어·오일·패드 등 50만~100만원)가 붙습니다. <strong>차값은 900만원 전후로 잡고 나머지를 예비비로 남기는 전략</strong>을 권합니다.</p>
+        </div>
+
+        <div class="calc" aria-label="총 구매비용 계산기">
+          <h3>총 구매비용 계산기</h3>
+          <p class="src" style="margin-bottom:16px;">이전등록비는 위 실매물 사례(차값 1,000만원 → 771,500원, 약 7.7%) 비율로 추정한 값입니다. 실제 금액은 지역·차종·등록 시점에 따라 달라집니다. 보험료는 포함되지 않았습니다(아래 '확인하지 못한 것' 참조).</p>
+          <div class="calc-grid">
+            <div>
+              <label for="priceRange">차값: <span class="big" id="priceLabel">900만원</span></label>
+              <input type="range" id="priceRange" min="500" max="1500" step="10" value="900" />
+            </div>
+            <div>
+              <label for="reserveSel">구매 직후 정비 예비비</label>
+              <select id="reserveSel">
+                <option value="50">50만원 — 상태가 좋은 차</option>
+                <option value="100" selected>100만원 — 10만km 전후 (권장)</option>
+                <option value="150">150만원 — 고주행·구형 (하체 정비 포함)</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-rows">
+            <div><span>차값</span><span id="rowPrice">900만원</span></div>
+            <div><span>이전등록비 (추정, 차값의 약 7.7%)</span><span id="rowReg">약 69만원</span></div>
+            <div><span>정비 예비비</span><span id="rowReserve">100만원</span></div>
+            <div class="total"><span>총 필요 자금 (보험료 별도)</span><span id="rowTotal">약 1,069만원</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOP 5 -->
+      <section class="sec" id="top5">
+        <div class="sec-head">
+          <h2>최종 추천 순위 TOP 5</h2>
+          <p>준대형의 편안함, 고장 리스크, 예산 적합도를 함께 본 순위입니다.</p>
+        </div>
+        <div class="rank">
+          <article class="rank-item">
+            <div class="rank-num">1</div>
+            <div>
+              <h3>그랜저 IG 2018~2019년식 3.0 GDi 익스클루시브</h3>
+              <div class="rank-price">1,000만~1,300만원대</div>
+              <p>타던 그랜저와 같은 준대형·같은 감성, V6의 정숙성, 세타2 리스크 없음, 매물 풍부, 전국 어디서든 되는 현대 서비스망. 10만~13만km 무사고·1인신조를 노립니다.</p>
+              <p class="caution"><strong>단점:</strong> 연비 약 10km/L, 자동차세 연 약 47만원은 감수해야 합니다.</p>
+            </div>
+          </article>
+          <article class="rank-item">
+            <div class="rank-num">2</div>
+            <div>
+              <h3>LF 쏘나타 2016~2017년식 2.0 스마트 스페셜</h3>
+              <div class="rank-price">800만~1,000만원대</div>
+              <p>예산 안에서 가장 여유 있는 선택. 남는 200만~300만원을 정비·보증 예비비로 쓸 수 있습니다. 누우 2.0 엔진은 잔고장이 적고, 스마트 스페셜이면 통풍시트·전자식 파킹브레이크·후측방경고까지 갖춥니다.</p>
+              <p class="caution"><strong>단점:</strong> 그랜저보다 한 체급 작고 실내가 좁습니다. '준대형 감성'을 포기할 수 없으면 1위로 돌아가세요.</p>
+            </div>
+          </article>
+          <article class="rank-item">
+            <div class="rank-num">3</div>
+            <div>
+              <h3>올 뉴 K7 2017~2018년식 3.3 GDi 노블레스</h3>
+              <div class="rank-price">1,000만~1,200만원대</div>
+              <p>그랜저 IG와 플랫폼을 공유하는 사실상 쌍둥이. V6 + 8단 자동, IG보다 매물이 조금 저렴한 편이라 디자인 취향이 맞으면 좋은 대안입니다.</p>
+              <p class="caution"><strong>단점:</strong> 2.4는 세타2 주의, K7 프리미어(부분변경)는 예산 밖입니다.</p>
+            </div>
+          </article>
+          <article class="rank-item">
+            <div class="rank-num">4</div>
+            <div>
+              <h3>쏘나타 DN8 2020년식 2.0 프리미엄 패밀리</h3>
+              <div class="rank-price">1,100만~1,500만원대 — 예산 상단 초과 전제</div>
+              <p>최신 안전사양(후측방 충돌방지 기본), 공인연비 12.7km/L로 그랜저보다 경제적입니다.</p>
+              <p class="caution"><strong>단점:</strong> 1,000만원으로는 하단·고주행 매물만 보입니다. 1,300만원까지 늘릴 수 있을 때만 검토하세요.</p>
+            </div>
+          </article>
+          <article class="rank-item">
+            <div class="rank-num">5</div>
+            <div>
+              <h3>(조건부) 올 뉴 투싼 TL 2018~2020년식 디젤 2.0 프리미엄 2WD</h3>
+              <div class="rank-price">1,200만~1,500만원대</div>
+              <p>승하차가 가장 편하고 시야가 높아, 허리·무릎이 불편하거나 SUV를 선호한다면 유일한 현실적 선택지입니다.</p>
+              <p class="caution"><strong>단점:</strong> 디젤 DPF·요소수 관리가 필요하고, 신형 NX4(1,720만원~)는 예산 밖. 같은 돈으로 세단보다 더 오래·더 많이 탄 차를 사게 됩니다.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 후보별 상세 -->
+      <section class="sec" id="models">
+        <div class="sec-head">
+          <h2>후보별 시세·트림 상세</h2>
+          <p>엔카·K카 등 실매물과 시세 집계 기준입니다. 모든 가격은 호가입니다.</p>
+        </div>
+
+        <div class="chart-box" style="margin-bottom:16px;">
+          <h3>그랜저 연식별 예상 판매가 범위</h3>
+          <p class="src" style="margin-bottom:14px;">카비오 자료, 2026-11-19 기준 가솔린 추정 판매가 · 파란 띠 = 예산 800만~1,200만원 구간</p>
+          <svg viewBox="0 0 720 356" role="img" aria-label="그랜저 연식별 예상 판매가 범위 차트. IG 2017년식 980만~1,372만원, 2018년식 1,018만~1,463만원, 2019년식 1,103만~1,561만원으로 예산 구간과 겹칩니다.">
+            <!-- budget band 800-1200 -->
+            <rect x="296" y="18" width="92" height="288" fill="var(--band)" />
+            <text x="342" y="322" text-anchor="middle" font-size="12" fill="var(--ink-3)">예산 800만~1,200만원</text>
+            <!-- gridlines: 500=226, 1000=342, 1500=458, 2000=574, 2500=690 -->
+            <g stroke="var(--line)" stroke-width="1">
+              <line x1="226" y1="18" x2="226" y2="306" />
+              <line x1="342" y1="18" x2="342" y2="306" />
+              <line x1="458" y1="18" x2="458" y2="306" />
+              <line x1="574" y1="18" x2="574" y2="306" />
+              <line x1="690" y1="18" x2="690" y2="306" />
+            </g>
+            <g font-size="11" fill="var(--ink-3)" text-anchor="middle">
+              <text x="226" y="336">500만</text>
+              <text x="342" y="336">1,000만</text>
+              <text x="458" y="336">1,500만</text>
+              <text x="574" y="336">2,000만</text>
+              <text x="690" y="336">2,500만</text>
+            </g>
+            <!-- rows: y starts 26, step 36, bar h 20 -->
+            <g font-size="13">
+              <text x="102" y="41" text-anchor="end" fill="var(--ink-2)">HG 2014년</text>
+              <rect x="215" y="26" width="54" height="20" rx="3" fill="var(--ink-3)" opacity="0.55" />
+              <text x="277" y="41" fill="var(--ink-2)">453만~684만원</text>
+
+              <text x="102" y="77" text-anchor="end" fill="var(--ink-2)">HG 2015년</text>
+              <rect x="222" y="62" width="56" height="20" rx="3" fill="var(--ink-3)" opacity="0.55" />
+              <text x="286" y="77" fill="var(--ink-2)">482만~724만원</text>
+
+              <text x="102" y="113" text-anchor="end" fill="var(--ink-2)">HG 2016년</text>
+              <rect x="240" y="98" width="52" height="20" rx="3" fill="var(--ink-3)" opacity="0.55" />
+              <text x="300" y="113" fill="var(--ink-2)">561만~785만원</text>
+
+              <text x="102" y="149" text-anchor="end" font-weight="700" fill="var(--ink)">IG 2017년</text>
+              <rect x="337" y="134" width="91" height="20" rx="3" fill="var(--accent)" />
+              <text x="436" y="149" font-weight="700" fill="var(--ink)">980만~1,372만원</text>
+
+              <text x="102" y="185" text-anchor="end" font-weight="700" fill="var(--ink)">IG 2018년</text>
+              <rect x="346" y="170" width="104" height="20" rx="3" fill="var(--accent)" />
+              <text x="458" y="185" font-weight="700" fill="var(--ink)">1,018만~1,463만원</text>
+
+              <text x="102" y="221" text-anchor="end" font-weight="700" fill="var(--ink)">IG 2019년</text>
+              <rect x="366" y="206" width="106" height="20" rx="3" fill="var(--accent)" />
+              <text x="480" y="221" font-weight="700" fill="var(--ink)">1,103만~1,561만원</text>
+
+              <text x="102" y="257" text-anchor="end" fill="var(--ink-2)">더 뉴 IG 2020년</text>
+              <rect x="505" y="242" width="127" height="20" rx="3" fill="var(--ink-3)" opacity="0.35" />
+              <text x="497" y="257" text-anchor="end" fill="var(--ink-2)">1,702만~2,249만원 · 예산 밖</text>
+
+              <text x="102" y="293" text-anchor="end" fill="var(--ink-2)">더 뉴 IG 2022년</text>
+              <rect x="549" y="278" width="117" height="20" rx="3" fill="var(--ink-3)" opacity="0.35" />
+              <text x="541" y="293" text-anchor="end" fill="var(--ink-2)">1,893만~2,397만원 · 예산 밖</text>
+            </g>
+          </svg>
+          <p class="src">기준 주행거리: HG 2014년 약 13.9만km ~ IG 2019년 약 10.4만km, 더 뉴 IG 2022년 약 7.6만km. 출처: <a href="https://all-mikey.com/grandeur-used-car-price-by-year/" target="_blank" rel="noopener">카비오 그랜저 연식별 시세</a>. 별도 집계(엔카 호가 중앙값, 2026-10-26 수집)로는 HG 2014년식 540만원, 2015년식 610만원, 2016년식 670만원, 2017년식 700만원 수준입니다. 출처: <a href="https://www.news-wa.com/amp/automobiles/2026/10/30/20261030500013" target="_blank" rel="noopener">뉴스와</a></p>
+        </div>
+
+        <article class="model">
+          <h3>그랜저 IG (2017~2019년식)<span class="tag in">예산 안 · 본命</span></h3>
+          <p class="sub">예산 안에서 준대형을 그대로 유지할 수 있는 유일한 선택지입니다.</p>
+          <p><strong>엔카 라이브 확인 (2026-11-28 직접 검색):</strong> 그랜저 전체 10,501대 등록. 실제 노출 매물 예 — IG 2.4 모던 2019년식 158,855km 699만원(부산), IG 하이브리드 익스클루시브 2018년식 108,487km 1,370만원(서울), IG 2.2 디젤 프리미엄 스페셜 2018년식 270,017km 630만원(부산, 주행거리 과다 사례 — 가격만 보고 혹하면 안 됩니다), 더 뉴 IG 3.0 LPi 렌터카용 모던 2020년식 135,233km 1,390만원. 출처: <a href="https://www.encar.com/" target="_blank" rel="noopener">엔카</a></p>
+          <div class="pick-grid">
+            <div class="pick good">
+              <h4>살 것</h4>
+              <ul>
+                <li><strong>3.0 GDi 익스클루시브 / 익스클루시브 스페셜</strong> — V6 266마력, 8단 자동. 정숙성과 힘이 그랜저답고 세타2 리스크가 없습니다. 2018~19년식, 10만~13만km, 무사고·1인신조, 1,000만~1,300만원대.</li>
+                <li><strong>2.4 GDi 프리미엄 스페셜 이상</strong> (조건부) — 매물이 가장 많고 900만~1,100만원대. 통풍시트·후측방 경고 등 유용한 사양. 단, 엔진오일 소모 확인 필수(아래 신뢰성 절).</li>
+                <li><strong>하이브리드</strong> (연비 중시 시) — 공인연비 16.2km/L. 다만 2018년식 10만km대가 1,370만원처럼 예산 상단을 넘기기 쉽고, 하이브리드 배터리·HPCU 보증 잔여 확인이 필요합니다.</li>
+              </ul>
+            </div>
+            <div class="pick bad">
+              <h4>피할 것</h4>
+              <ul>
+                <li><strong>2.2 디젤</strong> — 연비 14.8km/L는 좋지만 27만km·630만원 같은 과주행 매물이 많고, DPF·요소수·인젝터 관리비가 가솔린보다 듭니다. 도심 단거리 위주 운행에 부적합.</li>
+                <li><strong>3.0 LPi 렌터카용</strong> — 싸 보여도 렌터카 이력은 되팔 때 감가 요인.</li>
+                <li><strong>3.3 GDi</strong> — 힘은 좋지만 연비 9.7km/L, 자동차세가 가장 비쌉니다.</li>
+              </ul>
+            </div>
+          </div>
+          <p style="margin-top:12px;"><strong>그랜저 HG (2011~2016년식)는?</strong> 2015~16년식 500만~800만원대로 차값은 가장 싸지만(2015년식 HG300 실매물 예: 13.8만km 790만원 / 15.8만km 580만원 / 18.4만km 398만원), 10년 이상 된 차라 개체 편차가 매우 큽니다. 20년 탄 그랜저를 교체하면서 '또 10년 넘은 차'는 권하기 어렵습니다. 예산을 600만원 이하로 낮추거나, 정비 기록이 남은 상태 특별히 좋은 2016년식(2.2 디젤 또는 3.0 V6)만 예외적으로 검토하고, 하체·누유 정비비 100만원 안팎을 각오하세요. 출처: <a href="https://topictree.co.kr/automobiles/news/2015-hyundai-grandeur-hg300-used-market/" target="_blank" rel="noopener">토픽트리</a></p>
+        </article>
+
+        <article class="model">
+          <h3>기아 올 뉴 K7 (2016~2019년식)<span class="tag in">예산 안</span></h3>
+          <p class="sub">그랜저의 쌍둥이 — 같은 돈에 조금 더 젊게.</p>
+          <p>평균 등록가(카프라이스로그, 2026-10-21 기준): 2016년식 912만원, 2017년식 995만원, 2018년식 1,102만원, 2019년식 1,178만원. 부분변경인 <strong>K7 프리미어는 2019년식 평균 1,636만원, 2020년식 1,703만원, 2021년식 1,793만원으로 예산 밖</strong>입니다. 출처: <a href="https://www.news-wa.com/amp/automobiles/2026/10/27/20261027500032" target="_blank" rel="noopener">뉴스와</a></p>
+          <div class="pick-grid">
+            <div class="pick good">
+              <h4>살 것</h4>
+              <ul>
+                <li><strong>3.3 GDi 노블레스 이상</strong> — IG 3.0과 같은 V6 람다 계열, 8단, 정숙. 2017~18년식 10만km 전후, 1,000만~1,200만원대.</li>
+                <li><strong>2.2 디젤</strong> — 장거리 위주라면 고려 가능(도심 단거리는 비추천).</li>
+              </ul>
+            </div>
+            <div class="pick bad">
+              <h4>피할 것 · 주의</h4>
+              <ul>
+                <li><strong>2.4 GDi</strong> — IG 2.4와 같은 세타2 엔진, 오일 소모 확인 필수.</li>
+                <li><strong>K7 프리미어 2.5 스마트스트림</strong> — 예산 밖이기도 하고, 일부 차량에서 시동 지연·노킹·출력 저하 보고가 있습니다.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="model">
+          <h3>현대 쏘나타 — LF는 예산 안, DN8은 예산 상단 초과 전제</h3>
+          <p class="sub"><strong>LF 쏘나타 (2014~2017년식):</strong> K카 직영 36대 기준 750만~1,160만원, 중간 935만원(2026-10 기준). 2.0 가솔린 스마트 2015~16년식, 10만km 안팎 무사고가 800만~1,000만원 선입니다. 출처: <a href="https://kcarofficial.tistory.com/80" target="_blank" rel="noopener">K카 공식 블로그</a>, <a href="https://www.autosentinel.co.kr/news/articleView.html?idxno=2282" target="_blank" rel="noopener">오토센티넬</a></p>
+          <div class="pick-grid">
+            <div class="pick good">
+              <h4>살 것 (LF)</h4>
+              <ul>
+                <li><strong>2.0 누우 가솔린 스마트 / 스마트 스페셜 (2016~17년식)</strong> — 잔고장이 적고 수리비가 낮다는 평가, 매물도 가장 많습니다(전체 LF 매물의 43%가 2.0 스마트). 스마트 스페셜이면 통풍시트·EPB·후측방경고(BSD) 추가.</li>
+              </ul>
+            </div>
+            <div class="pick bad">
+              <h4>피할 것 (LF)</h4>
+              <ul>
+                <li><strong>2.4 GDi / 2.0 터보</strong> — 세타2 계열, 리콜·보증 이력을 개체별로 확인해야 합니다.</li>
+                <li><strong>2.0 LPi</strong> — 15만km 이상이면 400만~500만원대까지 내려가지만 대부분 영업용 이력이라 주의.</li>
+              </ul>
+            </div>
+          </div>
+          <p style="margin-top:12px;"><strong>쏘나타 DN8 (2019~2023년식)</strong> — 한 체급 아래지만 최신 안전사양이 강점. 2026-10 엔카 기준 가솔린 1,270만~2,290만원, 하이브리드 1,450만~2,350만원, LPG 1,040만~1,760만원. 연식별 가솔린: 2020년식 1,050만~1,800만원(주행 중앙 8.5만km), 2021년식 1,250만~1,980만원. <strong>살 것은 2020년식 2.0 프리미엄 패밀리</strong>(1,100만~1,500만원대) — 이 트림부터 통풍시트·후측방 충돌방지 보조가 기본입니다(하위 스마트·프리미엄에는 없음). DN8 LPG는 대부분 렌터카 출신, 2020년식 하이브리드는 주행 중앙값이 10만km를 넘어 영업용이 섞여 있어 주의. 1.6 터보는 2.0보다 약 90만원 비싸고 매물이 적습니다. 출처: <a href="https://car-brief.com/%ec%8f%98%eb%82%98%ed%83%80-dn8-%ec%a4%91%ea%b3%a0%ec%8b%9c%ec%84%b8/" target="_blank" rel="noopener">카브리프 DN8 중고시세</a></p>
+        </article>
+
+        <article class="model">
+          <h3>기아 K5 — 3세대는 예산 밖, 2세대만 예산 안<span class="tag cond">조건부</span></h3>
+          <p>K카 직영 187대(2026-10 기준) 중앙 80% 구간: 전체 990만~2,540만원. K5 2세대(2015~2018) 750만~1,250만원·중간 1,090만원, 더 뉴 K5 2세대(2018~2019) 1,050만~1,490만원, <strong>K5 3세대(2019~2023) 1,590만~2,250만원·중간 1,800만원으로 예산 밖</strong>. 2세대 K5 2.0 가솔린은 LF 쏘나타와 플랫폼·파워트레인을 공유하는 사실상 같은 차라 LF와 같은 기준으로 고르면 됩니다. K5 3세대 하이브리드는 연비 20.1km/L로 매력적이지만 1,800만원 안팎이라 제외합니다. 출처: <a href="https://kcarofficial.tistory.com/87" target="_blank" rel="noopener">K카 공식 블로그</a></p>
+        </article>
+
+        <article class="model">
+          <h3>르노 SM6 (2016~2019년식)<span class="tag out">비추천</span></h3>
+          <p>평균 등록가(빅밸류, 2026-09-01): 2016년식 843만원, 2017년식 904만원, 2018년식 1,023만원, 2019년식 1,283만원, 2020년식 1,484만원. 2016~17년식 2.0 GDe 실매물 539만~860만원대도 흔합니다. 출처: <a href="https://news-wa.com/article/automobiles/2026/10/27/20261027500030" target="_blank" rel="noopener">뉴스와</a></p>
+          <p>디자인·승차감은 좋고 가격도 싸지만, 아래 신뢰성 절의 DCT·AM링크·부품 수급 리스크 때문에 <strong>'싸서 사는 차'가 아니라 '리스크를 알고 사는 차'</strong>입니다. 르노 서비스센터가 현대·기아보다 적고 부품 대기 기간이 길어, 60대 운전자가 오래·편하게 탈 차로는 순위가 낮습니다. 산다면 2018년 이후, LPe(CVT)보다는 가솔린 2.0, DCT·하체 잡소리를 시승으로 직접 확인한 차만.</p>
+        </article>
+
+        <article class="model">
+          <h3>SUV — 투싼 / 스포티지<span class="tag cond">조건부</span></h3>
+          <p>투싼 K카 직영 143대(2026-10): 전체 1,130만~3,150만원. <strong>올 뉴 투싼 TL(2018~2020) 1,140만~1,850만원·중간 1,530만원, 투싼 NX4(2020~2023) 1,720만~2,590만원·중간 2,005만원</strong>. 스포티지 NQ5(2022~24년식) 2,420만~2,940만원, 더 볼드(2019~21년식) 1,369만~1,940만원으로 신형은 예산 밖입니다. 출처: <a href="https://kcarofficial.tistory.com/82" target="_blank" rel="noopener">K카 공식 블로그</a></p>
+          <p>조건부 후보는 <strong>투싼 TL 2018~20년식 디젤 2.0 프리미엄 2WD</strong> — 1,200만~1,500만원대에서 무사고·10만km 전후를 찾으면 승하차가 편하고 시야가 높은 SUV의 장점을 누릴 수 있습니다. 다만 디젤 DPF 관리가 필요하고, 1.6 터보 가솔린은 듀얼클러치(DCT) 계열이라 저속 울컥 확인이 필요합니다. <strong>SUV가 꼭 필요하지 않다면 세단이 낫습니다</strong> — 같은 돈으로 1~2년 더 새 차, 더 낮은 주행거리, 더 좋은 트림을 살 수 있습니다.</p>
+        </article>
+      </section>
+
+      <!-- 신뢰성·유지비 -->
+      <section class="sec" id="reliability">
+        <div class="sec-head">
+          <h2>신뢰성·유지비 — 엔진 선택이 구매 성패를 가릅니다</h2>
+          <p>같은 그랜저 IG라도 2.4와 3.0은 리스크가 전혀 다릅니다.</p>
+        </div>
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr><th>엔진</th><th>적용 모델</th><th>핵심 리스크와 대응</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>세타2 2.4 GDi</strong></td>
+                <td>IG 2.4, 올 뉴 K7 2.4, HG 2.4, LF 2.4</td>
+                <td><strong>엔진오일 소모(연소)</strong> — 실린더 내벽 스크래치로 오일이 타 들어갑니다. 보증 만료 후 엔진 보링(오버홀) 약 <strong>150만원</strong>. 냉간 시동 시 노킹·시동 꺼짐 사례도 보고됨. → 오일량·오일 교환 기록 확인, 시승 시 냉간 시동 소음·배기 연기 확인, 보링 이력이 있으면 오히려 안심. 출처: <a href="https://cardcarcare.com/2%ec%b2%9c%eb%a7%8c%ec%9b%90-%ec%a4%91%ea%b3%a0%ec%b0%a8-%ea%b7%b8%eb%9e%9c%ec%a0%80-ig-vs-%ea%b8%b0%eb%b3%b8-%ec%98%b5%ec%85%98-%eb%8d%94%eb%89%b4%ea%b7%b8%eb%9e%9c%ec%a0%80/" target="_blank" rel="noopener">카드카케어</a></td>
+              </tr>
+              <tr class="hl">
+                <td><strong>람다 V6 3.0 / 3.3 GDi</strong></td>
+                <td>IG 3.0/3.3, K7 3.3</td>
+                <td>세타2 대비 잔고장이 적어 <strong>가장 무난한 선택</strong>. 다만 연비·세금이 높고, 10만km 이후 누유·냉각수 누수 점검이 필요합니다. 미션오일 누유는 수리비가 큽니다(아래 사례).</td>
+              </tr>
+              <tr>
+                <td><strong>누우 2.0 가솔린</strong></td>
+                <td>LF 쏘나타 / K5 2.0</td>
+                <td>잔고장 적고 수리비 낮음. 단, 오일 교환 기록이 전제입니다. LF·K5 2세대의 추천 엔진. 출처: <a href="https://www.autosentinel.co.kr/news/articleView.html?idxno=2282" target="_blank" rel="noopener">오토센티넬</a></td>
+              </tr>
+              <tr>
+                <td><strong>SM6 DCT / LPe CVT</strong></td>
+                <td>SM6 가솔린·디젤 / LPe</td>
+                <td>DCT 저속 울컥·떨림·과열 메시지, 클러치 교체 고가. AM링크 불량 양쪽 교체 약 <strong>100만원</strong>, 부품 수급 지연, 수리비가 현대·기아 대비 1.5~2배. → 시승 필수, 2018년 이후 권장. 출처: <a href="https://chaworld.tistory.com/674" target="_blank" rel="noopener">차월드</a>, <a href="https://carrisk.co.kr/en/used-renault-samsung-sm6-common-problems-pros-cons-prices-2016-2020/" target="_blank" rel="noopener">CarRisk</a></td>
+              </tr>
+              <tr>
+                <td><strong>스마트스트림 2.5 GDi</strong></td>
+                <td>더 뉴 IG 2.5, K7 프리미어 2.5</td>
+                <td>듀얼 인젝션으로 2.4 오일 문제가 구조 개선됐다는 평가이나, K7 프리미어 일부에서 시동 지연·노킹 보고. 예산 밖 모델이라 참고용.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <strong>실제 사례 — 성능기록부에 '없음'으로 나온 미션 누유가 104만원</strong>
+          <p>2019년식 IG 3.0, 5.8만km 차량이 미션오일팬·케이스 누유로 미션 탈부착+실링 수리비 <strong>1,044,600원</strong>이 들었고, 성능점검 책임보험(30일/2,000km)으로 보증수리됐습니다. 성능기록부에는 '없음'으로 나왔던 항목이라, <strong>구매 직후 30일 안에 하부 누유를 꼭 확인</strong>해야 합니다. 출처: <a href="https://www.car-119.com/boards/performance_case/cb176aef-c630-4446-9c2e-ea8bf65eff99" target="_blank" rel="noopener">카119 성능점검 사례</a></p>
+          <p>IG 공통 고질병(대부분 5만~70만원 선에서 해결): 글라스런 소음, 크롬 몰딩 들뜸, 핸들 소음, 냉각수 누수, 프론트 케이스 누유, 냉간 미션 울컥거림. 출처: <a href="https://chaworld.tistory.com/668" target="_blank" rel="noopener">차월드</a>. 10만km 이후 공통 예비비: 하체 부싱·서스펜션 일괄 교체('하체 털기') 약 100만원, 타이어 4짝 60만~100만원, 브레이크 패드·디스크, 엔진·미션 오일류 교체.</p>
+        </div>
+
+        <h3 style="margin-top:26px;">연비·연간 연료비</h3>
+        <p class="src" style="margin-bottom:10px;">연 15,000km, 휘발유 1,855.61원/L(2026-10-30 오피넷 전국 평균), 공인 복합연비 기준 계산값입니다. 실제 주행 패턴에 따라 달라집니다.</p>
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr><th>모델·엔진</th><th class="num">공인 복합연비</th><th class="num">연 15,000km 연료비(계산값)</th></tr></thead>
+            <tbody>
+              <tr><td>IG 2.4 가솔린</td><td class="num">11.0~11.2km/L</td><td class="num">약 249만원</td></tr>
+              <tr><td>IG 3.0 가솔린</td><td class="num">9.9~10.1km/L</td><td class="num">약 278만원</td></tr>
+              <tr><td>IG 3.3 가솔린</td><td class="num">9.7km/L</td><td class="num">약 287만원</td></tr>
+              <tr><td>IG 2.4 하이브리드</td><td class="num">16.2km/L</td><td class="num">약 172만원</td></tr>
+              <tr><td>IG 2.2 디젤</td><td class="num">14.8km/L</td><td class="num">경유 가격 별도 — 가솔린보다 낮음</td></tr>
+              <tr><td>DN8 2.0 가솔린</td><td class="num">12.7km/L</td><td class="num">약 219만원</td></tr>
+              <tr><td>DN8 하이브리드</td><td class="num">19.1km/L (17인치)</td><td class="num">약 146만원</td></tr>
+              <tr><td>SM6 2.0 LPe</td><td class="num">공인연비 미확인</td><td class="num">LPG 1,143.94원/L(2026-10-30 평균)이나 연료비 단정 불가</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src">연비 출처: <a href="https://www.heydealer.com/blog/grandeur-ig-vs-the-new-grandeur-ig-fuel-economy-maintenance" target="_blank" rel="noopener">헤이딜러</a>, <a href="https://myteatime.kr/car/?idx=175727714&bmode=view" target="_blank" rel="noopener">마이티타임</a>, <a href="https://car-brief.com/%ec%8f%98%eb%82%98%ed%83%80-dn8-%ec%a4%91%ea%b3%a0%ec%8b%9c%ec%84%b8/" target="_blank" rel="noopener">카브리프</a>. <strong>연 1만km 이하로 적게 탄다면 하이브리드 웃돈을 회수하기 어려우니 가솔린 V6가 낫습니다.</strong></p>
+
+        <h3 style="margin-top:26px;">자동차세 (지방교육세 30% 포함, 차령 경감 적용 후 2026년 기준)</h3>
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr><th>엔진</th><th class="num">2026년 연세액 (예시)</th></tr></thead>
+            <tbody>
+              <tr><td>IG 2.4 (2,359cc), 2017년식</td><td class="num">36.8만~38.3만원 (상·하반기 등록 차이)</td></tr>
+              <tr><td>IG 3.0 (2,999cc), 2017년식</td><td class="num">46.8만~48.7만원</td></tr>
+              <tr><td>IG 3.3 (3,342cc), 2017년식</td><td class="num">52.1만~54.3만원</td></tr>
+              <tr><td>더 뉴 IG 2.5 (2,497cc), 2020년 상반기 등록</td><td class="num">486,915원</td></tr>
+              <tr><td>더 뉴 IG 3.3, 2020년 상반기 등록</td><td class="num">651,690원</td></tr>
+              <tr><td>HG 2.4 / 3.0 (최대 50% 경감 시)</td><td class="num">약 30.7만원 / 약 39만원</td></tr>
+              <tr><td>LF 쏘나타 2.0 (1,999cc)</td><td class="num">경감 전 약 52만원 — 연식 경감 적용 시 더 낮아짐 (정확한 고지액은 최초등록일로 계산 필요)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src">계산 원리: 1,600cc 초과 시 cc당 200원, 차령 3년째부터 연 5%씩 최대 50% 경감, 세액의 30% 지방교육세 추가. 1월 연납 시 추가 할인(약 4.6%). 출처: <a href="https://myteatime.kr/car/?idx=175727714&bmode=view" target="_blank" rel="noopener">마이티타임</a>, <a href="https://allthatreview.com/entry/p-1971/" target="_blank" rel="noopener">올댓리뷰</a>, <a href="https://www.news-wa.com/amp/automobiles/2026/10/30/20261030500013" target="_blank" rel="noopener">뉴스와</a></p>
+
+        <div class="callout warn">
+          <strong>보험료는 이번 조사에서 확인하지 못했습니다</strong>
+          <p>60대 운전자·해당 차종별 확정 보험료 수치는 검증하지 못했습니다. 보험료는 나이·운전 경력·사고 이력·자차 가입 여부·차량가액에 따라 크게 달라지므로, 후보를 2~3대로 좁힌 뒤 보험사 다이렉트 견적으로 직접 비교해야 합니다. 참고로 HG 유지비 기사에서는 연 15,000km 기준 2.4 가솔린의 기름값+자동차세를 월평균 약 23.1만원, 3.0은 약 25.5만원으로 추산했습니다. 출처: <a href="https://www.autotribune.co.kr/news/articleView.html?idxno=47761" target="_blank" rel="noopener">오토트리뷴</a></p>
+        </div>
+      </section>
+
+      <!-- 60대 체크포인트 -->
+      <section class="sec" id="senior">
+        <div class="sec-head">
+          <h2>60대 운전자가 우선해야 할 것</h2>
+          <p>20년 된 차가 고장으로 멈춘 경험이 있는 만큼, 이번 구매의 핵심 원칙은 '보증이 붙는 곳에서 사라'입니다.</p>
+        </div>
+        <ol class="priorities">
+          <li><strong>승하차·착좌 높이</strong>세단은 낮아 허리·무릎 부담이 있습니다. 그랜저 IG는 준대형이라 시트 높이가 중형보다 여유 있고, 전동시트+메모리(익스클루시브 이상)가 있으면 자세 맞추기가 쉽습니다. SUV(TL)는 시트 높이가 엉덩이와 비슷해 승하차가 가장 편하지만 차체가 높아 발판이 필요할 수 있으니 <strong>반드시 직접 앉아보고 결정</strong>하세요. 문이 넓게 열리는지, A필러 손잡이가 있는지도 확인합니다.</li>
+          <li><strong>시야·주차</strong>후방카메라·후방센서는 기본 확인. 어라운드뷰(서라운드뷰)가 있으면 주차 스트레스가 크게 줄지만, IG 풀옵션 매물은 2.4 세타2 리스크와 함께 오는 경우가 많아 '어라운드뷰 때문에 2.4를 고르는' 선택은 피해야 합니다. 후측방 경고(BSD)·후방 교차충돌 경고는 차선 변경·후진 시 실질적 도움이 됩니다.</li>
+          <li><strong>승차감</strong>그랜저 IG/K7의 강점은 정숙성과 부드러운 승차감. 19인치 휠보다 <strong>17~18인치 휠 + 두꺼운 타이어</strong>가 승차감이 좋고 타이어값도 쌉니다. 시승 시 과속방지턱·울퉁불퉁한 길에서 하체 잡소리(부싱 노후)를 들어보세요.</li>
+          <li><strong>조작 단순성</strong>IG·LF는 물리 버튼이 많아 터치 일변도인 최신차보다 익숙합니다. 다만 IG의 내비 화면 먹통, SM6의 S-링크 화면 꺼짐 같은 인포테인먼트 고장은 계약 전 직접 눌러봐야 합니다.</li>
+          <li><strong>서비스망</strong>현대·기아는 전국 블루핸즈·오토큐가 촘촘해 어디서든 정비가 됩니다. <strong>르노(SM6)는 서비스센터가 적고 부품 대기 기간이 길어</strong> 지방 거주 시 특히 불리합니다. 구매 전 집 근처 서비스센터 거리부터 확인하세요.</li>
+        </ol>
+
+        <h3 style="margin-top:24px;">필수 안전사양 체크리스트 — 트림명으로 속지 말고 실차 장착 여부 확인</h3>
+        <p>IG 초기형(2017~18년식)은 트림에 따라 FCA·BSD가 없는 경우가 많으니 모던 트림은 특히 확인이 필요합니다. 더 뉴 그랜저에는 현대 스마트센스가 기본 적용된 것으로 소개되지만, IG 초기형은 다릅니다. DN8은 2020년식 프리미엄 패밀리부터 후측방·통풍시트 기본, LF는 스마트 스페셜부터 EPB·BSD 추가입니다.</p>
+        <ul class="checklist">
+          <li>전방충돌방지보조 (FCA/AEB)</li>
+          <li>차로유지보조 (LKA)</li>
+          <li>후측방 충돌방지보조 (BCA)</li>
+          <li>후방 교차충돌방지보조 (RCCA)</li>
+          <li>스마트 크루즈컨트롤 (SCC)</li>
+          <li>후방카메라</li>
+          <li>전·후방 주차센서</li>
+          <li>오토홀드 · 전자식 파킹브레이크 (EPB)</li>
+          <li>통풍시트 · 전동시트+메모리<small>익스클루시브 이상 / 프리미엄 패밀리부터 등 트림별 상이</small></li>
+        </ul>
+      </section>
+
+      <!-- 안전 구매 -->
+      <section class="sec" id="safebuy">
+        <div class="sec-head">
+          <h2>안전하게 사는 법</h2>
+          <p>계약 전 3중 확인 — 카히스토리 + 성능점검기록부 + 자동차365.</p>
+        </div>
+        <ol class="priorities">
+          <li><strong>보험개발원 카히스토리</strong>차량번호 또는 차대번호 입력. 일반 조회 건당 2,200원, 회원 연간 5건까지 건당 770원. 침수·폐차사고 조회는 무료 메뉴로 별도 제공. 사고 날짜·수리비·전손·침수·도난·특수용도 이력, 소유자·번호 변경 횟수를 확인합니다. <strong>'사고이력 없음'이 곧 무사고는 아닙니다</strong> — 보험 미처리·자비 수리 사고는 안 잡힙니다. 출처: <a href="https://doleman.tistory.com/entry/%EC%9E%90%EB%8F%99%EC%B0%A8-%EC%82%AC%EA%B3%A0%EC%9D%B4%EB%A0%A5-%EC%A1%B0%ED%9A%8C-%EB%B0%A9%EB%B2%95%EF%BD%9C%EC%B9%B4%ED%9E%88%EC%8A%A4%ED%86%A0%EB%A6%AC-%EB%AC%B4%EB%A3%8C-%EB%B2%94%EC%9C%84%C2%B7%EB%B3%B4%EA%B3%A8%EC%84%9C-%EB%B3%B4%EB%8A%94-%EB%B2%95" target="_blank" rel="noopener">카히스토리 조회법 안내</a></li>
+          <li><strong>성능·상태점검기록부</strong>69개 항목, <strong>발급일로부터 120일 이내</strong>인 것만 유효합니다. 외판 교환(후드·펜더·도어)과 주요 골격(필러·사이드멤버·휠하우스) 수리를 구분해 봅니다. 골격 수리·침수 표시가 있으면 제외. 매매업자 거래 시 <strong>구매 후 30일 또는 2,000km 성능보증보험</strong>이 붙습니다. 출처: <a href="https://www.chaenggildonnote.com/2026/11/used-car-sites-compare-2026.html" target="_blank" rel="noopener">챙길돈노트</a></li>
+          <li><strong>자동차365 통합이력조회</strong><a href="https://www.car365.go.kr/" target="_blank" rel="noopener">car365.go.kr</a>에서 정비·검사·성능점검 이력의 <strong>주행거리 흐름</strong>을 봅니다. 정비 기록 8.1만km 다음에 성능점검 5.8만km처럼 숫자가 거꾸로 가면 조작 의심입니다. 주행거리 조작은 자동차관리법 제71조로 금지(위반 시 3년 이하 징역 또는 3,000만원 이하 벌금), 고지와 다르면 인도일부터 30일 이내 계약 해제가 가능합니다(매매업자 거래). 출처: <a href="https://carmoneynote.com/posts/odometer-tampering-penalty/" target="_blank" rel="noopener">카머니노트</a></li>
+          <li><strong>현장 점검</strong>시승은 냉간 시동부터(미션 울컥·엔진 소음), 하부 누유(붉은 미션오일 자국), 타이어 제조연도·마모, 전장품 전수 작동, 리콜 미조치 여부(자동차리콜센터 car.go.kr에서 차대번호 조회 — IG·더 뉴 IG의 HECU 퓨즈 리콜 등)를 확인합니다.</li>
+        </ol>
+
+        <h3 style="margin-top:26px;">어디서 살까 — 채널별 보증·환불 (2026-11 기준)</h3>
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr><th>채널</th><th>장점</th><th>단점·주의</th><th>보증·환불</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>일반 딜러 매매상사</strong> (엔카 등 플랫폼)</td>
+                <td>매물 최다, 가격 흥정 가능, 전국 비교 가능</td>
+                <td>허위·미끼 매물 주의, 딜러별 관리비·수수료 상이, 성능기록부 원본 확인 필수</td>
+                <td>성능보험 30일/2,000km 기본. 엔카믿고 구매 시 무상 성능보증 90일/5,000km(국산 한도 200만원), 환불 7일 이내</td>
+              </tr>
+              <tr>
+                <td><strong>K카 (직영)</strong></td>
+                <td>회사가 직접 매입·진단, 진단서·보험이력 공개, 직영점·홈서비스</td>
+                <td>정찰제라 흥정 폭 작음, 1,000만원대 IG·K7은 직영 재고가 적을 수 있음</td>
+                <td>기획전 매물 3·6개월 무상, 그 외 유료 K Car Warranty 90일~730일(국산 한도 300만~1,500만원), 환불 홈서비스 인수 포함 3일</td>
+              </tr>
+              <tr>
+                <td><strong>헤이딜러 (직영)</strong></td>
+                <td>직접 진단, 정찰제, 1년 보증 포함</td>
+                <td>온라인 홈서비스만 가능, 재고 제한</td>
+                <td>무상 1년/2만km, 한도 500만원, 환불 인수 후 3일</td>
+              </tr>
+              <tr>
+                <td><strong>현대·기아 인증중고차</strong></td>
+                <td>제조사 272개(현대)/200개(기아) 항목 검사, 블루핸즈·오토큐 정비</td>
+                <td><strong>대상은 6년·12만km 이하 차량이라 2017~19년식 IG·K7은 대부분 대상 밖.</strong> 가격도 시세보다 비쌈. 이 예산에서는 사실상 이용 어려움</td>
+                <td>최소 1년·2만km 보증, 환불 7일 이내(기아는 200km 이내)</td>
+              </tr>
+              <tr>
+                <td><strong>개인 직거래</strong> (당근 등)</td>
+                <td>수수료 없음, 차값만 보면 가장 쌈</td>
+                <td>성능보험·환불·계약해제 보호 없음, 확인을 전부 본인이 해야 함, 사기·근저당 확인 필수</td>
+                <td>보호장치 없음. 자동차365·카히스토리 직접 조회 + 계약서에 주행거리·사고 유무 명기 + 잔금은 명의이전 확인 후 지급</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src">채널 비교 출처: <a href="https://www.heydealer.com/blog/used-car-sites-comparison" target="_blank" rel="noopener">헤이딜러 중고차 사이트 비교</a> (2026-11-28 열람)</p>
+
+        <div class="callout good">
+          <strong>60대 구매자에게 권하는 순서</strong>
+          <p>① K카·헤이딜러·엔카믿고 같은 <strong>보증·환불이 있는 채널</strong>에서 후보 3대를 추린 뒤, ② 카히스토리·성능기록부·자동차365로 교차 확인, ③ <strong>구매 직후 30일 안에</strong> 동네 정비소(또는 블루핸즈)에서 하부·누유·오일 상태를 점검받고, 이상이 있으면 성능보험·보증으로 수리 청구. 인증중고차는 이 예산·연식에서는 기대하지 않는 것이 현실적입니다.</p>
+        </div>
+
+        <h3 style="margin-top:26px;">흥정·계약 팁</h3>
+        <ol class="priorities">
+          <li><strong>총액으로 흥정하세요</strong>차값만 깎고 수수료가 붙으면 소용없습니다. 국토부의 광고 총액표시제는 2026-11-22 입법예고(의견수렴 2027-01-04까지) 단계로 <strong>아직 시행 전</strong>이므로, 지금은 계약 전 '차값+관리비+등록대행+성능보험료+취득세까지 모두 합한 총액'을 서면 견적으로 받아야 합니다. 국토부 예시: 차값 1,000만원+관리비 40만원+등록대행 10만원+성능보험료 10만원=광고 총액 1,060만원(취득세 별도). 출처: <a href="https://en.sedaily.com/business/2026/11/22/korea-to-require-used-car-ads-to-show-total-price-with-fees" target="_blank" rel="noopener">서울경제 영문판</a>, <a href="https://www.whatthecar.co.kr/note/negotiation" target="_blank" rel="noopener">왓더카</a></li>
+          <li><strong>근거 있는 흥정</strong>같은 연식 평균가 대비 얼마 비싼지, 타이어·소모품 교체 견적(금액)을 제시하고, '오늘 계약 조건으로 ○○만원'처럼 숫자로 말합니다. 국산차 연식 1년 차이 평균 시세 차이는 약 8.1%입니다.</li>
+          <li><strong>현물 흥정도 유효</strong>값이 안 내려가면 타이어 교체·엔진오일 교환·실내 클리닝을 조건으로 넣으세요.</li>
+          <li><strong>계약서 체크</strong>차량번호·차대번호·주행거리·사고/침수 유무·용도 이력(렌터카·택시)을 계약서에 명기, 성능기록부 원본 사본 보관, 특약에 '고지 내용과 다를 시 해제' 문구. <strong>할부·리스 강요나 별도 수수료 요구는 거부</strong>합니다. 시세보다 눈에 띄게 싼 매물은 사고·침수·과주행 중 하나가 숨어 있는 경우가 많습니다.</li>
+        </ol>
+      </section>
+
+      <!-- 피해야 할 차 -->
+      <section class="sec" id="avoid">
+        <div class="sec-head">
+          <h2>피해야 할 모델·연식</h2>
+          <p>아래에 해당하면 이유를 불문하고 제외하세요.</p>
+        </div>
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr><th>피할 것</th><th>이유</th></tr></thead>
+            <tbody>
+              <tr><td>그랜저 HG·IG·K7 <strong>2011~2014년식 2.4 GDi</strong> (특히 HG 초기형)</td><td>세타2 엔진 결함·오일 소모 사례가 가장 많음</td></tr>
+              <tr><td>IG·K7 <strong>2.4 GDi 무점검 매물</strong></td><td>오일 교환 기록·냉간 시동 확인 없이 사면 보링 수리비 약 150만원 리스크</td></tr>
+              <tr><td><strong>SM6 2016~17년식 가솔린·디젤 DCT</strong> (시승 없이 구매)</td><td>DCT 울컥·과열, AM링크 약 100만원, 부품 수급 지연</td></tr>
+              <tr><td><strong>렌터카·택시 출신 LPG</strong> (그랜저·SM6·DN8 LPi 등)</td><td>싸 보이지만 되팔 때 감가, 과주행·관리 이력 불투명</td></tr>
+              <tr><td><strong>주행거리 20만km 이상, 골격 수리·침수 표시, 성능기록부·카히스토리 미공개 매물</strong></td><td>이유 불문 제외</td></tr>
+              <tr><td><strong>시세보다 200만원 이상 싼 매물</strong></td><td>사고·침수·과주행·허위매물 가능성 — 카히스토리+성능기록부로 걸러지지 않으면 포기</td></tr>
+              <tr><td>더 뉴 IG·GN7·K7 프리미어·K5 3세대·NX4·NQ5</td><td>나쁜 차가 아니라 <strong>이 예산(8~12백만원)에서는 살 수 없는 차</strong> — 예산을 1,700만원 이상으로 올릴 때 다시 검토</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 실행 순서 -->
+      <section class="sec" id="steps">
+        <div class="sec-head">
+          <h2>구매 실행 순서</h2>
+          <p>이 순서대로만 움직이면 됩니다.</p>
+        </div>
+        <ol class="steps">
+          <li><strong>예산을 총액으로 잡는다</strong><p>차값 900만원 + 이전등록비 약 70만원 + 정비 예비비 100만원 = 총 1,070만원.</p></li>
+          <li><strong>1순위 후보 3대를 추린다</strong><p>그랜저 IG 3.0(2018~19년식, 10만~13만km, 무사고)을 엔카·K카에서 3대 선정.</p></li>
+          <li><strong>3중으로 교차 확인한다</strong><p>카히스토리(유료 2,200원/건) + 성능기록부(발급 120일 이내) + 자동차365 주행거리 흐름을 대조.</p></li>
+          <li><strong>시승하고 총액 견적을 받는다</strong><p>냉간 시동부터 시작해 하부 누유·타이어·전장품을 확인하고, 마음에 들면 총액 견적을 서면으로 받는다.</p></li>
+          <li><strong>계약 후 30일 안에 점검받는다</strong><p>정비소 점검에서 이상이 발견되면 성능보험(30일/2,000km) 또는 구매 채널 보증으로 청구한다.</p></li>
+        </ol>
+
+        <div class="callout warn">
+          <strong>확인하지 못한 것 (열린 질문)</strong>
+          <p>· <strong>자동차보험료 확정 수치</strong> — 60대 운전자·차종별 보험료를 검증하지 못했습니다. 후보 확정 후 다이렉트 견적 비교가 필요합니다.<br />
+          · <strong>K카 직영 재고</strong> — K카 공식 블로그의 세대별 시세(2026-10 기준)는 확인했으나, 2026-11-28 현재 K카 직영점에 IG 3.0·K7 3.3 매물이 실제로 몇 대 있는지는 라이브로 확인하지 못했습니다(엔카는 라이브 확인 완료).<br />
+          · <strong>개별 매물의 실거래가</strong> — 모든 시세는 호가·추정 판매가 기준이며, 실제 거래가는 흥정·상태에 따라 5~10% 달라질 수 있습니다.<br />
+          · <strong>LF 쏘나타 2.0의 정확한 공인연비·연도별 자동차세 고지액</strong> — 확정 고지액은 최초등록일 기준으로 계산해야 합니다.<br />
+          · <strong>더 뉴 IG 2.5 엔진의 장기 신뢰성</strong> — '2.4 오일 문제 구조 개선'은 업체·블로그 주장으로 장기 데이터로 검증된 사실이 아닙니다. 다만 더 뉴 IG 자체가 예산 밖이라 결론에는 영향이 없습니다.</p>
+        </div>
+      </section>
+
+      <!-- 출처 -->
+      <section class="sec" id="sources">
+        <div class="sec-head">
+          <h2>출처</h2>
+          <p>2026년 11월 28일 조사 기준. 가격은 모두 호가·추정 판매가입니다.</p>
+        </div>
+        <ul class="sources">
+          <li>그랜저 연식별 시세 (카비오, 2026-11-19 기준): <a href="https://all-mikey.com/grandeur-used-car-price-by-year/" target="_blank" rel="noopener">all-mikey.com</a></li>
+          <li>엔카 라이브 검색 (그랜저 10,501대, 실매물 가격·주행거리, 2026-11-28 직접 확인): <a href="https://www.encar.com/" target="_blank" rel="noopener">encar.com</a></li>
+          <li>더 뉴 그랜저 IG 시세·세금·리콜 (엔카 2026-10-30 매물 중앙값): <a href="https://allthatreview.com/entry/p-1971/" target="_blank" rel="noopener">allthatreview.com</a></li>
+          <li>그랜저 IG 연비·유지비: <a href="https://www.heydealer.com/blog/grandeur-ig-vs-the-new-grandeur-ig-fuel-economy-maintenance" target="_blank" rel="noopener">heydealer.com</a></li>
+          <li>그랜저 2017년식 연비·자동차세 계산: <a href="https://myteatime.kr/car/?idx=175727714&bmode=view" target="_blank" rel="noopener">myteatime.kr</a></li>
+          <li>그랜저 HG 시세·유지비: <a href="https://www.news-wa.com/amp/automobiles/2026/10/30/20261030500013" target="_blank" rel="noopener">news-wa.com</a> · <a href="https://topictree.co.kr/automobiles/news/2015-hyundai-grandeur-hg300-used-market/" target="_blank" rel="noopener">topictree.co.kr</a> · <a href="https://www.autotribune.co.kr/news/articleView.html?idxno=47761" target="_blank" rel="noopener">autotribune.co.kr</a></li>
+          <li>그랜저 IG 고질병·2.4 오일 소모·보링비: <a href="https://cardcarcare.com/2%ec%b2%9c%eb%a7%8c%ec%9b%90-%ec%a4%91%ea%b3%a0%ec%b0%a8-%ea%b7%b8%eb%9e%9c%ec%a0%80-ig-vs-%ea%b8%b0%eb%b3%b8-%ec%98%b5%ec%85%98-%eb%8d%94%eb%89%b4%ea%b7%b8%eb%9e%9c%ec%a0%80/" target="_blank" rel="noopener">cardcarcare.com</a> · <a href="https://chaworld.tistory.com/668" target="_blank" rel="noopener">chaworld.tistory.com</a></li>
+          <li>IG 미션 누유 보증수리 사례 (1,044,600원): <a href="https://www.car-119.com/boards/performance_case/cb176aef-c630-4446-9c2e-ea8bf65eff99" target="_blank" rel="noopener">car-119.com</a></li>
+          <li>K7 시세: <a href="https://www.news-wa.com/amp/automobiles/2026/10/27/20261027500032" target="_blank" rel="noopener">news-wa.com</a> · <a href="https://f2boss2.tistory.com/entry/K7-%EC%A4%91%EA%B3%A0%EC%B0%A8-%EA%B0%80%EA%B2%A9-%EC%A4%91%EA%B3%A0-%EC%8B%9C%EC%84%B8-%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C-%ED%8F%AC%ED%95%A8-%EC%84%B8%EB%8C%80%EB%B3%84-%ED%95%B5%EC%8B%AC-%EB%B6%84%EC%84%9D-2025%EB%85%84-%ED%95%98%EB%B0%98%EA%B8%B0-%EC%8B%9C%EC%84%B8?category=1213013" target="_blank" rel="noopener">f2boss2.tistory.com</a></li>
+          <li>쏘나타 DN8 시세·트림·연비: <a href="https://car-brief.com/%ec%8f%98%eb%82%98%ed%83%80-dn8-%ec%a4%91%ea%b3%a0%ec%8b%9c%ec%84%b8/" target="_blank" rel="noopener">car-brief.com</a></li>
+          <li>LF 쏘나타 시세·2.0 추천: <a href="https://kcarofficial.tistory.com/80" target="_blank" rel="noopener">kcarofficial.tistory.com</a> · <a href="https://www.autosentinel.co.kr/news/articleView.html?idxno=2282" target="_blank" rel="noopener">autosentinel.co.kr</a></li>
+          <li>K5 시세 (K카 직영 187대): <a href="https://kcarofficial.tistory.com/87" target="_blank" rel="noopener">kcarofficial.tistory.com</a></li>
+          <li>SM6 시세: <a href="https://news-wa.com/article/automobiles/2026/10/27/20261027500030" target="_blank" rel="noopener">news-wa.com</a></li>
+          <li>SM6 고질병 (DCT·AM링크·부품 수급): <a href="https://chaworld.tistory.com/674" target="_blank" rel="noopener">chaworld.tistory.com</a> · <a href="https://carrisk.co.kr/en/used-renault-samsung-sm6-common-problems-pros-cons-prices-2016-2020/" target="_blank" rel="noopener">carrisk.co.kr</a></li>
+          <li>투싼 시세 (K카 직영 143대): <a href="https://kcarofficial.tistory.com/82" target="_blank" rel="noopener">kcarofficial.tistory.com</a></li>
+          <li>중고차 사이트 보증·환불 비교 (2026-11 기준): <a href="https://www.heydealer.com/blog/used-car-sites-comparison" target="_blank" rel="noopener">heydealer.com</a></li>
+          <li>카히스토리 조회법·요금: <a href="https://doleman.tistory.com/entry/%EC%9E%90%EB%8F%99%EC%B0%A8-%EC%82%AC%EA%B3%A0%EC%9D%B4%EB%A0%A5-%EC%A1%B0%ED%9A%8C-%EB%B0%A9%EB%B2%95%EF%BD%9C%EC%B9%B4%ED%9E%88%EC%8A%A4%ED%86%A0%EB%A6%AC-%EB%AC%B4%EB%A3%8C-%EB%B2%94%EC%9C%84%C2%B7%EB%B3%B4%EA%B3%A8%EC%84%9C-%EB%B3%B4%EB%8A%94-%EB%B2%95" target="_blank" rel="noopener">doleman.tistory.com</a></li>
+          <li>주행거리 조작 처벌·확인법: <a href="https://carmoneynote.com/posts/odometer-tampering-penalty/" target="_blank" rel="noopener">carmoneynote.com</a></li>
+          <li>흥정·총액표시제 입법예고: <a href="https://www.whatthecar.co.kr/note/negotiation" target="_blank" rel="noopener">whatthecar.co.kr</a> · <a href="https://en.sedaily.com/business/2026/11/22/korea-to-require-used-car-ads-to-show-total-price-with-fees" target="_blank" rel="noopener">en.sedaily.com</a></li>
+          <li>성능점검기록부 유효기간·보증: <a href="https://www.chaenggildonnote.com/2026/11/used-car-sites-compare-2026.html" target="_blank" rel="noopener">chaenggildonnote.com</a></li>
+          <li>자동차365 통합이력조회: <a href="https://www.car365.go.kr/" target="_blank" rel="noopener">car365.go.kr</a></li>
+        </ul>
+      </section>
+
+      <footer>
+        조사 기준일 2026년 11월 28일 · 전국 온라인 매물 기준 · 모든 가격은 판매자 호가이며 실거래가와 다를 수 있습니다. 매물은 수시로 팔리고 새로 등록되므로, 실제 구매 시점의 시세와 재고를 엔카·K카에서 다시 확인하세요.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var range = document.getElementById('priceRange');
+        var reserve = document.getElementById('reserveSel');
+        var priceLabel = document.getElementById('priceLabel');
+        var rowPrice = document.getElementById('rowPrice');
+        var rowReg = document.getElementById('rowReg');
+        var rowReserve = document.getElementById('rowReserve');
+        var rowTotal = document.getElementById('rowTotal');
+        function fmt(n) { return n.toLocaleString('ko-KR'); }
+        function update() {
+          var price = parseInt(range.value, 10);
+          var res = parseInt(reserve.value, 10);
+          var reg = Math.round(price * 0.077);
+          priceLabel.textContent = fmt(price) + '만원';
+          rowPrice.textContent = fmt(price) + '만원';
+          rowReg.textContent = '약 ' + fmt(reg) + '만원';
+          rowReserve.textContent = fmt(res) + '만원';
+          rowTotal.textContent = '약 ' + fmt(price + reg + res) + '만원';
+        }
+        range.addEventListener('input', update);
+        reserve.addEventListener('change', update);
+        update();
+      })();
+    </script>
+  </body>
+</html>
