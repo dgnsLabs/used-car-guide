@@ -40,6 +40,7 @@
         --bad: #99271c;
         --r: 4px;
         --page: 920px;
+        --listing-page: 1160px;
       }
       html { -webkit-text-size-adjust: 100%; }
       body {
@@ -55,7 +56,8 @@
       }
       p, li, dd, dt, .tag, .st { overflow-wrap: break-word; }
       .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-      .page { max-width: var(--page); margin: 0 auto; padding: 0 20px 80px; }
+      .page { max-width: var(--listing-page); margin: 0 auto; padding: 0 20px 80px; }
+      .page > :is(section, footer) { max-width: var(--page); margin-inline: auto; }
       h1, h2, h3 { line-height: 1.32; letter-spacing: -0.02em; margin: 0; }
       p { margin: 0 0 14px; }
       a { color: var(--accent); text-underline-offset: 3px; }
@@ -96,7 +98,7 @@
       }
       .sticky.is-on { visibility: visible; opacity: 1; transform: none; }
       .sticky-in {
-        max-width: var(--page);
+        max-width: var(--listing-page);
         margin: 0 auto;
         display: flex;
         align-items: center;
@@ -146,17 +148,23 @@
       .page-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
       .page-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; }
       .page-nav .btn { padding: 8px 12px; }
-      .chooser { margin: 0 0 24px; padding: 16px; background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--r); }
-      .chooser h2 { font-size: 23px; margin-bottom: 8px; }
-      .filter-label { margin: 0 0 8px; font-weight: 700; }
-      .opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-      .body-filter { flex: 1 1 100%; }
-      .body-filter .opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .seller-field { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; margin: 12px 0; font-weight: 700; }
-      .filter-details { margin: 0; border-color: var(--control-line); }
-      .filter-details summary { grid-template-columns: minmax(0, 1fr) 22px; min-height: var(--control-height); padding: 8px 12px; font-size: 17px; }
-      .filter-details .listing-tools { margin: 0; padding: 12px; }
-      .filter-details #activeFilters { font-weight: 500; }
+      .listing-layout { display: grid; align-items: start; gap: 16px; }
+      .listing-results { min-width: 0; }
+      .chooser { padding: 16px; background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--r); }
+      .chooser-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+      .chooser h2 { font-size: 23px; }
+      .chooser-heading button { min-height: 44px; padding: 4px 8px; border: 0; background: transparent; color: var(--accent); text-decoration: underline; font: inherit; font-size: 16px; cursor: pointer; }
+      .filter-field { display: grid; gap: 4px; min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.45; }
+      .filter-label { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+      .opts, .budget-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .body-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .budget-fields { margin-top: 8px; }
+      .filter-details { margin: 12px 0 0; border: 0; }
+      .filter-details summary { grid-template-columns: minmax(0, 1fr) 22px; min-height: var(--control-height); padding: 8px 0; font-size: 17px; }
+      .filter-group { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); }
+      .filter-group h3 { font-size: 17px; }
+      .filter-group .filter-label, .filter-group .budget-note { margin: 0; }
+      .filter-group:last-child { padding-bottom: 0; }
       .budget-note { margin: 8px 0 0; }
       .shortlist-note { margin-bottom: 12px; }
       .opt {
@@ -187,6 +195,10 @@
       .listing-heading h2 { font-size: 26px; }
       .listing-heading .btn { gap: 0; min-height: var(--control-height); white-space: nowrap; }
       .listing-heading button:disabled { opacity: 0.68; cursor: default; }
+      .listing-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; margin: 12px 0; padding: 8px 0; border-block: 1px solid var(--line); }
+      .view-opts { display: flex; gap: 4px; margin-right: auto; }
+      .view-opts .opt { font-size: 16px; padding-inline: 8px; }
+      .active-filters { margin: 0 0 8px; color: var(--accent-dark); }
       .resultline { margin: 0; font-size: 17px; color: var(--ink2); }
       .resultline b { color: var(--accent-dark); font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
       .listing-date { margin: 0 0 12px; }
@@ -195,16 +207,14 @@
       [hidden] { display: none !important; }
       #listings, #chooser, #listingsHeading, #cards, #kcar-comparison, #purchase-check, #cost-calculator { scroll-margin-top: 76px; }
       .listings { margin-bottom: 38px; }
-      .kcar-comparison { margin-bottom: 18px; border-left: 3px solid var(--accent); }
+      .kcar-comparison { max-width: var(--page); margin: 24px auto 18px; border-left: 3px solid var(--accent); }
       .kcar-comparison summary { grid-template-columns: minmax(0, 1fr) 22px; }
       .kcar-comparison summary small { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; color: var(--ink2); }
       .kcar-comparison .detail-body > :last-child { margin-bottom: 0; }
-      .listing-tools { display: flex; flex-wrap: wrap; gap: 12px; }
-      .listing-tools label { display: grid; gap: 4px; flex: 1 1 140px; min-width: 0; font-weight: 700; }
-      .listing-toggle { display: flex; align-items: center; gap: 8px; flex-basis: 100%; min-height: 44px; font-size: 16px; cursor: pointer; }
-      .listing-toggle input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
-      .shortlist-toggle { margin: -4px 0 8px; font-weight: 700; color: var(--accent-dark); }
-      .listing-tools select, .seller-field select, .calc input[type="number"], .listing-more button, .empty button {
+      .listing-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; line-height: 1.45; cursor: pointer; }
+      .listing-toggle input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
+      .shortlist-toggle { font-weight: 700; color: var(--accent-dark); }
+      .filter-field :is(input, select), .calc input[type="number"], .listing-more button, .empty button {
         min-height: var(--control-height);
         padding: 9px 12px;
         font: inherit;
@@ -215,19 +225,21 @@
         border-radius: var(--r);
         cursor: pointer;
       }
-      .listing-tools select, .seller-field select { width: 100%; min-width: 0; }
-      .listing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+      .filter-field :is(input, select) { width: 100%; min-width: 0; }
+      .filter-field input { cursor: text; }
+      .listing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); gap: 16px; }
+      .listing-grid.is-list { grid-template-columns: 1fr; }
       .listing {
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        padding: 16px;
+        overflow: hidden;
         background: var(--paper);
         border: 1px solid var(--line-strong);
         border-radius: var(--r);
         scroll-margin-top: 76px;
       }
-      .listing-figure { margin: 0; }
+      .listing-body { display: flex; flex: 1; flex-direction: column; gap: 8px; min-width: 0; padding: 12px; }
+      .listing-figure { margin: 0; border-bottom: 1px solid var(--line); }
       .listing-source { font-size: 16px; font-weight: 900; color: var(--accent-dark); }
       .listing .listing-expense { margin: 0; }
       .listing-photo {
@@ -237,9 +249,8 @@
         aspect-ratio: 16 / 10;
         object-fit: contain;
         background: var(--bg);
-        border-radius: var(--r);
       }
-      .listing-figure figcaption { margin-top: 4px; font-size: 16px; color: var(--ink2); }
+      .listing-figure figcaption { padding: 4px 12px; font-size: 16px; color: var(--ink2); }
       .listing h3 { font-size: 21px; font-weight: 900; overflow-wrap: break-word; }
       .listing p { margin: 0; }
       .listing-meta, .listing-condition { font-size: 16px; color: var(--ink2); line-height: 1.55; }
@@ -569,8 +580,18 @@
         .detail-body { padding: 24px 26px; }
         summary { padding: 14px 22px; }
       }
+      @media (min-width: 960px) {
+        .listing-layout { grid-template-columns: 252px minmax(0, 1fr); gap: 24px; }
+      }
+      @media (min-width: 640px) {
+        .listing-grid.is-list .listing { display: grid; grid-template-columns: minmax(0, 30%) minmax(0, 1fr); }
+        .listing-grid.is-list .listing-figure { border-right: 1px solid var(--line); border-bottom: 0; }
+        .listing-grid.is-list .listing-figure[hidden] + .listing-body { grid-column: 1 / -1; }
+      }
+      @media (max-width: 639px) {
+        .listing-grid.is-list .listing-photo { max-height: 132px; }
+      }
       @media (max-width: 600px) {
-        .chooser > .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .page { padding-left: 18px; padding-right: 18px; }
         .sticky-in { padding: 6px 18px; gap: 10px; }
         #stickyCond { display: none; }
@@ -590,7 +611,8 @@
       @media (max-width: 430px) {
         .listing-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
         .listing-heading .btn { padding-inline: 10px; font-size: 16px; }
-        .listing-tools select { font-size: 16px; padding-inline: 8px; }
+        .listing-toolbar { display: grid; grid-template-columns: auto minmax(64px, 1fr) minmax(0, 1.5fr); gap: 8px; }
+        .listing-toolbar select { padding-inline: 6px; }
         .compare-dialog { padding: 12px; }
         .compare-table :is(th, td) { padding: 7px 5px; }
         .prow { gap: 10px; }
@@ -718,7 +740,7 @@
       <header class="hero">
         <p class="meta">중고차 구매 가이드</p>
         <h1>20년 탄 그랜저,<br /><em>다음 차</em> 고르기</h1>
-        <p class="lede">예산과 판매처로 실제 매물을 좁히고, 마음에 드는 두 대를 비교해 보세요.</p>
+        <p class="lede">예산에 맞는 매물을 찾고 비교하세요.</p>
         <nav class="page-nav" aria-label="바로가기">
           <a class="btn primary" id="kcarRecommendations" href="?view=shortlist&amp;seller=kcar#listingsHeading">K카 직영 추천 보기</a>
           <a href="?view=shortlist#listingsHeading">1인 소유 우선 추천</a>
@@ -727,83 +749,140 @@
       </header>
 
       <main class="listings" id="listings" aria-label="중고차 매물 찾기">
-        <section class="chooser" id="chooser" aria-labelledby="filterHeading" tabindex="-1" hidden>
-          <h2 id="filterHeading">매물 조건</h2>
-          <p class="src filter-label">비교용 예상 비용 상한</p>
-          <div class="opts" role="group" aria-label="비교용 예상 비용 상한">
-            <button type="button" class="opt" data-budget="1000" aria-pressed="false">
-              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,000만원 이하
-            </button>
-            <button type="button" class="opt" data-budget="1200" aria-pressed="false">
-              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,200만원까지
-            </button>
-            <button type="button" class="opt" data-budget="1500" aria-pressed="false">
-              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,500만원까지
-            </button>
-            <button type="button" class="opt" data-budget="1900" aria-pressed="true">
-              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,900만원까지
-            </button>
-          </div>
-          <div class="seller-field">
-            <label for="sellerFilter">판매처</label>
-            <select id="sellerFilter">
-              <option value="all">전체 판매처</option>
-              <option value="kcar">K카 직영</option>
-              <option value="encar">엔카</option>
-              <option value="kb">KB차차차</option>
-            </select>
-          </div>
-          <label class="listing-toggle shortlist-toggle" id="shortlistControl" hidden><input type="checkbox" id="shortlistFilter" />무사고·1인 소유 우선 추천만</label>
-          <details class="filter-details" id="listingTools">
-            <summary>
-              <span>차체·차종·정렬 <span id="activeFilters" class="src"></span></span>
-              <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
-            </summary>
-            <div class="listing-tools">
-              <div class="body-filter">
-                <p class="filter-label">차체</p>
-                <div class="opts" role="group" aria-label="차체">
-                  <button type="button" class="opt" data-body="all" aria-pressed="true">전체</button>
-                  <button type="button" class="opt" data-body="sedan" aria-pressed="false">세단</button>
-                  <button type="button" class="opt" data-body="suv" aria-pressed="false">SUV</button>
+        <div class="listing-layout">
+          <section class="chooser" id="chooser" aria-labelledby="filterHeading" tabindex="-1" hidden>
+            <div class="chooser-heading">
+              <h2 id="filterHeading">검색 조건</h2>
+              <button type="button" id="clearFilters">초기화</button>
+            </div>
+            <label class="filter-field">차량 검색
+              <input type="search" id="listingSearch" placeholder="차종 또는 트림" autocomplete="off" />
+            </label>
+
+            <details class="filter-details" id="listingTools">
+              <summary>
+                <span>예산·판매처·차량 조건</span>
+                <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </summary>
+              <div>
+                <div class="filter-group">
+                  <h3>비교용 총예산</h3>
+                  <div class="opts" role="group" aria-label="비교용 예상 비용 상한">
+                    <button type="button" class="opt" data-budget="1000" aria-label="1,000만원 이하" aria-pressed="false">
+                      <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,000만
+                    </button>
+                    <button type="button" class="opt" data-budget="1200" aria-label="1,200만원 이하" aria-pressed="false">
+                      <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,200만
+                    </button>
+                    <button type="button" class="opt" data-budget="1500" aria-label="1,500만원 이하" aria-pressed="false">
+                      <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,500만
+                    </button>
+                    <button type="button" class="opt" data-budget="1900" aria-label="1,900만원 이하" aria-pressed="true">
+                      <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tick" /></svg>1,900만
+                    </button>
+                  </div>
+                  <div class="budget-fields">
+                    <label class="filter-field">최소 (만원)
+                      <input type="number" id="listingBudgetMin" min="0" max="1900" step="1" inputmode="numeric" value="0" />
+                    </label>
+                    <label class="filter-field">최대 (만원)
+                      <input type="number" id="listingBudgetMax" min="1" max="1900" step="1" inputmode="numeric" value="1900" />
+                    </label>
+                  </div>
+                  <p class="src budget-note">이전비와 정비 예비비 100만원을 포함한 비교 기준입니다. <a href="#cost-calculator">추가 비용 계산</a></p>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-field">판매처
+                    <select id="sellerFilter">
+                      <option value="all">전체 판매처</option>
+                      <option value="kcar">K카 직영</option>
+                      <option value="encar">엔카</option>
+                      <option value="kb">KB차차차</option>
+                    </select>
+                  </label>
+                  <label class="listing-toggle shortlist-toggle" id="shortlistControl" hidden>
+                    <input type="checkbox" id="shortlistFilter" />무사고·1인 소유 우선 추천만
+                  </label>
+                </div>
+                <div class="filter-group">
+                  <p class="filter-label">차체</p>
+                  <div class="opts body-opts" role="group" aria-label="차체">
+                    <button type="button" class="opt" data-body="all" aria-pressed="true">전체</button>
+                    <button type="button" class="opt" data-body="sedan" aria-pressed="false">세단</button>
+                    <button type="button" class="opt" data-body="suv" aria-pressed="false">SUV</button>
+                  </div>
+                  <label class="filter-field">차종
+                    <select id="modelFilter"><option value="all">전체 차종</option></select>
+                  </label>
+                  <label class="filter-field">연료
+                    <select id="listingFuel"><option value="">전체 연료</option></select>
+                  </label>
+                  <label class="filter-field">지역·지점
+                    <select id="listingRegion"><option value="">전체 지역</option></select>
+                  </label>
+                  <label class="filter-field">최소 연식
+                    <select id="listingYear"><option value="">전체 연식</option></select>
+                  </label>
+                  <label class="filter-field">최대 주행거리
+                    <select id="listingMileage">
+                      <option value="">전체 주행거리</option>
+                      <option value="30000">3만 km 이하</option>
+                      <option value="50000">5만 km 이하</option>
+                      <option value="80000">8만 km 이하</option>
+                      <option value="100000">10만 km 이하</option>
+                      <option value="120000">12만 km 이하</option>
+                    </select>
+                  </label>
+                  <label class="listing-toggle"><input type="checkbox" id="minorFilter" />외판 단순수리 없는 매물만</label>
                 </div>
               </div>
-              <label>차종
-                <select id="modelFilter"><option value="all">전체 차종</option></select>
+            </details>
+          </section>
+
+          <div class="listing-results">
+            <div class="listing-heading">
+              <div>
+                <h2 id="listingsHeading" tabindex="-1">추천 매물</h2>
+                <p class="resultline" id="resultLine" role="status" hidden></p>
+              </div>
+              <button type="button" class="btn secondary" id="openCompare" hidden><span>비교함 <span id="compareCount">0</span>/2</span></button>
+            </div>
+            <div class="listing-toolbar" id="listingToolbar" hidden>
+              <div class="view-opts" role="group" aria-label="목록 표시 방식">
+                <button type="button" class="opt" data-layout="grid" aria-pressed="true">카드형</button>
+                <button type="button" class="opt" data-layout="list" aria-pressed="false">목록형</button>
+              </div>
+              <label class="filter-field">표시 개수
+                <select id="listingPageSize">
+                  <option value="12">12대</option>
+                  <option value="24">24대</option>
+                  <option value="48">48대</option>
+                </select>
               </label>
-              <label>정렬
+              <label class="filter-field">정렬
                 <select id="listingOrder">
                   <option value="recommended">추천순</option>
-                  <option value="price">비교용 예상 비용 낮은 순</option>
+                  <option value="price">예상 비용 낮은 순</option>
                   <option value="mileage">주행거리 짧은 순</option>
                   <option value="recent">등록연월 최신순</option>
                 </select>
               </label>
-              <label class="listing-toggle"><input type="checkbox" id="minorFilter" />외판 단순수리 없는 매물만</label>
             </div>
-          </details>
-          <p class="src budget-note">차값에 이전비와 정비 예비비 100만원을 더한 비교 기준입니다. <a href="#cost-calculator">추가 비용 계산</a></p>
-        </section>
-
-        <div class="listing-heading">
-          <div>
-            <h2 id="listingsHeading" tabindex="-1">추천 매물</h2>
-            <p class="resultline" id="resultLine" role="status" hidden></p>
+            <p class="src active-filters" id="activeFilters" hidden></p>
+            <p class="src listing-date" id="listingDate" hidden></p>
+            <p class="src shortlist-note" id="shortlistNote" hidden>성능기록부상 사고·단순수리 없음과 내 차·상대 차 보험처리 0건을 확인했습니다. 계약 전에는 등록원부 갑부의 명의 이력과 <a href="#cost-calculator">추가 비용</a>을 확인하세요.</p>
+            <p class="sr-only" id="compareStatus" role="status"></p>
+            <div class="listing-grid" id="listingGrid"></div>
+            <div class="empty" id="empty" hidden>
+              <p id="emptyMessage">조건에 맞는 매물이 없습니다.</p>
+              <button type="button" id="showAllSellers" hidden>전체 판매처로 보기</button>
+              <button type="button" id="resetBtn">조건 초기화</button>
+            </div>
+            <div class="listing-more" id="listingMore" hidden><button type="button" id="moreBtn"></button></div>
+            <p class="listing-footer"><a href="#cards">판매처에서 차종별 최신 매물 검색하기</a> · <a href="#kcar-comparison">K카 우선 기준 보기</a></p>
+            <noscript><p>개별 매물은 자바스크립트를 켜면 볼 수 있습니다.</p></noscript>
           </div>
-          <button type="button" class="btn secondary" id="openCompare" hidden><span>비교함 <span id="compareCount">0</span>/2</span></button>
         </div>
-        <p class="src listing-date" id="listingDate" hidden></p>
-        <p class="src shortlist-note" id="shortlistNote" hidden>성능기록부상 사고·단순수리 없음과 내 차·상대 차 보험처리 0건을 확인했습니다. 계약 전에는 등록원부 갑부의 명의 이력과 <a href="#cost-calculator">추가 비용</a>을 확인하세요.</p>
-        <p class="sr-only" id="compareStatus" role="status"></p>
-        <div class="listing-grid" id="listingGrid"></div>
-        <div class="empty" id="empty" hidden>
-          <p id="emptyMessage">조건에 맞는 매물이 없습니다.</p>
-          <button type="button" id="showAllSellers" hidden>전체 판매처로 보기</button>
-          <button type="button" id="resetBtn">조건 초기화</button>
-        </div>
-        <div class="listing-more" id="listingMore" hidden><button type="button" id="moreBtn"></button></div>
-        <p class="listing-footer"><a href="#cards">판매처에서 차종별 최신 매물 검색하기</a> · <a href="#kcar-comparison">K카 우선 기준 보기</a></p>
-        <noscript><p>개별 매물은 자바스크립트를 켜면 볼 수 있습니다.</p></noscript>
 
         <details class="kcar-comparison">
           <summary>
@@ -879,26 +958,28 @@
 
       <template id="listingTemplate">
         <article class="listing">
-          <p class="listing-source"></p>
-          <h3 tabindex="-1"></h3>
-          <p class="listing-meta"></p>
           <figure class="listing-figure" hidden>
             <img class="listing-photo" width="640" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" />
             <figcaption hidden>차종 예시 사진</figcaption>
           </figure>
-          <dl class="listing-cost">
-            <div><dt>차값</dt><dd class="listing-price"></dd></div>
-            <div><dt>비교용 예상 비용</dt><dd class="estimated"></dd></div>
-          </dl>
-          <p class="src listing-expense"></p>
-          <p class="listing-condition"></p>
-          <p class="listing-ownership" hidden></p>
-          <p class="listing-status" hidden></p>
-          <a class="listing-report" target="_blank" rel="noopener" hidden>성능기록부 보기</a>
-          <div class="listing-actions">
-            <button type="button" class="btn secondary listing-market" aria-haspopup="dialog">업체별 가격 비교</button>
-            <button type="button" class="btn secondary listing-compare" aria-pressed="false">비교에 담기</button>
-            <a class="btn primary listing-link" target="_blank" rel="noopener"><span></span></a>
+          <div class="listing-body">
+            <p class="listing-source"></p>
+            <h3 tabindex="-1"></h3>
+            <p class="listing-meta"></p>
+            <dl class="listing-cost">
+              <div><dt>차값</dt><dd class="listing-price"></dd></div>
+              <div><dt>비교용 예상 비용</dt><dd class="estimated"></dd></div>
+            </dl>
+            <p class="src listing-expense"></p>
+            <p class="listing-condition"></p>
+            <p class="listing-ownership" hidden></p>
+            <p class="listing-status" hidden></p>
+            <a class="listing-report" target="_blank" rel="noopener" hidden>성능기록부 보기</a>
+            <div class="listing-actions">
+              <button type="button" class="btn secondary listing-market" aria-haspopup="dialog">업체별 가격 비교</button>
+              <button type="button" class="btn secondary listing-compare" aria-pressed="false">비교에 담기</button>
+              <a class="btn primary listing-link" target="_blank" rel="noopener"><span></span></a>
+            </div>
           </div>
         </article>
       </template>
@@ -1585,8 +1666,21 @@
 
         /* ── 추천 매물 필터 ── */
         var resultLine = document.getElementById("resultLine");
+        var listingHeading = document.getElementById("listingsHeading");
         var listingGrid = document.getElementById("listingGrid");
         var listingTemplate = document.getElementById("listingTemplate");
+        var listingTools = document.getElementById("listingTools");
+        var listingToolbar = document.getElementById("listingToolbar");
+        var listingSearch = document.getElementById("listingSearch");
+        var budgetMin = document.getElementById("listingBudgetMin");
+        var budgetMax = document.getElementById("listingBudgetMax");
+        var fuelFilter = document.getElementById("listingFuel");
+        var regionFilter = document.getElementById("listingRegion");
+        var yearFilter = document.getElementById("listingYear");
+        var mileageFilter = document.getElementById("listingMileage");
+        var listingPageSize = document.getElementById("listingPageSize");
+        var viewButtons = listingToolbar.querySelectorAll("button[data-layout]");
+        var desktopListings = window.matchMedia("(min-width: 960px)");
         var modelFilter = document.getElementById("modelFilter");
         var sellerFilter = document.getElementById("sellerFilter");
         var kcarRecommendations = document.getElementById("kcarRecommendations");
@@ -1602,9 +1696,10 @@
         var moreBtn = document.getElementById("moreBtn");
         var stickyMatches = document.getElementById("stickyMatches");
         var sourceNames = { all: "전체 판매처", encar: "엔카", kcar: "K카 직영", kb: "KB차차차" };
-        var state = { budget: 1900, body: "all" };
+        var defaultBudget = 1900;
+        var state = { budget: defaultBudget, minBudget: 0, body: "all" };
         var filterButtons = chooser.querySelectorAll("button[data-budget], button[data-body]");
-        var pageSize = 12;
+        var pageSize = Number(listingPageSize.value);
         var limit = pageSize;
         var listings = null;
         var checkedOn;
@@ -1647,6 +1742,16 @@
           return listing.verifiedCosts ? "공개된 이전·관리·대행비 반영" : "이전비 추정 · 수수료 별도";
         }
 
+        function withinBudget(listing) {
+          var total = estimatedTotal(listing);
+          return total >= state.minBudget && total <= state.budget;
+        }
+
+        function budgetLabel() {
+          var maximum = fmt(state.budget) + "만원";
+          return state.minBudget ? fmt(state.minBudget) + "만~" + maximum : maximum + " 이하";
+        }
+
         function listingName(listing) {
           return models[listing.model].name + " " + listing.trim;
         }
@@ -1687,7 +1792,7 @@
               listing.fuel === reference.fuel && engine && engineDetails(listing.trim) === engine &&
               Math.abs(listing.year - reference.year) <= 1 &&
               Math.abs(listing.mileage - reference.mileage) <= 20000 &&
-              estimatedTotal(listing) <= state.budget &&
+              withinBudget(listing) &&
               !listing.qualityImprovingOn && (!minorFilter.checked || !listing.minor);
           }).sort(function (a, b) {
             return Number(a.minor) - Number(b.minor) ||
@@ -1746,7 +1851,7 @@
           var candidates = comparableListings(reference);
           var sources = [reference.source].concat(["kcar", "encar", "kb"].filter(function (source) { return source !== reference.source; }));
           marketRule.textContent = "가이드 수록 매물 · 같은 세대·연료·엔진·구동 방식 · 연식 1년, 주행거리 2만 km 이내 · 총 " +
-            fmt(state.budget) + "만원 이하" + (minorFilter.checked ? " · 외판 단순수리 없음" : "");
+            budgetLabel() + (minorFilter.checked ? " · 외판 단순수리 없음" : "");
           marketPrices.replaceChildren();
           marketGrid.replaceChildren();
           sources.forEach(function (source) {
@@ -1772,6 +1877,32 @@
             }
           });
           modelFilter.value = Array.from(modelFilter.options).some(function (option) { return option.value === selected; }) ? selected : "all";
+        }
+
+        function addFilterOptions(select, values, label) {
+          values.forEach(function (value) {
+            select.add(new Option(label ? label(value) : value, value));
+          });
+        }
+
+        function uniqueListingValues(field) {
+          return Array.from(new Set(listings.map(function (listing) { return listing[field]; })));
+        }
+
+        function populateListingFilters() {
+          function koreanOrder(a, b) { return a.localeCompare(b, "ko"); }
+          addFilterOptions(fuelFilter, uniqueListingValues("fuel").sort(koreanOrder));
+          addFilterOptions(regionFilter, uniqueListingValues("region").sort(koreanOrder));
+          addFilterOptions(yearFilter, uniqueListingValues("year").sort(function (a, b) { return b - a; }), function (year) {
+            return year + "년형부터";
+          });
+        }
+
+        function matchesSearch(listing, terms) {
+          if (!terms.length) return true;
+          var keywords = [listingName(listing), listing.fuel, listing.region, listing.year, sourceNames[listing.source]]
+            .join(" ").normalize().toLowerCase().replace(/\s+/g, "");
+          return terms.every(function (term) { return keywords.includes(term); });
         }
 
         function compareButtonLabel(button, listing) {
@@ -1975,29 +2106,46 @@
         }
 
         function renderListings() {
-          var budget = fmt(state.budget) + "만원 이하";
+          var budget = budgetLabel();
           var shortlist = shortlistFilter.checked;
           stickyCond.textContent = budget + " · " + sourceNames[sellerFilter.value] + (shortlist ? " · 1인 소유 우선" : "");
           var mobileSummary = sellerFilter.value === "kcar" ? "K카" : (state.body === "all" ? "" : bodyLabels[state.body]);
           stickyCondMin.textContent = fmt(state.budget) + "만" + (mobileSummary ? " · " + mobileSummary : "");
           filterButtons.forEach(function (button) {
             var key = button.dataset.budget ? "budget" : "body";
-            button.setAttribute("aria-pressed", String(button.dataset[key] === String(state[key])));
+            var isSelected = button.dataset[key] === String(state[key]) && (key !== "budget" || !state.minBudget);
+            button.setAttribute("aria-pressed", String(isSelected));
           });
           if (!listings) return;
+          budgetMin.value = state.minBudget;
+          budgetMin.max = state.budget;
+          budgetMax.value = state.budget;
+          var search = listingSearch.value.trim();
+          var terms = search.normalize().toLowerCase().split(/\s+/).filter(Boolean);
           var details = [];
+          if (search) details.push("검색 “" + search + "”");
+          if (state.budget !== defaultBudget || state.minBudget) details.push(budget);
+          if (sellerFilter.value !== "all") details.push(sourceNames[sellerFilter.value]);
           if (state.body !== "all") details.push(bodyLabels[state.body]);
           if (modelFilter.value !== "all") details.push(models[modelFilter.value].name);
-          if (listingOrder.value !== "recommended") details.push(listingOrder.selectedOptions[0].textContent);
+          [fuelFilter, regionFilter, yearFilter, mileageFilter].forEach(function (filter) {
+            if (filter.value) details.push(filter.selectedOptions[0].textContent);
+          });
           if (minorFilter.checked) details.push("단순수리 없음");
-          activeFilters.textContent = details.length ? "· " + details.join(" · ") : "";
+          activeFilters.textContent = details.join(" · ");
+          activeFilters.hidden = !details.length;
 
           var matches = listings.filter(function (listing) {
-            return estimatedTotal(listing) <= state.budget &&
+            return withinBudget(listing) &&
+              matchesSearch(listing, terms) &&
               (!shortlist || listing.recheck) &&
               (sellerFilter.value === "all" || sellerFilter.value === listing.source) &&
               (state.body === "all" || models[listing.model].body === state.body) &&
               (modelFilter.value === "all" || modelFilter.value === listing.model) &&
+              (!fuelFilter.value || listing.fuel === fuelFilter.value) &&
+              (!regionFilter.value || listing.region === regionFilter.value) &&
+              (!yearFilter.value || listing.year >= Number(yearFilter.value)) &&
+              (!mileageFilter.value || listing.mileage <= Number(mileageFilter.value)) &&
               (!minorFilter.checked || !listing.minor);
           });
           var sorters = {
@@ -2014,7 +2162,8 @@
           listingGrid.replaceChildren(cards);
           var count = document.createElement("b");
           count.textContent = fmt(matches.length) + "대";
-          resultLine.replaceChildren(shortlist ? "무사고·1인 소유 우선 " : "조건에 맞는 확인 매물 ", count);
+          var visibleCount = matches.length > limit ? " · " + fmt(limit) + "대 표시" : "";
+          resultLine.replaceChildren(shortlist ? "무사고·1인 소유 우선 " : "확인 매물 ", count, visibleCount);
           var date = (shortlist ? shortlistCheckedOn : checkedOn).replaceAll("-", ". ");
           listingDate.textContent = (shortlist ? "우선 후보 재확인 " : "기본 목록 조사 ") + date + " · 최신 가격과 판매 여부는 판매처에서 확인하세요.";
           shortlistNote.hidden = !shortlist;
@@ -2028,6 +2177,7 @@
           }
           listingMore.hidden = matches.length <= limit;
           moreBtn.textContent = "매물 " + Math.min(pageSize, Math.max(0, matches.length - limit)) + "대 더 보기 (" + Math.min(limit, matches.length) + "/" + matches.length + "대)";
+          onScroll();
         }
 
         function applyFilters() {
@@ -2046,9 +2196,8 @@
         }
 
         function goToListings() {
-          var heading = document.getElementById("listingsHeading");
-          heading.focus({ preventScroll: true });
-          heading.scrollIntoView({ block: "start" });
+          listingHeading.focus({ preventScroll: true });
+          listingHeading.scrollIntoView({ block: "start" });
         }
 
         filterButtons.forEach(function (button) {
@@ -2056,8 +2205,31 @@
             var key = button.dataset.budget ? "budget" : "body";
             state[key] = key === "budget" ? Number(button.dataset.budget) : button.dataset.body;
             if (key === "body") updateModelOptions();
+            else state.minBudget = 0;
             applyFilters();
           });
+        });
+        function applyBudgetRange() {
+          var maximum = budgetMax.valueAsNumber;
+          var minimum = budgetMin.valueAsNumber;
+          state.budget = Number.isFinite(maximum) ? Math.min(defaultBudget, Math.max(1, Math.round(maximum))) : defaultBudget;
+          state.minBudget = Number.isFinite(minimum) ? Math.min(state.budget, Math.max(0, Math.round(minimum))) : 0;
+          applyFilters();
+        }
+        budgetMin.addEventListener("change", applyBudgetRange);
+        budgetMax.addEventListener("change", applyBudgetRange);
+        listingSearch.addEventListener("input", applyFilters);
+        viewButtons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            listingGrid.classList.toggle("is-list", button.dataset.layout === "list");
+            viewButtons.forEach(function (option) {
+              option.setAttribute("aria-pressed", String(option === button));
+            });
+          });
+        });
+        listingPageSize.addEventListener("change", function () {
+          pageSize = Number(listingPageSize.value);
+          applyFilters();
         });
         sellerFilter.addEventListener("change", applyListingSelection);
         shortlistFilter.addEventListener("change", applyListingSelection);
@@ -2074,21 +2246,26 @@
           applyListingSelection();
           goToListings();
         });
-        document.getElementById("listingTools").addEventListener("toggle", onScroll);
-        modelFilter.addEventListener("change", applyFilters);
-        listingOrder.addEventListener("change", applyFilters);
-        minorFilter.addEventListener("change", applyFilters);
-        document.getElementById("resetBtn").addEventListener("click", function () {
-          state = { budget: 1900, body: "all" };
+        listingTools.addEventListener("toggle", onScroll);
+        desktopListings.addEventListener("change", function (event) { listingTools.open = event.matches; });
+        [modelFilter, listingOrder, minorFilter, fuelFilter, regionFilter, yearFilter, mileageFilter].forEach(function (control) {
+          control.addEventListener("change", applyFilters);
+        });
+        function clearListingFilters() {
+          state = { budget: defaultBudget, minBudget: 0, body: "all" };
+          listingSearch.value = "";
           sellerFilter.value = "all";
           updateModelOptions();
           modelFilter.value = "all";
+          [fuelFilter, regionFilter, yearFilter, mileageFilter].forEach(function (filter) { filter.value = ""; });
           listingOrder.value = "recommended";
           minorFilter.checked = false;
           shortlistFilter.checked = false;
           applyListingSelection();
-          chooser.focus();
-        });
+          listingSearch.focus();
+        }
+        document.getElementById("clearFilters").addEventListener("click", clearListingFilters);
+        document.getElementById("resetBtn").addEventListener("click", clearListingFilters);
         moreBtn.addEventListener("click", function () {
           var previousLimit = limit;
           limit += pageSize;
@@ -2116,8 +2293,11 @@
             shortlistFilter.checked = !!shortlistCheckedOn && params.get("view") === "shortlist";
             restoreComparison();
             updateModelOptions();
+            populateListingFilters();
+            listingTools.open = desktopListings.matches;
             chooser.hidden = false;
             openCompare.hidden = false;
+            listingToolbar.hidden = false;
             renderListings();
             updateComparison();
             listingDate.hidden = false;
@@ -2141,14 +2321,7 @@
             var p = max > 8 ? Math.min(1, Math.max(0, y / max)) : 0;
             progress.style.transform = "scaleX(" + p.toFixed(4) + ")";
 
-            var trigger = 0;
-            var el = chooser;
-            while (el) {
-              trigger += el.offsetTop;
-              el = el.offsetParent;
-            }
-            trigger += chooser.offsetHeight - 60;
-            var showSummary = !!listings && y > trigger;
+            var showSummary = !!listings && listingHeading.getBoundingClientRect().bottom < 0;
             sticky.classList.toggle("is-on", showSummary);
             sticky.inert = !showSummary;
 
@@ -2165,6 +2338,7 @@
         window.addEventListener("resize", onScroll);
 
         document.getElementById("goFilters").addEventListener("click", function () {
+          listingTools.open = true;
           chooser.focus({ preventScroll: true });
           chooser.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
         });
