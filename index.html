@@ -157,6 +157,7 @@
       .filter-details .listing-tools { margin: 0; padding: 12px; }
       .filter-details #activeFilters { font-weight: 500; }
       .budget-note { margin: 8px 0 0; }
+      .shortlist-note { margin-bottom: 12px; }
       .opt {
         min-width: 0;
         min-height: var(--control-height);
@@ -199,8 +200,9 @@
       .kcar-comparison .detail-body > :last-child { margin-bottom: 0; }
       .listing-tools { display: flex; flex-wrap: wrap; gap: 12px; }
       .listing-tools label { display: grid; gap: 4px; flex: 1 1 140px; min-width: 0; font-weight: 700; }
-      .listing-tools .listing-toggle { display: flex; align-items: center; gap: 8px; flex-basis: 100%; min-height: 44px; font-size: 16px; cursor: pointer; }
+      .listing-toggle { display: flex; align-items: center; gap: 8px; flex-basis: 100%; min-height: 44px; font-size: 16px; cursor: pointer; }
       .listing-toggle input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+      .shortlist-toggle { margin: -4px 0 8px; font-weight: 700; color: var(--accent-dark); }
       .listing-tools select, .seller-field select, .calc input[type="number"], .listing-more button, .empty button {
         min-height: var(--control-height);
         padding: 9px 12px;
@@ -240,6 +242,7 @@
       .listing h3 { font-size: 21px; font-weight: 900; overflow-wrap: break-word; }
       .listing p { margin: 0; }
       .listing-meta, .listing-condition { font-size: 16px; color: var(--ink2); line-height: 1.55; }
+      .listing .listing-ownership { padding-left: 8px; border-left: 2px solid var(--accent); font-size: 16px; color: var(--ink2); }
       .listing-cost { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
       .listing-cost dt { font-size: 16px; color: var(--ink2); }
       .listing-cost dd { margin: 0; font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
@@ -708,7 +711,7 @@
         <h1>20년 탄 그랜저,<br /><em>다음 차</em> 고르기</h1>
         <p class="lede">예산과 판매처로 실제 매물을 좁히고, 마음에 드는 두 대를 비교해 보세요.</p>
         <nav class="page-nav" aria-label="바로가기">
-          <a href="#listingsHeading">매물 목록</a>
+          <a href="?view=shortlist#listingsHeading">1인 소유 우선 추천</a>
           <a href="#kcar-comparison">K카 구매 기준</a>
           <a href="#purchase-check">구매 전 확인</a>
         </nav>
@@ -741,6 +744,7 @@
               <option value="kb">KB차차차</option>
             </select>
           </div>
+          <label class="listing-toggle shortlist-toggle" id="shortlistControl" hidden><input type="checkbox" id="shortlistFilter" />무사고·1인 소유 우선 추천만</label>
           <details class="filter-details" id="listingTools">
             <summary>
               <span>차체·차종·정렬 <span id="activeFilters" class="src"></span></span>
@@ -780,6 +784,7 @@
           <button type="button" class="btn secondary" id="openCompare" hidden><span>비교함 <span id="compareCount">0</span>/2</span></button>
         </div>
         <p class="src listing-date" id="listingDate" hidden></p>
+        <p class="src shortlist-note" id="shortlistNote" hidden>성능기록부상 사고·단순수리 없음과 내 차·상대 차 보험처리 0건을 확인했습니다. 계약 전에는 등록원부 갑부의 명의 이력과 <a href="#cost-calculator">추가 비용</a>을 확인하세요.</p>
         <p class="sr-only" id="compareStatus" role="status"></p>
         <div class="listing-grid" id="listingGrid"></div>
         <div class="empty" id="empty" hidden>
@@ -816,7 +821,7 @@
               <li><strong>950만원 · 101,169km</strong> <a href="https://fem.encar.com/cars/detail/42391151" target="_blank" rel="noopener">엔카 매물</a> · K카가 30만원 더 비쌈</li>
               <li><strong>788만원 · 108,988km</strong> <a href="https://fem.encar.com/cars/detail/41765494" target="_blank" rel="noopener">엔카 매물</a> · K카가 192만원 더 비쌈</li>
             </ul>
-            <p>가이드의 103대에서 세대·엔진·트림·연식이 같고, 주행거리 차이가 2만 km 이내이며, 양쪽 모두 외판 단순수리 기록이 없는 비교는 5쌍이었습니다. 위 금액은 확인일 기준 호가입니다. 그랜저 IG는 가이드에 담긴 K카 7대가 모두 2.4, 엔카·KB차차차 11대가 모두 3.0이어서 원하는 엔진부터 맞춰 고르는 편이 좋습니다. <a href="listings.json">가이드 매물 데이터</a></p>
+            <p>11월 28일에 조사한 103대에서 세대·엔진·트림·연식이 같고, 주행거리 차이가 2만 km 이내이며, 양쪽 모두 외판 단순수리 기록이 없는 비교는 5쌍이었습니다. 위 금액은 확인일 기준 호가입니다. 당시 그랜저 IG는 K카 7대가 모두 2.4, 엔카·KB차차차 11대가 모두 3.0이어서 원하는 엔진부터 맞춰 고르는 편이 좋습니다. <a href="listings.json">가이드 매물 데이터</a></p>
 
             <h4>차값 1,670만원이 총예산을 넘긴 사례</h4>
             <p>더 뉴 그랜저 IG의 K카 계산기에서 차값 1,670만원, 이전등록비 132만원, 대행료 3.3만원, 관리비 38.5만원을 확인했습니다. 정비 예비비 100만원을 더하면 <strong>1,943.8만원</strong>입니다. 선택 보증과 개인 자동차보험, 탁송비를 더하기 전 금액입니다. <a href="https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61435520" target="_blank" rel="noopener">더 뉴 그랜저 구매비용 계산기</a></p>
@@ -848,6 +853,7 @@
           </dl>
           <p class="src listing-expense"></p>
           <p class="listing-condition"></p>
+          <p class="listing-ownership" hidden></p>
           <a class="listing-report" target="_blank" rel="noopener" hidden>성능기록부 보기</a>
           <div class="listing-actions">
             <button type="button" class="btn secondary listing-compare" aria-pressed="false">비교에 담기</button>
@@ -1542,6 +1548,10 @@
         var listingTemplate = document.getElementById("listingTemplate");
         var modelFilter = document.getElementById("modelFilter");
         var sellerFilter = document.getElementById("sellerFilter");
+        var shortlistControl = document.getElementById("shortlistControl");
+        var shortlistFilter = document.getElementById("shortlistFilter");
+        var listingDate = document.getElementById("listingDate");
+        var shortlistNote = document.getElementById("shortlistNote");
         var activeFilters = document.getElementById("activeFilters");
         var listingOrder = document.getElementById("listingOrder");
         var minorFilter = document.getElementById("minorFilter");
@@ -1555,6 +1565,8 @@
         var pageSize = 12;
         var limit = pageSize;
         var listings = null;
+        var checkedOn;
+        var shortlistCheckedOn;
         var models = {};
         var bodyLabels = { all: "전체 차체", sedan: "세단", suv: "SUV" };
         var openCompare = document.getElementById("openCompare");
@@ -1589,6 +1601,16 @@
 
         function listingName(listing) {
           return models[listing.model].name + " " + listing.trim;
+        }
+
+        function ownershipDetails(listing) {
+          var recheck = listing.recheck;
+          if (!recheck) return "";
+          var detail = recheck.ownership;
+          if (recheck.insuranceCheckedOn) {
+            detail += " · 보험 자료 " + recheck.insuranceCheckedOn.replaceAll("-", ". ") + " 기준";
+          }
+          return detail;
         }
 
         function updateModelOptions() {
@@ -1660,7 +1682,9 @@
             ["비교용 비용", function (listing) { return formatEstimate(listing) + " · " + costBasis(listing); }],
             ["연식·주행", function (listing) { return listing.year + "년형 · " + fmt(listing.mileage) + "km"; }],
             ["연료·지역", function (listing) { return listing.fuel + " · " + listing.region; }],
-            ["확인 이력", function (listing) { return listing.condition.join(" · "); }]
+            ["확인 이력", function (listing) {
+              return [listing.condition.join(" · "), ownershipDetails(listing)].filter(Boolean).join(" · ");
+            }]
           ];
           rows.forEach(function (definition, index) {
             var row = (index === 0 ? header : body).insertRow();
@@ -1773,6 +1797,11 @@
           card.querySelector(".estimated").textContent = formatEstimate(listing);
           card.querySelector(".listing-expense").textContent = costBasis(listing);
           card.querySelector(".listing-condition").textContent = listing.condition.slice(1).join(" · ");
+          if (listing.recheck) {
+            var ownership = card.querySelector(".listing-ownership");
+            ownership.textContent = ownershipDetails(listing);
+            ownership.hidden = false;
+          }
           var compare = card.querySelector(".listing-compare");
           compare.dataset.listingUrl = listing.url;
           compareButtonLabel(compare, listing);
@@ -1792,7 +1821,8 @@
 
         function renderListings() {
           var budget = fmt(state.budget) + "만원 이하";
-          stickyCond.textContent = budget + " · " + sourceNames[sellerFilter.value];
+          var shortlist = shortlistFilter.checked;
+          stickyCond.textContent = budget + " · " + sourceNames[sellerFilter.value] + (shortlist ? " · 1인 소유 우선" : "");
           stickyCondMin.textContent = fmt(state.budget) + "만" + (state.body === "all" ? "" : " · " + bodyLabels[state.body]);
           filterButtons.forEach(function (button) {
             var key = button.dataset.budget ? "budget" : "body";
@@ -1808,6 +1838,7 @@
 
           var matches = listings.filter(function (listing) {
             return estimatedTotal(listing) <= state.budget &&
+              (!shortlist || listing.recheck) &&
               (sellerFilter.value === "all" || sellerFilter.value === listing.source) &&
               (state.body === "all" || models[listing.model].body === state.body) &&
               (modelFilter.value === "all" || modelFilter.value === listing.model) &&
@@ -1820,13 +1851,17 @@
           };
           var sorter = sorters[listingOrder.value];
           if (sorter) matches.sort(sorter);
+          else if (shortlist) matches.sort(function (a, b) { return a.recheck.rank - b.recheck.rank; });
 
           var cards = document.createDocumentFragment();
           matches.slice(0, limit).forEach(function (listing) { cards.appendChild(listingCard(listing)); });
           listingGrid.replaceChildren(cards);
           var count = document.createElement("b");
           count.textContent = fmt(matches.length) + "대";
-          resultLine.replaceChildren("조건에 맞는 확인 매물 ", count);
+          resultLine.replaceChildren(shortlist ? "무사고·1인 소유 우선 " : "조건에 맞는 확인 매물 ", count);
+          var date = (shortlist ? shortlistCheckedOn : checkedOn).replaceAll("-", ". ");
+          listingDate.textContent = (shortlist ? "우선 후보 재확인 " : "기본 목록 조사 ") + date + " · 최신 가격과 판매 여부는 판매처에서 확인하세요.";
+          shortlistNote.hidden = !shortlist;
           stickyCount.textContent = fmt(matches.length);
           stickyMatches.hidden = false;
           empty.hidden = matches.length > 0;
@@ -1844,6 +1879,13 @@
           renderListings();
         }
 
+        function updateShortlistUrl() {
+          var url = new URL(window.location.href);
+          if (shortlistFilter.checked) url.searchParams.set("view", "shortlist");
+          else if (url.searchParams.get("view") === "shortlist") url.searchParams.delete("view");
+          if (url.href !== window.location.href) history.replaceState(null, "", url);
+        }
+
         filterButtons.forEach(function (button) {
           button.addEventListener("click", function () {
             var key = button.dataset.budget ? "budget" : "body";
@@ -1853,6 +1895,10 @@
           });
         });
         sellerFilter.addEventListener("change", applyFilters);
+        shortlistFilter.addEventListener("change", function () {
+          updateShortlistUrl();
+          applyFilters();
+        });
         showAllSellers.addEventListener("click", function () {
           sellerFilter.value = "all";
           applyFilters();
@@ -1869,6 +1915,8 @@
           modelFilter.value = "all";
           listingOrder.value = "recommended";
           minorFilter.checked = false;
+          shortlistFilter.checked = false;
+          updateShortlistUrl();
           applyFilters();
           chooser.focus();
         });
@@ -1890,15 +1938,17 @@
               models[model.id] = model;
             });
             listings = snapshot.listings;
+            checkedOn = snapshot.checkedOn;
+            shortlistCheckedOn = snapshot.shortlistCheckedOn;
+            shortlistControl.hidden = !shortlistCheckedOn;
+            shortlistFilter.checked = !!shortlistCheckedOn && new URLSearchParams(window.location.search).get("view") === "shortlist";
             restoreComparison();
             updateModelOptions();
             chooser.hidden = false;
             openCompare.hidden = false;
             renderListings();
             updateComparison();
-            var checked = document.getElementById("listingDate");
-            checked.textContent = snapshot.checkedOn.replaceAll("-", ". ") + " 확인 · 최신 가격과 판매 여부는 판매처에서 확인하세요.";
-            checked.hidden = false;
+            listingDate.hidden = false;
           }).catch(function () {
             var link = document.createElement("a");
             link.href = "#cards";
