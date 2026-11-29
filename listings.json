@@ -2168,6 +2168,28 @@
         "ownership": "공개 소유자 변경 0회 · 최초 소유자가 개인이었는지는 등록원부 확인 필요",
         "insuranceCheckedOn": "2026-08-20"
       }
+    },
+    {
+      "model": "grandeur",
+      "trim": "3.0 프리미엄",
+      "price": 1220,
+      "registration": "2019-09",
+      "mileage": 96486,
+      "fuel": "가솔린",
+      "region": "서대구",
+      "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61436195",
+      "source": "kcar",
+      "year": 2019,
+      "condition": [
+        "K카 직영",
+        "기록부상 골격 사고 없음·외판 단순수리 있음",
+        "내 차 보험 처리 0건"
+      ],
+      "minor": true,
+      "verifiedCosts": {
+        "registration": 99.3,
+        "sellerFees": 38.5
+      }
     }
   ]
 }
