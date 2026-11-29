@@ -251,6 +251,8 @@
       .listing-report { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; font-size: 16px; }
       .listing-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: auto; gap: 8px; }
       .listing .btn, .compare-dialog .btn { justify-content: center; text-align: center; min-height: var(--control-height); padding: 8px; font-size: 16px; }
+      .listing-market { grid-column: 1 / -1; }
+      .listing-status, .market-status { color: var(--warn-ink); font-size: 16px; font-weight: 700; }
       .listing-compare[aria-pressed="true"] { color: var(--accent-dark); background: var(--accent-soft); }
       .btn:is(button) { font-family: inherit; cursor: pointer; }
       .compare-dialog { width: min(calc(100% - 24px), 760px); max-height: calc(100% - 24px); padding: 16px; color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--r); }
@@ -264,6 +266,15 @@
       .compare-table th { color: var(--ink2); background: var(--bg); white-space: normal; }
       .compare-table .btn { margin-top: 8px; }
       .compare-table button { width: 100%; }
+      .market-summary { margin-bottom: 12px; }
+      .market-summary thead th:first-child { width: 28%; }
+      .market-summary thead th:nth-child(2) { width: 30%; }
+      .market-summary small { display: block; color: var(--ink2); font-size: 15px; font-weight: 500; }
+      .market-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr)); gap: 10px; margin-top: 12px; }
+      .market-card { padding: 12px; border: 1px solid var(--line-strong); border-radius: var(--r); min-width: 0; overflow-wrap: anywhere; }
+      .market-card h3 { font-size: 19px; margin-bottom: 8px; }
+      .market-card p { margin: 0 0 8px; }
+      .market-name { font-weight: 800; line-height: 1.4; }
       .calc-fee { display: grid; gap: 4px; }
       .calc-fee input { width: min(100%, 200px); }
       .listing-more { margin-top: 16px; text-align: center; }
@@ -835,6 +846,32 @@
         <div id="compareContent"></div>
       </dialog>
 
+      <dialog class="compare-dialog" id="marketDialog" aria-labelledby="marketHeading">
+        <div class="compare-header">
+          <h2 id="marketHeading">업체별 가격 비교</h2>
+          <form method="dialog"><button type="submit" class="btn secondary" autofocus>닫기</button></form>
+        </div>
+        <p class="src" id="marketRule"></p>
+        <table class="compare-table market-summary" aria-label="판매처별 가격">
+          <thead><tr><th scope="col">판매처</th><th scope="col">차값</th><th scope="col">비교용 예상 비용</th></tr></thead>
+          <tbody id="marketPrices"></tbody>
+        </table>
+        <p class="src budget-note">정비 예비비 100만원을 포함했습니다. 자동차보험·탁송·선택 보증과 공개되지 않은 수수료는 판매처 견적에서 확인하세요.</p>
+        <div class="market-grid" id="marketGrid"></div>
+      </dialog>
+
+      <template id="marketTemplate">
+        <article class="market-card">
+          <h3 class="market-seller"></h3>
+          <p class="market-name"></p>
+          <p class="src market-meta"></p>
+          <p class="src market-basis"></p>
+          <p class="src market-history"></p>
+          <p class="market-status" hidden></p>
+          <a class="btn secondary market-link" target="_blank" rel="noopener">매물 상세 보기</a>
+        </article>
+      </template>
+
       <template id="listingTemplate">
         <article class="listing">
           <p class="listing-source"></p>
@@ -851,8 +888,10 @@
           <p class="src listing-expense"></p>
           <p class="listing-condition"></p>
           <p class="listing-ownership" hidden></p>
+          <p class="listing-status" hidden></p>
           <a class="listing-report" target="_blank" rel="noopener" hidden>성능기록부 보기</a>
           <div class="listing-actions">
+            <button type="button" class="btn secondary listing-market" aria-haspopup="dialog">업체별 가격 비교</button>
             <button type="button" class="btn secondary listing-compare" aria-pressed="false">비교에 담기</button>
             <a class="btn primary listing-link" target="_blank" rel="noopener"><span></span></a>
           </div>
@@ -1574,6 +1613,12 @@
         var compareDialog = document.getElementById("compareDialog");
         var compareContent = document.getElementById("compareContent");
         var compareTrigger;
+        var marketDialog = document.getElementById("marketDialog");
+        var marketGrid = document.getElementById("marketGrid");
+        var marketPrices = document.getElementById("marketPrices");
+        var marketRule = document.getElementById("marketRule");
+        var marketTemplate = document.getElementById("marketTemplate");
+        var marketTrigger;
         var selectedListings = [];
         var comparisonKey = "used-car-guide:compare";
         var showAllSellers = document.getElementById("showAllSellers");
@@ -1603,13 +1648,115 @@
 
         function ownershipDetails(listing) {
           var recheck = listing.recheck;
-          if (!recheck) return "";
+          if (!recheck) return listing.ownership || "";
           var detail = recheck.ownership;
           if (recheck.insuranceCheckedOn) {
             detail += " · 보험 자료 " + recheck.insuranceCheckedOn.replaceAll("-", ". ") + " 기준";
           }
           return detail;
         }
+
+        function showListingStatus(element, listing) {
+          if (!listing.qualityImprovingOn) return;
+          element.textContent = listing.qualityImprovingOn.replaceAll("-", ". ") + " 품질개선 중 확인";
+          element.hidden = false;
+        }
+
+        function engineDetails(trim) {
+          var displacement = trim.match(/\d+\.\d+/);
+          if (!displacement) return "";
+          var turbo = /터보|\bturbo\b|\bt-gdi\b/i.test(trim) ? "터보" : "";
+          var drive = trim.match(/\b[24]WD\b/i);
+          return [displacement[0], turbo, drive ? drive[0].toUpperCase() : ""].join("/");
+        }
+
+        function normalizedTrim(trim) {
+          return trim.toLowerCase().replace(/가솔린|디젤|gdi|기본형|\s+/g, "");
+        }
+
+        function comparableListings(reference) {
+          var engine = engineDetails(reference.trim);
+          var trim = normalizedTrim(reference.trim);
+          return listings.filter(function (listing) {
+            return listing.source !== reference.source && listing.model === reference.model &&
+              listing.fuel === reference.fuel && engine && engineDetails(listing.trim) === engine &&
+              Math.abs(listing.year - reference.year) <= 1 &&
+              Math.abs(listing.mileage - reference.mileage) <= 20000 &&
+              estimatedTotal(listing) <= state.budget &&
+              !listing.qualityImprovingOn && (!minorFilter.checked || !listing.minor);
+          }).sort(function (a, b) {
+            return Number(a.minor) - Number(b.minor) ||
+              Number(normalizedTrim(b.trim) === trim) - Number(normalizedTrim(a.trim) === trim) ||
+              Math.abs(a.year - reference.year) - Math.abs(b.year - reference.year) ||
+              Math.abs(a.mileage - reference.mileage) - Math.abs(b.mileage - reference.mileage) ||
+              estimatedTotal(a) - estimatedTotal(b);
+          });
+        }
+
+        function appendMarketPrice(source, listing, reference) {
+          var row = marketPrices.insertRow();
+          var seller = document.createElement("th");
+          seller.scope = "row";
+          seller.textContent = sourceNames[source];
+          row.appendChild(seller);
+          if (!listing) {
+            var empty = row.insertCell();
+            empty.colSpan = 2;
+            empty.textContent = "조건에 맞는 비교 매물 없음";
+            return;
+          }
+          row.insertCell().textContent = fmt(listing.price) + "만원";
+          var total = row.insertCell();
+          total.textContent = formatEstimate(listing);
+          var label = document.createElement("small");
+          if (listing === reference) {
+            label.textContent = "기준 매물";
+          } else {
+            var delta = Math.round((estimatedTotal(listing) - estimatedTotal(reference)) * 10) / 10;
+            label.textContent = delta === 0 ? "기준과 같은 금액" :
+              "약 " + fmt(Math.abs(delta)) + "만원 " + (delta > 0 ? "높음" : "낮음");
+          }
+          total.appendChild(label);
+        }
+
+        function marketCard(listing) {
+          var card = marketTemplate.content.cloneNode(true);
+          var source = sourceNames[listing.source];
+          card.querySelector(".market-seller").textContent = source;
+          card.querySelector(".market-name").textContent = listingName(listing);
+          card.querySelector(".market-meta").textContent = listing.year + "년형 · " + fmt(listing.mileage) + "km · " + listing.region;
+          card.querySelector(".market-basis").textContent = costBasis(listing);
+          var history = listing.condition.slice(1);
+          if (!history.some(function (detail) { return /보험\s*처리/.test(detail); })) history.push("보험처리 상세 미확인");
+          history.push(ownershipDetails(listing) || "소유 이력 미확인");
+          card.querySelector(".market-history").textContent = history.join(" · ");
+          showListingStatus(card.querySelector(".market-status"), listing);
+          var link = card.querySelector(".market-link");
+          link.href = sellerUrl(listing.url);
+          link.setAttribute("aria-label", listingName(listing) + " " + source + " 상세 보기 (새 탭)");
+          return card;
+        }
+
+        function openMarketComparison(reference, trigger) {
+          var candidates = comparableListings(reference);
+          var sources = [reference.source].concat(["kcar", "encar", "kb"].filter(function (source) { return source !== reference.source; }));
+          marketRule.textContent = "가이드 수록 매물 · 같은 세대·연료·엔진·구동 방식 · 연식 1년, 주행거리 2만 km 이내 · 총 " +
+            fmt(state.budget) + "만원 이하" + (minorFilter.checked ? " · 외판 단순수리 없음" : "");
+          marketPrices.replaceChildren();
+          marketGrid.replaceChildren();
+          sources.forEach(function (source) {
+            var listing = source === reference.source ? reference : candidates.find(function (candidate) { return candidate.source === source; });
+            appendMarketPrice(source, listing, reference);
+            if (listing) marketGrid.appendChild(marketCard(listing));
+          });
+          marketTrigger = trigger;
+          marketDialog.showModal();
+          marketDialog.scrollTop = 0;
+        }
+
+        marketDialog.addEventListener("close", function () {
+          (marketTrigger && marketTrigger.isConnected ? marketTrigger : document.getElementById("listingsHeading")).focus();
+        });
 
         function updateModelOptions() {
           var selected = modelFilter.value;
@@ -1795,11 +1942,16 @@
           card.querySelector(".estimated").textContent = formatEstimate(listing);
           card.querySelector(".listing-expense").textContent = costBasis(listing);
           card.querySelector(".listing-condition").textContent = listing.condition.slice(1).join(" · ");
-          if (listing.recheck) {
+          var ownershipText = ownershipDetails(listing);
+          if (ownershipText) {
             var ownership = card.querySelector(".listing-ownership");
-            ownership.textContent = ownershipDetails(listing);
+            ownership.textContent = ownershipText;
             ownership.hidden = false;
           }
+          showListingStatus(card.querySelector(".listing-status"), listing);
+          var market = card.querySelector(".listing-market");
+          market.setAttribute("aria-label", name + " 업체별 가격 비교");
+          market.addEventListener("click", function () { openMarketComparison(listing, market); });
           var compare = card.querySelector(".listing-compare");
           compare.dataset.listingUrl = listing.url;
           compareButtonLabel(compare, listing);

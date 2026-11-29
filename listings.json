@@ -451,7 +451,7 @@
     {
       "model": "grandeur",
       "trim": "3.0 익스클루시브",
-      "price": 1220,
+      "price": 1180,
       "registration": "2017-01",
       "mileage": 94679,
       "fuel": "가솔린",
@@ -462,7 +462,8 @@
       "condition": [
         "엔카진단",
         "기록부상 골격 사고·용도변경 없음",
-        "외판 단순수리 없음"
+        "외판 단순수리 없음",
+        "내 차 보험처리 2건 · 합계 2,079,803원"
       ],
       "minor": false,
       "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=43081599",
@@ -1274,7 +1275,8 @@
         "내 차 보험 처리 0건"
       ],
       "minor": false,
-      "photoUrl": "https://img.kbchachacha.com/IMG/carimg/l/img02/img2882/28823707_10073752055257746.jpeg?width=720"
+      "photoUrl": "https://img.kbchachacha.com/IMG/carimg/l/img02/img2882/28823707_10073752055257746.jpeg?width=720",
+      "ownership": "공개 소유자 변경 1회 (2021년 1월)"
     },
     {
       "model": "k7",
@@ -1313,7 +1315,8 @@
         "내 차 보험 처리 1건 · 합계 690,783원"
       ],
       "minor": false,
-      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/087/61441449_1/main/main780.jpg"
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/087/61441449_1/main/main780.jpg",
+      "qualityImprovingOn": "2026-11-29"
     },
     {
       "model": "tucson",
@@ -1548,7 +1551,8 @@
         "내 차 보험 처리 0건"
       ],
       "minor": false,
-      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/174/61442954_1/main/main780.jpg"
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/174/61442954_1/main/main780.jpg",
+      "qualityImprovingOn": "2026-11-29"
     },
     {
       "model": "tucson",
@@ -1629,14 +1633,15 @@
       "condition": [
         "K카 직영",
         "기록부상 골격 사고·단순수리 없음",
-        "내 차 보험 처리 0건"
+        "내 차·상대 차 보험처리 0건"
       ],
       "minor": false,
       "photoUrl": "https://img.kcar.com/carpicture/carpicture04/pic6144/kcar_61444192_001.jpg",
       "verifiedCosts": {
         "registration": 78.0,
         "sellerFees": 41.8
-      }
+      },
+      "ownership": "소유자 변경 2회 (매매업자 이전 시점 변경 포함)"
     },
     {
       "model": "sonata-dn8",
@@ -2090,7 +2095,12 @@
         "내 차 보험 처리 0건"
       ],
       "minor": false,
-      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/174/61442875_1/main/main780.jpg"
+      "photoUrl": "https://img.kcar.com/3dcarpicture/2026/11/174/61442875_1/main/main780.jpg",
+      "qualityImprovingOn": "2026-11-29",
+      "verifiedCosts": {
+        "registration": 70.0,
+        "sellerFees": 41.8
+      }
     },
     {
       "model": "k7",
