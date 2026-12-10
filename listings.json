@@ -1,5 +1,5 @@
 {
- "checkedOn": "2026-12-03",
+ "checkedOn": "2026-12-10",
  "shortlistCheckedOn": "2026-11-29",
  "models": [
   {
@@ -946,7 +946,7 @@
   {
    "model": "sonata-dn8",
    "trim": "2.0 프리미엄 패밀리",
-   "price": 1370,
+   "price": 1300,
    "registration": "2019-05",
    "mileage": 52544,
    "fuel": "가솔린",
@@ -957,7 +957,13 @@
    "condition": [
     "엔카진단++",
     "기록부상 골격 사고·용도변경 없음",
-    "외판 단순수리 있음"
+    "외판 단순수리 있음",
+    "엔카믿고 7일 환불",
+    "내 차 보험 처리 2회 약 1,329만원",
+    "성능점검 교환 6건·판금 1건(리어 도어 우, 프론트 휀더 우·좌, 후드, 라디에이터 서포트, 프론트 도어 우)",
+    "소유주 변경 1회",
+    "엔카성능보증 90일/5,000km",
+    "주의: 외판 교환 6건·내차피해 금액 큼(1,329만원)"
    ],
    "minor": true,
    "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42875199",
@@ -2631,7 +2637,7 @@
   {
    "model": "k5",
    "trim": "2.0 터보 SX GT",
-   "price": 1059,
+   "price": 1030,
    "registration": "2017-06",
    "mileage": 88694,
    "fuel": "가솔린",
@@ -2691,30 +2697,6 @@
    "minor": false,
    "inspectionUrl": "https://www.encar.com/md/sl/mdsl_regcar.do?method=inspectionViewNew&carid=42197900",
    "photoUrl": "https://ci.encar.com/carpicture/carpicture09/pic4219/42197900_001.jpg?impolicy=heightRate&rh=480&cw=640&ch=480&cg=Center&wtmk=https://ci.encar.com/wt_mark/w_mark_04.png&t=20260617111639"
-  },
-  {
-   "model": "grandeur",
-   "trim": "3.0 익스클루시브",
-   "price": 1190,
-   "registration": "2017-12",
-   "mileage": 104945,
-   "fuel": "가솔린",
-   "region": "원주",
-   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61439277",
-   "source": "kcar",
-   "year": 2017,
-   "condition": [
-    "K카 직영",
-    "무사고·1인신조",
-    "내 차 보험 처리 1건 · 합계 525,340원",
-    "소유주 변경 1회",
-    "3일 책임환불"
-   ],
-   "minor": false,
-   "verifiedCosts": {
-    "registration": 94.0,
-    "sellerFees": 91.6
-   }
   },
   {
    "model": "grandeur",
@@ -2817,32 +2799,6 @@
    "minor": true,
    "verifiedCosts": {
     "registration": 73,
-    "sellerFees": 81.6
-   },
-   "year": 2015
-  },
-  {
-   "model": "sonata-lf",
-   "trim": "2.0 스마트",
-   "price": 780,
-   "registration": "2014-10",
-   "mileage": 79255,
-   "fuel": "가솔린",
-   "region": "안양",
-   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61444449",
-   "source": "kcar",
-   "condition": [
-    "K카 직영",
-    "기록부상 골격 이상 없음·단순수리 있음",
-    "내 차 보험 처리 2건 · 합계 2,870,970원",
-    "소유주 변경 4회",
-    "주의: 페이지에 '엔진 보링 완료' 안내 있음(엔진 수리 이력)",
-    "3일 책임환불",
-    "K카 총액 923.6만원"
-   ],
-   "minor": true,
-   "verifiedCosts": {
-    "registration": 62,
     "sellerFees": 81.6
    },
    "year": 2015
@@ -3062,6 +3018,667 @@
     "전손·도난·침수·세금미납·압류·저당·용도변경 없음",
     "성능점검 보증 2,000km/1개월",
     "KB스타픽케어 6개월/1만km 무료"
+   ],
+   "minor": false
+  },
+  {
+   "model": "grandeur",
+   "trim": "3.0 익스클루시브 스페셜",
+   "price": 1230,
+   "registration": "2017-02",
+   "mileage": 103342,
+   "fuel": "가솔린",
+   "region": "수원",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61444990",
+   "source": "kcar",
+   "year": 2017,
+   "condition": [
+    "K카 직영",
+    "기록부상 사고이력 없음·단순수리 있음(외판 교환 1곳·판금 2건, 후방 부위)",
+    "내 차 보험 처리 5건 · 합계 약 402만원",
+    "소유주 변경 2회(페이지 '1인소유' 태그와 상충)",
+    "전손·침수·용도변경 없음",
+    "3일 책임환불",
+    "K카 총액 1,418.6만원"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 100.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "grandeur",
+   "trim": "3.0 익스클루시브 스페셜",
+   "price": 1300,
+   "registration": "2018-10",
+   "mileage": 100616,
+   "fuel": "가솔린",
+   "region": "청주",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61432497",
+   "source": "kcar",
+   "year": 2019,
+   "condition": [
+    "K카 직영",
+    "사고차량(진단통과)·기록부상 골격 이상 없음·단순수리 있음(도어 교환 포함 외판 2건)",
+    "내 차 보험 처리 1건 · 합계 약 445만원",
+    "소유주 변경 2회",
+    "전손·침수·용도변경 없음",
+    "품질개선중 차량",
+    "3일 책임환불",
+    "K카 총액 1,494.6만원"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 106.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "grandeur",
+   "trim": "3.0 익스클루시브 스페셜",
+   "price": 1280,
+   "registration": "2017-02",
+   "mileage": 128070,
+   "fuel": "가솔린",
+   "region": "전남 광주",
+   "url": "https://fem.encar.com/cars/detail/43187339",
+   "source": "encar",
+   "year": 2017,
+   "condition": [
+    "엔카진단+",
+    "엔카믿고",
+    "기록부상 골격 사고 없음·외판 단순수리 있음(판금 1·교환 없음)",
+    "내차피해 보험 1회·약 49만원",
+    "용도변경 없음",
+    "7일 환불·30일/2,000km 성능보험"
+   ],
+   "minor": true
+  },
+  {
+   "model": "sonata-lf",
+   "trim": "2.0 스타일 스페셜",
+   "price": 940,
+   "registration": "2016-12",
+   "mileage": 42904,
+   "fuel": "가솔린",
+   "region": "경인",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61443976",
+   "source": "kcar",
+   "year": 2016,
+   "condition": [
+    "K카 직영",
+    "기록부상 단순수리 있음(외판 판금 1·교환 0, 쿼터패널 좌 단순접촉 판금 1)",
+    "하부 누유·누수·충격·손상 없음",
+    "내 차 보험 처리 2건 · 합계 약 167만원",
+    "소유주 변경 1회",
+    "전손·침수·용도변경 없음",
+    "3일 책임환불",
+    "K카 총액 1,095.6만원"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 77.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "k5",
+   "trim": "2.0 MX 프레스티지",
+   "price": 1000,
+   "registration": "2016-04",
+   "mileage": 44141,
+   "fuel": "가솔린",
+   "region": "경기서부",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61434066",
+   "source": "kcar",
+   "year": 2016,
+   "condition": [
+    "K카 직영",
+    "기록부상 단순수리 있음(외판 교환 1, 프레임 판금 1 — 평가사 '경미한 접촉 외형복원·하부 손상 없음')",
+    "내 차 보험 처리 1건 · 합계 약 79만원",
+    "소유주 변경 1회·1인소유",
+    "전손·침수·용도변경 없음",
+    "3일 책임환불",
+    "K카 총액 1,160.6만원",
+    "주의: 프레임 판금 부위 미확인 — 구매 전 기록부 원본 재확인 권장"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 82.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "tucson",
+   "trim": "디젤 1.7 2WD 스마트",
+   "price": 1100,
+   "registration": "2018-07",
+   "mileage": 56319,
+   "fuel": "디젤",
+   "region": "광명",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61443885",
+   "source": "kcar",
+   "year": 2018,
+   "condition": [
+    "K카 직영",
+    "무사고(외판·프레임 수리 내역 없음)",
+    "내 차 보험 처리 1건 · 합계 약 33만원(앞범퍼 도장·수리)",
+    "소유주 변경 1회·1인소유",
+    "압류·저당·침수·화재·렌트·영업용 이력 없음",
+    "주의: 리콜필요 2건 있음",
+    "3일 책임환불",
+    "K카 총액 1,268.6만원"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 90.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "sonata-lf",
+   "trim": "2.0 스마트",
+   "price": 1020,
+   "registration": "2015-11",
+   "mileage": 58583,
+   "fuel": "가솔린",
+   "region": "원주",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61446059",
+   "source": "kcar",
+   "year": 2016,
+   "condition": [
+    "K카 직영",
+    "무사고(기록부상 사고이력 없음·단순수리 없음)",
+    "내 차 보험 처리 0건·상대차피해 1건 약 47만원",
+    "소유주 변경 1회·1인소유",
+    "전손·침수·용도변경 없음",
+    "3일 책임환불",
+    "K카 총액 1,182.6만원"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 84.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "sonata-lf",
+   "trim": "2.0 스타일 스페셜",
+   "price": 960,
+   "registration": "2015-07",
+   "mileage": 23558,
+   "fuel": "가솔린",
+   "region": "경인",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61444168",
+   "source": "kcar",
+   "year": 2015,
+   "condition": [
+    "K카 직영",
+    "기록부상 단순수리 있음(외판 판금 1·교환 0, 골격 사고 없음)",
+    "내 차 보험 처리 0건·상대차피해 2건 약 127만원",
+    "소유주 변경 1회",
+    "전손·침수·용도변경 없음",
+    "3일 책임환불",
+    "K카 총액 1,117.6만원"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 79.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "k5",
+   "trim": "2.0 MX 프레스티지",
+   "price": 920,
+   "registration": "2015-12",
+   "mileage": 86762,
+   "fuel": "가솔린",
+   "region": "원주",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61447258",
+   "source": "kcar",
+   "year": 2016,
+   "condition": [
+    "K카 직영",
+    "무사고(기록부상 사고이력 없음·단순수리 없음)",
+    "내 차 보험 처리 0건",
+    "소유주 변경 1회·1인소유",
+    "전손·침수·용도변경 없음",
+    "3일 책임환불",
+    "K카 총액 1,074.6만원",
+    "주의: 리콜필요 1건 있음"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 76.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "sonata-lf",
+   "trim": "2.0 스마트",
+   "price": 900,
+   "registration": "2015-11",
+   "mileage": 100169,
+   "fuel": "가솔린",
+   "region": "오산동탄",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61445415",
+   "source": "kcar",
+   "year": 2016,
+   "condition": [
+    "K카 직영",
+    "무사고(기록부상 사고이력 없음·단순수리 없음)",
+    "내 차 보험 처리 0건",
+    "소유주 변경 4회",
+    "전손·침수·용도변경 없음",
+    "3일 책임환불",
+    "K카 총액 1,052.6만원",
+    "주의: 리콜필요 1건 있음"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 74.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "sonata-dn8",
+   "trim": "2.0 가솔린 프리미엄",
+   "price": 1270,
+   "registration": "2019-11",
+   "mileage": 125572,
+   "fuel": "가솔린",
+   "region": "서대구",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61445768",
+   "source": "kcar",
+   "year": 2020,
+   "condition": [
+    "K카 직영",
+    "단순수리(외판 단순수리, 골격 사고 없음)",
+    "내 차 보험 처리 2건 약 225만원",
+    "소유주 변경 0회·1인소유",
+    "전손·침수·용도변경 없음",
+    "3일 책임환불",
+    "K카 총액 1,451.6만원"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 103.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "tucson",
+   "trim": "디젤 2.0 2WD 프리미엄",
+   "price": 1180,
+   "registration": "2016-06",
+   "mileage": 83068,
+   "fuel": "디젤",
+   "region": "세종공주",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61422226",
+   "source": "kcar",
+   "year": 2017,
+   "condition": [
+    "K카 직영",
+    "단순수리(외판 단순수리, 주요골격 수리이력 없음)",
+    "내 차 보험 처리 2건 약 262만원",
+    "소유주 변경 1회·1인소유",
+    "전손·침수·용도변경 없음",
+    "3일 책임환불",
+    "K카 총액 1,314.8만원",
+    "타임딜 특가(KW3 90일 보증 무료)",
+    "주의: 리콜필요 1건 있음"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 96.3,
+    "sellerFees": 38.5
+   }
+  },
+  {
+   "model": "grandeur",
+   "trim": "2.4 프리미엄 스페셜",
+   "price": 1290,
+   "registration": "2017-01",
+   "mileage": 112956,
+   "fuel": "가솔린",
+   "region": "대전",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61432262",
+   "source": "kcar",
+   "year": 2017,
+   "condition": [
+    "K카 직영",
+    "단순수리",
+    "1인소유",
+    "내 차 보험 처리 1건 약 59만원",
+    "소유주 변경 1회",
+    "전손·침수·용도변경 없음",
+    "3일 책임환불",
+    "K카 총액 1,483.6만원",
+    "타임딜 특가·배송 무료",
+    "주의: 2.4 세타2 — K카 진단·점검 완료 직영 매물",
+    "풀옵션 705만원 상당"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 105.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "k7",
+   "trim": "2.2 디젤 프레스티지",
+   "price": 970,
+   "registration": "2016-05",
+   "mileage": 122204,
+   "fuel": "디젤",
+   "region": "인천",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61428106",
+   "source": "kcar",
+   "year": 2016,
+   "condition": [
+    "K카 직영",
+    "무사고",
+    "내 차 보험 처리 2건 약 242만원",
+    "소유주 변경 4회",
+    "전손·침수·용도변경 없음",
+    "3일 책임환불",
+    "K카 총액 1,138.6만원",
+    "타임딜 특가·배송 무료",
+    "리콜 전량 완료·렌트/영업용 이력 없음"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 80.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "tucson",
+   "trim": "디젤 2.0 2WD 프리미엄",
+   "price": 1230,
+   "registration": "2017-09",
+   "mileage": 79638,
+   "fuel": "디젤",
+   "region": "안양",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61425564",
+   "source": "kcar",
+   "year": 2018,
+   "condition": [
+    "K카 직영",
+    "단순수리(라디에이터서포트 교환 — 골격 아님)",
+    "내 차 보험 처리 3건 약 215만원",
+    "소유주 변경 1회",
+    "전손·침수·용도변경 없음",
+    "3일 책임환불",
+    "K카 총액 1,408.6만원",
+    "위클리 특가(1,300만원→1,230만원)"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 100.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "grandeur",
+   "trim": "2.4 프리미엄",
+   "price": 1210,
+   "registration": "2017-03",
+   "mileage": 62440,
+   "fuel": "가솔린",
+   "region": "대구",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61432917",
+   "source": "kcar",
+   "year": 2017,
+   "condition": [
+    "K카 직영",
+    "단순수리·진단통과",
+    "내 차 보험 처리 없음",
+    "소유주 변경 1회",
+    "1인소유",
+    "전손·침수·렌트 없음",
+    "3일 책임환불",
+    "K카 총액 1,397.6만원",
+    "KW6 가입 시 2028-12/102,440km까지",
+    "주의: 2.4 세타2 — K카 진단·점검 완료 직영 매물"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 99.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "k7",
+   "trim": "2.4 GDI 프레스티지",
+   "price": 920,
+   "registration": "2019-01",
+   "mileage": 114127,
+   "fuel": "가솔린",
+   "region": "전주",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61432624",
+   "source": "kcar",
+   "year": 2019,
+   "condition": [
+    "K카 직영",
+    "사고 — 쿼터패널·트렁크 쪽 정상수리, 누수 없음·주행 안정성 지장 없음",
+    "내 차 보험 처리 1건 약 315만원",
+    "소유주 변경 3회",
+    "전손·침수·렌트 없음",
+    "3일 책임환불",
+    "K카 총액 1,034.8만원",
+    "KW3 무료",
+    "주의: 2.4 세타2 — K카 진단·점검 완료 직영 매물"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 76.3,
+    "sellerFees": 38.5
+   }
+  },
+  {
+   "model": "tucson",
+   "trim": "디젤 2.0 2WD 모던 스페셜",
+   "price": 1070,
+   "registration": "2016-03",
+   "mileage": 89978,
+   "fuel": "디젤",
+   "region": "안양",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61442773",
+   "source": "kcar",
+   "year": 2017,
+   "condition": [
+    "K카 직영",
+    "단순수리(후드 교환·우측 도어 판금)",
+    "내 차 보험 처리 1건 약 290만원",
+    "소유주 변경 5회",
+    "전손·침수·렌트 없음",
+    "3일 책임환불",
+    "K카 총액 1,236.6만원",
+    "KW6 가입 시 2028-12/129,978km까지"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 88.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "k5",
+   "trim": "2.0 MX 프레스티지",
+   "price": 1000,
+   "registration": "2016-06",
+   "mileage": 68146,
+   "fuel": "가솔린",
+   "region": "광명",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61439740",
+   "source": "kcar",
+   "year": 2016,
+   "condition": [
+    "K카 직영",
+    "단순수리(외판, 성능/주행 지장 없음)",
+    "내 차 보험 처리 2건 약 84만원",
+    "소유주 변경 1회",
+    "1인소유",
+    "전손·침수·렌트 없음",
+    "3일 책임환불",
+    "K카 총액 1,160.6만원",
+    "KW6 가입 시 2028-12/108,146km까지"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 82.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "grandeur",
+   "trim": "2.4 프리미엄",
+   "price": 1280,
+   "registration": "2019-06",
+   "mileage": 102991,
+   "fuel": "가솔린",
+   "region": "부산",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61448117",
+   "source": "kcar",
+   "year": 2019,
+   "condition": [
+    "K카 직영",
+    "무사고 — 기록부상 사고이력 없음·단순수리 없음, 외부 패널·프레임 진단 판금 0건·교환 0건",
+    "내 차 보험 처리 없음",
+    "보험이력 없음",
+    "소유주 변경 1회",
+    "1인소유",
+    "전손·침수·렌트 없음",
+    "비흡연",
+    "3일 책임환불",
+    "K카 총액 1,472.6만원",
+    "KW6 가입 시 2028-12/142,991km까지",
+    "주의: 2.4 세타2 — K카 진단·점검 완료 직영 매물"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 104.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "grandeur",
+   "trim": "2.4 프리미엄",
+   "price": 1270,
+   "registration": "2017-09",
+   "mileage": 80993,
+   "fuel": "가솔린",
+   "region": "서부산",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61448761",
+   "source": "kcar",
+   "year": 2017,
+   "condition": [
+    "K카 직영",
+    "무사고 — 주요골격 및 외부패널 교환이력 없는 무사고",
+    "내 차 보험 처리 없음",
+    "보험이력 0건",
+    "소유주 변경 2회",
+    "전손·침수·렌트 없음",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,461.6만원",
+    "KW6 가입 시 2028-12/120,993km까지",
+    "주의: 2.4 세타2 — K카 진단·점검 완료 직영 매물"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 103.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "k7",
+   "trim": "3.3 GDI 리미티드 에디션",
+   "price": 1090,
+   "registration": "2017-01",
+   "mileage": 88691,
+   "fuel": "가솔린",
+   "region": "김포",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61448628",
+   "source": "kcar",
+   "year": 2017,
+   "condition": [
+    "K카 직영",
+    "무사고 — 단순외판 수리조차 없는 무사고",
+    "내 차 보험 처리 없음",
+    "보험이력 없음",
+    "소유주 변경 1회",
+    "1인소유",
+    "전손·침수·렌트 없음",
+    "3일 책임환불",
+    "K카 총액 1,267.6만원",
+    "KW6 가입 시 2028-12/128,691km까지",
+    "12월 16일 이후 출고 가능"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 89.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "k7",
+   "trim": "3.0 GDI 리미티드",
+   "price": 1130,
+   "registration": "2018-12",
+   "mileage": 157633,
+   "fuel": "가솔린",
+   "region": "전주",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61442354",
+   "source": "kcar",
+   "year": 2018,
+   "condition": [
+    "K카 직영",
+    "무사고(진단통과)",
+    "내 차 보험 처리 없음",
+    "보험이력 0원",
+    "소유주 변경 0회",
+    "1인소유",
+    "전손·침수·렌트 없음",
+    "3일 책임환불",
+    "배송비 무료",
+    "K카 총액 1,310.6만원",
+    "KW6 가입 시 2028-12/197,633km까지",
+    "주의: 외판 교환·판금 건수 상세 미표기(성능기록부 미열람)"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 92.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "grandeur",
+   "trim": "2.4 프리미엄 스페셜",
+   "price": 1190,
+   "registration": "2018-09",
+   "mileage": 122577,
+   "fuel": "가솔린",
+   "region": "인천",
+   "url": "https://fem.encar.com/cars/detail/43259445",
+   "source": "encar",
+   "year": 2018,
+   "condition": [
+    "엔카믿고",
+    "엔카진단+",
+    "기록부상 골격 사고 없음(주요골격 A·B·C랭크 모두 없음, 프레임 정상)",
+    "외판 교환·판금 없음(1·2랭크 없음, 외부패널 정상)",
+    "부식 없음",
+    "내 차 보험 처리 2회 약 120만원",
+    "타차 가해 없음",
+    "전손·침수·렌트 없음(용도변경·특별이력·튜닝 없음)",
+    "1인신조(딜러 표기, 소유주 변경 횟수 미확인)",
+    "엔카성능보증 90일/5,000km",
+    "엔카믿고 7일 환불",
+    "주의: 2.4 세타2"
    ],
    "minor": false
   }
