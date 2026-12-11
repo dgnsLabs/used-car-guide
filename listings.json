@@ -1,5 +1,5 @@
 {
- "checkedOn": "2026-12-10",
+ "checkedOn": "2026-12-11",
  "shortlistCheckedOn": "2026-11-29",
  "models": [
   {
@@ -312,19 +312,25 @@
   {
    "model": "k7",
    "trim": "3.3 GDI 노블레스",
-   "price": 990,
+   "price": 950,
    "registration": "2016-12",
    "mileage": 86473,
    "fuel": "가솔린",
-   "region": "경기",
+   "region": "경기 수원",
    "url": "https://www.kbchachacha.com/public/car/detail.kbc?carSeq=28940735",
    "source": "kb",
    "year": 2017,
    "condition": [
-    "KB진단",
-    "기록부상 골격 사고·용도변경 없음",
-    "외판 단순수리 없음",
-    "내 차 보험 처리 0건"
+    "KB스타픽 인증",
+    "KB진단 무사고(프레임 정상, 외부패널 정상, 판금/용접 0회·교환 0회)",
+    "내 차 보험 처리 0건",
+    "소유자 변경 3회",
+    "전손·도난·침수·용도변경 없음",
+    "연평균 8,784km",
+    "제조사보증 종료",
+    "성능/상태점검 보증 1개월/2,000km",
+    "KB스타픽케어 무료(75개 항목 6개월/1만km)",
+    "판매자 최은규 딜러(실차주), 수원오토컬렉션 신사모터스"
    ],
    "minor": false,
    "photoUrl": "https://img.kbchachacha.com/IMG/carimg/l/img04/img2894/28940735_13112158291931553.jpeg?width=720"
@@ -3596,36 +3602,6 @@
   },
   {
    "model": "k7",
-   "trim": "3.3 GDI 리미티드 에디션",
-   "price": 1090,
-   "registration": "2017-01",
-   "mileage": 88691,
-   "fuel": "가솔린",
-   "region": "김포",
-   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61448628",
-   "source": "kcar",
-   "year": 2017,
-   "condition": [
-    "K카 직영",
-    "무사고 — 단순외판 수리조차 없는 무사고",
-    "내 차 보험 처리 없음",
-    "보험이력 없음",
-    "소유주 변경 1회",
-    "1인소유",
-    "전손·침수·렌트 없음",
-    "3일 책임환불",
-    "K카 총액 1,267.6만원",
-    "KW6 가입 시 2028-12/128,691km까지",
-    "12월 16일 이후 출고 가능"
-   ],
-   "minor": false,
-   "verifiedCosts": {
-    "registration": 89.3,
-    "sellerFees": 88.3
-   }
-  },
-  {
-   "model": "k7",
    "trim": "3.0 GDI 리미티드",
    "price": 1130,
    "registration": "2018-12",
@@ -3681,6 +3657,36 @@
     "주의: 2.4 세타2"
    ],
    "minor": false
+  },
+  {
+   "model": "grandeur",
+   "trim": "2.4 프리미엄",
+   "price": 1290,
+   "registration": "2019-11",
+   "mileage": 110269,
+   "fuel": "가솔린",
+   "region": "대전",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61430714",
+   "source": "kcar",
+   "year": 2019,
+   "condition": [
+    "K카 직영",
+    "단순수리 — 외판 판금 1건·교환 1건, 프레임 판금·교환 0건, 골격 무사고",
+    "내 차 보험 처리 1건 1,536,200원",
+    "소유주 변경 3회",
+    "주의이력 없음(대여·전손·침수 없음)",
+    "3일 책임환불",
+    "타임딜 무료배송",
+    "K카 총액 1,483.6만원",
+    "KW6 가입 시 2028-12/150,269km까지",
+    "선택옵션 206만원 상당(스마트센스 패키지 I, 익스테리어 패키지 I)",
+    "주의: 2.4 세타2 — K카 진단·점검 완료 직영 매물"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 105.3,
+    "sellerFees": 88.3
+   }
   }
  ]
 }
