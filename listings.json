@@ -1,5 +1,5 @@
 {
- "checkedOn": "2026-12-12",
+ "checkedOn": "2026-12-13",
  "shortlistCheckedOn": "2026-11-29",
  "models": [
   {
@@ -3693,7 +3693,7 @@
    "trim": "3.0 익스클루시브",
    "price": 1170,
    "registration": "2018-10",
-   "mileage": 100616,
+   "mileage": 111102,
    "fuel": "가솔린",
    "region": "부산",
    "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61450806",
@@ -3703,7 +3703,7 @@
     "K카 직영",
     "단순수리 — 무교환, 쿼터패널 판금 1건 수준, 주요골격(프레임) 사고 표기 없음",
     "내 차 보험 처리 1건 1,578,203원",
-    "소유주 변경 0회",
+    "소유주 변경 1회",
     "주의이력 없음(전손·침수·용도변경·대여 표기 없음)",
     "3일 책임환불",
     "K카 총액 1,354.6만원"
@@ -3711,33 +3711,6 @@
    "minor": true,
    "verifiedCosts": {
     "registration": 96.3,
-    "sellerFees": 88.3
-   }
-  },
-  {
-   "model": "k7",
-   "trim": "2.4 GDI 리미티드",
-   "price": 1080,
-   "registration": "2018-10",
-   "mileage": 81903,
-   "fuel": "가솔린",
-   "region": "장한평",
-   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61449706",
-   "source": "kcar",
-   "year": 2018,
-   "condition": [
-    "K카 직영",
-    "단순수리 — 주요골격 사고 표기 없음, 외판 교환·판금 건수 미확인",
-    "내 차 보험 처리 5건 3,870,376원",
-    "소유주 변경 1회",
-    "주의이력 없음",
-    "3일 책임환불",
-    "K카 총액 1,256.6만원",
-    "주의: 2.4 세타2 — K카 진단·점검 완료 직영 매물"
-   ],
-   "minor": true,
-   "verifiedCosts": {
-    "registration": 88.3,
     "sellerFees": 88.3
    }
   },
@@ -3791,6 +3764,32 @@
    "verifiedCosts": {
     "registration": 69.3,
     "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "k7",
+   "trim": "3.3 GDI 리미티드 플러스",
+   "price": 1150,
+   "registration": "2017-07",
+   "mileage": 82775,
+   "fuel": "가솔린",
+   "region": "안양",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61448801",
+   "source": "kcar",
+   "year": 2017,
+   "condition": [
+    "K카 직영",
+    "무사고 — 주요골격 수리 없음, 외판 교환·판금 0건(단순수리 없음)",
+    "내 차 보험 처리 0건",
+    "소유주 변경 3회",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,332.6만원"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 94.3,
+    "sellerFees": 88.3
    }
   }
  ]
