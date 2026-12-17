@@ -1,5 +1,5 @@
 {
- "checkedOn": "2026-12-16",
+ "checkedOn": "2026-12-17",
  "shortlistCheckedOn": "2026-11-29",
  "models": [
   {
@@ -3994,12 +3994,117 @@
     "소유주 변경 3회(K카 입고 포함)",
     "주의이력 없음 — 리콜필요 1건(스마트정선박스)",
     "3일 책임환불",
-    "K카 총액 1,076.8만원"
+    "K카 총액 1,066.8만원"
    ],
    "minor": true,
    "verifiedCosts": {
     "registration": 78.3,
-    "sellerFees": 48.5
+    "sellerFees": 38.5
+   }
+  },
+  {
+   "model": "grandeur",
+   "trim": "2.4 모던",
+   "price": 990,
+   "registration": "2018-01",
+   "mileage": 90896,
+   "fuel": "가솔린",
+   "region": "용인",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61444579",
+   "source": "kcar",
+   "year": 2018,
+   "condition": [
+    "K카 직영",
+    "단순수리 — 주요골격 수리 없음(외판 판금·교환 건수 미확인)",
+    "내 차 보험 처리 3건 2,280,636원",
+    "소유주 변경 3회",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,159.6만원",
+    "주의: 2.4 세타2 — K카 진단·점검 완료 직영 매물"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 81.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "sonata-lf",
+   "trim": "2.0 스마트 스페셜",
+   "price": 950,
+   "registration": "2016-08",
+   "mileage": 114226,
+   "fuel": "가솔린",
+   "region": "대전",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61444125",
+   "source": "kcar",
+   "year": 2016,
+   "condition": [
+    "K카 직영",
+    "단순수리 — 주요골격 수리 없음(외판 판금·교환 건수 미확인)",
+    "내 차 보험 처리 3건 2,848,196원",
+    "소유주 변경 0회",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,106.6만원"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 78.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "tucson",
+   "trim": "디젤 1.7 2WD 프리미엄",
+   "price": 1290,
+   "registration": "2016-09",
+   "mileage": 32522,
+   "fuel": "디젤",
+   "region": "강서",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61444309",
+   "source": "kcar",
+   "year": 2016,
+   "condition": [
+    "K카 직영",
+    "단순수리 — 주요골격 교환 없음(외판 판금·교환 건수 미확인)",
+    "내 차 보험 처리 1건 593,228원",
+    "소유주 변경 1회",
+    "주의이력 없음 — 리콜필요 3건",
+    "3일 책임환불",
+    "K카 총액 1,473.6만원"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 105.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "k5",
+   "trim": "2.0 MX 노블레스",
+   "price": 990,
+   "registration": "2016-01",
+   "mileage": 92017,
+   "fuel": "가솔린",
+   "region": "광주수완",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61449540",
+   "source": "kcar",
+   "year": 2016,
+   "condition": [
+    "K카 직영",
+    "무사고 — 외판·골격 교환 없음",
+    "내 차 보험 처리 0건",
+    "소유주 변경 1회",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,149.6만원"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 81.3,
+    "sellerFees": 78.3
    }
   }
  ]
