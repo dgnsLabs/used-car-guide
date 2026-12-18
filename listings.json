@@ -1,5 +1,5 @@
 {
- "checkedOn": "2026-12-17",
+ "checkedOn": "2026-12-18",
  "shortlistCheckedOn": "2026-11-29",
  "models": [
   {
@@ -4003,36 +4003,9 @@
    }
   },
   {
-   "model": "grandeur",
-   "trim": "2.4 모던",
-   "price": 990,
-   "registration": "2018-01",
-   "mileage": 90896,
-   "fuel": "가솔린",
-   "region": "용인",
-   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61444579",
-   "source": "kcar",
-   "year": 2018,
-   "condition": [
-    "K카 직영",
-    "단순수리 — 주요골격 수리 없음(외판 판금·교환 건수 미확인)",
-    "내 차 보험 처리 3건 2,280,636원",
-    "소유주 변경 3회",
-    "주의이력 없음",
-    "3일 책임환불",
-    "K카 총액 1,159.6만원",
-    "주의: 2.4 세타2 — K카 진단·점검 완료 직영 매물"
-   ],
-   "minor": true,
-   "verifiedCosts": {
-    "registration": 81.3,
-    "sellerFees": 88.3
-   }
-  },
-  {
    "model": "sonata-lf",
    "trim": "2.0 스마트 스페셜",
-   "price": 950,
+   "price": 930,
    "registration": "2016-08",
    "mileage": 114226,
    "fuel": "가솔린",
@@ -4047,11 +4020,11 @@
     "소유주 변경 0회",
     "주의이력 없음",
     "3일 책임환불",
-    "K카 총액 1,106.6만원"
+    "K카 총액 1,085.6만원"
    ],
    "minor": true,
    "verifiedCosts": {
-    "registration": 78.3,
+    "registration": 77.3,
     "sellerFees": 78.3
    }
   },
@@ -4106,6 +4079,83 @@
     "registration": 81.3,
     "sellerFees": 78.3
    }
+  },
+  {
+   "model": "k7",
+   "trim": "2.4 GDI 리미티드",
+   "price": 1030,
+   "registration": "2017-04",
+   "mileage": 98994,
+   "fuel": "가솔린",
+   "region": "영등포",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61448893",
+   "source": "kcar",
+   "year": 2017,
+   "condition": [
+    "K카 직영",
+    "무사고 — 외부패널·프레임 판금/교환 0건",
+    "내 차 보험 처리 1건 530,980원(단순 범퍼 교환)",
+    "소유주 변경 3회",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,202.6만원",
+    "주의: 2.4 세타2 — K카 진단·점검 완료 직영 매물"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 84.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "k5",
+   "trim": "2.0 MX 스타일 에디션",
+   "price": 1090,
+   "registration": "2018-01",
+   "mileage": 95324,
+   "fuel": "가솔린",
+   "region": "대구반야월",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61451833",
+   "source": "kcar",
+   "year": 2018,
+   "condition": [
+    "K카 직영",
+    "무사고 — 외부패널·프레임 판금/교환 0건",
+    "내 차 보험 처리 0건",
+    "소유주 변경 5회",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,257.6만원"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 89.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "grandeur",
+   "trim": "3.0 익스클루시브",
+   "price": 980,
+   "registration": "2017-09",
+   "mileage": 150033,
+   "fuel": "가솔린",
+   "region": "서울",
+   "url": "https://www.kbchachacha.com/public/car/detail.kbc?carSeq=28327424",
+   "source": "kb",
+   "year": 2018,
+   "condition": [
+    "KB스타픽 인증",
+    "안전거래 가능",
+    "KB스타픽 요약 무사고(성능점검 세부 판금·교환 건수 미확인)",
+    "내 차 보험 처리 2건 1,600,580원",
+    "소유주 변경 8회 — 많음, 주의",
+    "전손·도난·침수·용도변경·세금미납·압류·저당 없음",
+    "성능/상태점검 보증 1개월/2,000km",
+    "KB스타픽케어 75개 항목 6개월/1만km",
+    "예상 총비용 약 1,151.3만원(차값 980 + 이전등록 131.3 + 매도비 약 40)"
+   ],
+   "minor": false
   }
  ]
 }
