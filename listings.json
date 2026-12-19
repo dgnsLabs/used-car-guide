@@ -1,5 +1,5 @@
 {
- "checkedOn": "2026-12-18",
+ "checkedOn": "2026-12-19",
  "shortlistCheckedOn": "2026-11-29",
  "models": [
   {
@@ -4057,7 +4057,7 @@
   {
    "model": "k5",
    "trim": "2.0 MX 노블레스",
-   "price": 990,
+   "price": 960,
    "registration": "2016-01",
    "mileage": 92017,
    "fuel": "가솔린",
@@ -4072,11 +4072,11 @@
     "소유주 변경 1회",
     "주의이력 없음",
     "3일 책임환불",
-    "K카 총액 1,149.6만원"
+    "K카 총액 1,117.6만원"
    ],
    "minor": false,
    "verifiedCosts": {
-    "registration": 81.3,
+    "registration": 79.3,
     "sellerFees": 78.3
    }
   },
@@ -4156,6 +4156,59 @@
     "예상 총비용 약 1,151.3만원(차값 980 + 이전등록 131.3 + 매도비 약 40)"
    ],
    "minor": false
+  },
+  {
+   "model": "k7",
+   "trim": "3.3 GDI 노블레스 스페셜",
+   "price": 950,
+   "registration": "2016-05",
+   "mileage": 120238,
+   "fuel": "가솔린",
+   "region": "용인",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61451901",
+   "source": "kcar",
+   "year": 2016,
+   "condition": [
+    "K카 직영",
+    "단순수리 — 외부패널 교환 1건(트렁크 리드)·판금 0건, 프레임 판금·교환 0건",
+    "내 차 보험 처리 1건 471,360원",
+    "소유주 변경 2회",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,116.6만원"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 78.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "grandeur",
+   "trim": "3.0 익스클루시브",
+   "price": 1270,
+   "registration": "2019-06",
+   "mileage": 94386,
+   "fuel": "가솔린",
+   "region": "경기",
+   "url": "https://fem.encar.com/cars/detail/43188058",
+   "source": "encar",
+   "year": 2020,
+   "condition": [
+    "엔카믿고",
+    "엔카진단+",
+    "교환 1개(우측 앞 휀다)·판금 없음, 프레임 정상(무사고 확인)",
+    "내 차 보험 처리 2건 2,499,940원",
+    "소유주 변경 1회",
+    "전손·침수·도난·용도변경 없음",
+    "7일 환불",
+    "총 예상 구매비용 1,408.7만원"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 94.7,
+    "sellerFees": 44.0
+   }
   }
  ]
 }
