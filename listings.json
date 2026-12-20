@@ -1,5 +1,5 @@
 {
- "checkedOn": "2026-12-19",
+ "checkedOn": "2026-12-20",
  "shortlistCheckedOn": "2026-11-29",
  "models": [
   {
@@ -2193,9 +2193,9 @@
   {
    "model": "grandeur",
    "trim": "3.0 프리미엄",
-   "price": 1220,
+   "price": 1200,
    "registration": "2019-09",
-   "mileage": 96486,
+   "mileage": 96923,
    "fuel": "가솔린",
    "region": "서대구",
    "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61436195",
@@ -2203,13 +2203,17 @@
    "year": 2019,
    "condition": [
     "K카 직영",
-    "기록부상 골격 사고 없음·외판 단순수리 있음",
-    "내 차 보험 처리 0건"
+    "단순수리 — 외판 판금 2건(앞문 우·뒷문 우)·교환 0건, 프레임 판금·교환 0건",
+    "내 차 보험 처리 0건",
+    "소유주 변경 3회",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,386.6만원"
    ],
    "minor": true,
    "verifiedCosts": {
-    "registration": 99.3,
-    "sellerFees": 38.5
+    "registration": 98.3,
+    "sellerFees": 88.3
    }
   },
   {
@@ -4162,7 +4166,7 @@
    "trim": "3.3 GDI 노블레스 스페셜",
    "price": 950,
    "registration": "2016-05",
-   "mileage": 120238,
+   "mileage": 120006,
    "fuel": "가솔린",
    "region": "용인",
    "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61451901",
@@ -4187,13 +4191,13 @@
    "model": "grandeur",
    "trim": "3.0 익스클루시브",
    "price": 1270,
-   "registration": "2019-06",
-   "mileage": 94386,
+   "registration": "2017-05",
+   "mileage": 94208,
    "fuel": "가솔린",
    "region": "경기",
    "url": "https://fem.encar.com/cars/detail/43188058",
    "source": "encar",
-   "year": 2020,
+   "year": 2018,
    "condition": [
     "엔카믿고",
     "엔카진단+",
@@ -4208,6 +4212,59 @@
    "verifiedCosts": {
     "registration": 94.7,
     "sellerFees": 44.0
+   }
+  },
+  {
+   "model": "k7",
+   "trim": "3.3 GDI 노블레스",
+   "price": 1020,
+   "registration": "2017-08",
+   "mileage": 67628,
+   "fuel": "가솔린",
+   "region": "경기서부",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61453257",
+   "source": "kcar",
+   "year": 2017,
+   "condition": [
+    "K카 직영",
+    "무사고 — 외부패널·프레임 판금/교환 0건",
+    "내 차 보험 처리 0건",
+    "소유주 변경 1회",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,192.6만원",
+    "품질개선중 — 출고 12/24 이후"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 84.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "k5",
+   "trim": "1.6 터보 SX 프레스티지",
+   "price": 930,
+   "registration": "2016-03",
+   "mileage": 92735,
+   "fuel": "가솔린",
+   "region": "강서",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61448828",
+   "source": "kcar",
+   "year": 2016,
+   "condition": [
+    "K카 직영",
+    "단순수리 — 외부패널 판금 2건·교환 0건, 프레임 판금·교환 0건",
+    "내 차 보험 처리 0건",
+    "소유주 변경 3회",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,079.6만원"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 71.3,
+    "sellerFees": 78.3
    }
   }
  ]
