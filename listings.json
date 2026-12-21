@@ -1,5 +1,5 @@
 {
- "checkedOn": "2026-12-20",
+ "checkedOn": "2026-12-21",
  "shortlistCheckedOn": "2026-11-29",
  "models": [
   {
@@ -2417,7 +2417,7 @@
   {
    "model": "sonata-lf",
    "trim": "2.0 스마트",
-   "price": 1030,
+   "price": 1010,
    "registration": "2016-10",
    "mileage": 45656,
    "fuel": "가솔린",
@@ -2430,11 +2430,12 @@
     "단순수리·휀다 교환 1건",
     "내 차 보험 처리 2건 · 합계 1,127,890원",
     "소유주 변경 3회",
-    "3일 책임환불"
+    "3일 책임환불",
+    "K카 총액 1,171.6만원"
    ],
    "minor": true,
    "verifiedCosts": {
-    "registration": 84.3,
+    "registration": 83.3,
     "sellerFees": 78.3
    }
   },
@@ -2711,7 +2712,7 @@
   {
    "model": "grandeur",
    "trim": "3.0 익스클루시브",
-   "price": 1170,
+   "price": 1088,
    "registration": "2017-04",
    "mileage": 67478,
    "fuel": "가솔린",
@@ -2723,7 +2724,8 @@
     "KB진단",
     "무사고·기록부상 골격 사고 없음(진단 요약 기준, 기록부 원본 미확인)",
     "내차피해 보험 7건·약 814만원 — 과다 주의",
-    "소유주 변경 2회"
+    "소유주 변경 2회",
+    "안전거래 불가"
    ],
    "minor": false
   },
@@ -3054,33 +3056,6 @@
    "minor": true,
    "verifiedCosts": {
     "registration": 100.3,
-    "sellerFees": 88.3
-   }
-  },
-  {
-   "model": "grandeur",
-   "trim": "3.0 익스클루시브 스페셜",
-   "price": 1300,
-   "registration": "2018-10",
-   "mileage": 100616,
-   "fuel": "가솔린",
-   "region": "청주",
-   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61432497",
-   "source": "kcar",
-   "year": 2019,
-   "condition": [
-    "K카 직영",
-    "사고차량(진단통과)·기록부상 골격 이상 없음·단순수리 있음(도어 교환 포함 외판 2건)",
-    "내 차 보험 처리 1건 · 합계 약 445만원",
-    "소유주 변경 2회",
-    "전손·침수·용도변경 없음",
-    "품질개선중 차량",
-    "3일 책임환불",
-    "K카 총액 1,494.6만원"
-   ],
-   "minor": true,
-   "verifiedCosts": {
-    "registration": 106.3,
     "sellerFees": 88.3
    }
   },
@@ -4264,6 +4239,32 @@
    "minor": true,
    "verifiedCosts": {
     "registration": 71.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "tucson",
+   "trim": "디젤 1.7 2WD 모던 피버",
+   "price": 1050,
+   "registration": "2017-03",
+   "mileage": 61778,
+   "fuel": "디젤",
+   "region": "천안",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61451277",
+   "source": "kcar",
+   "year": 2017,
+   "condition": [
+    "K카 직영",
+    "무사고 — 외부패널·프레임 판금/교환 0건",
+    "내 차 보험 처리 0건",
+    "소유주 변경 2회",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,214.6만원"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 86.3,
     "sellerFees": 78.3
    }
   }
