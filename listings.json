@@ -1,5 +1,5 @@
 {
- "checkedOn": "2026-12-22",
+ "checkedOn": "2026-12-23",
  "shortlistCheckedOn": "2026-11-29",
  "models": [
   {
@@ -4299,7 +4299,7 @@
   {
    "model": "tucson",
    "trim": "디젤 2.0 2WD 모던",
-   "price": 930,
+   "price": 890,
    "registration": "2015-12",
    "mileage": 86777,
    "fuel": "디젤",
@@ -4314,12 +4314,64 @@
     "소유주 변경 1회",
     "주의이력 없음",
     "3일 책임환불",
-    "K카 총액 1,085.6만원"
+    "K카 총액 1,041.6만원"
    ],
    "minor": true,
    "verifiedCosts": {
-    "registration": 77.3,
+    "registration": 73.3,
     "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "grandeur",
+   "trim": "3.0 익스클루시브",
+   "price": 1150,
+   "registration": "2017-11",
+   "mileage": 94519,
+   "fuel": "가솔린",
+   "region": "분당용인",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61453514",
+   "source": "kcar",
+   "year": 2018,
+   "condition": [
+    "K카 직영",
+    "단순수리 — 외부패널 교환 3건·판금 0건, 프레임 판금·교환 0건",
+    "내 차 보험 처리 4건 4,869,432원",
+    "소유주 변경 1회",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,332.6만원"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 94.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "k7",
+   "trim": "3.3 GDI 노블레스 스페셜",
+   "price": 1190,
+   "registration": "2017-06",
+   "mileage": 99128,
+   "fuel": "가솔린",
+   "region": "장한평",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61451142",
+   "source": "kcar",
+   "year": 2017,
+   "condition": [
+    "K카 직영",
+    "무사고 — 외부패널·프레임 판금/교환 0건",
+    "내 차 보험 처리 0건",
+    "소유주 변경 3회",
+    "주의이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,375.6만원"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 97.3,
+    "sellerFees": 88.3
    }
   }
  ]
