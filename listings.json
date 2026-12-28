@@ -1,5 +1,5 @@
 {
- "checkedOn": "2026-12-27",
+ "checkedOn": "2026-12-28",
  "shortlistCheckedOn": "2026-11-29",
  "models": [
   {
@@ -4545,6 +4545,58 @@
    "photoUrl": "https://img.kcar.com/carpicture/carpicture05/pic6145/kcarM_61456437_045.jpg",
    "verifiedCosts": {
     "registration": 84.3,
+    "sellerFees": 78.3
+   }
+  },
+  {
+   "model": "k7",
+   "trim": "3.3 GDI 노블레스",
+   "price": 1030,
+   "registration": "2017-08",
+   "mileage": 68335,
+   "fuel": "가솔린",
+   "region": "경기서부",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61453257",
+   "source": "kcar",
+   "year": 2017,
+   "condition": [
+    "K카 직영",
+    "무사고 — 외부패널·프레임 판금/교환 0건",
+    "내 차 보험 처리 0건",
+    "소유주 변경 1회",
+    "주의이력 없음·용도변경 및 렌트이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,202.6만원"
+   ],
+   "minor": false,
+   "verifiedCosts": {
+    "registration": 84.3,
+    "sellerFees": 88.3
+   }
+  },
+  {
+   "model": "tucson",
+   "trim": "디젤 2.0 2WD 모던",
+   "price": 1270,
+   "registration": "2018-08",
+   "mileage": 68296,
+   "fuel": "디젤",
+   "region": "경인",
+   "url": "https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd=EC61448337",
+   "source": "kcar",
+   "year": 2019,
+   "condition": [
+    "K카 직영",
+    "단순수리 — 외판 도어 교환 1건·쿼터패널 판금 1건, 프레임 판금·교환 0건",
+    "내 차 보험 처리 0건",
+    "소유주 변경 1회",
+    "주의이력 없음·용도변경 및 렌트이력 없음",
+    "3일 책임환불",
+    "K카 총액 1,451.6만원"
+   ],
+   "minor": true,
+   "verifiedCosts": {
+    "registration": 103.3,
     "sellerFees": 78.3
    }
   }
